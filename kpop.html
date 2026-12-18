@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#170e21">
+<meta name="description" content="假如你在韩国出道，你会怎么火，又会因为什么被骂？15道题，解锁你的KPOP平行人生。">
+<title>测测你是 KPOP 里的谁｜平行人生研究所</title>
+<style>
+:root{color-scheme:dark;--bg:#170e21;--surface:#23172e;--line:#483553;--text:#fff5fb;--muted:#c7b5ce;--pink:#ff94c4;--lime:#e6ff87;--accent:#ff94c4;--radius:22px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#472137 0,transparent 45%),radial-gradient(ellipse at 0% 34%,#29204a,transparent 65%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.65;min-height:100vh}
+button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offset:4px}button:disabled{opacity:.35;cursor:default}button, a{-webkit-tap-highlight-color:transparent}button{touch-action:manipulation}
+.site{max-width:540px;margin:auto;padding:22px 20px 30px;min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:0 0 22px;border-bottom:1px solid #ffffff17}.brand{font-size:10px;letter-spacing:.17em;font-weight:900;line-height:1.25}.brand b{display:block;font-size:12px;letter-spacing:.04em;color:#e2c8e4;margin-top:5px;font-weight:600}.edition{font-size:10px;color:#e4b1ce;letter-spacing:.12em;white-space:nowrap}
+main{flex:1}.screen[hidden]{display:none}
+.hero{position:relative;overflow:hidden;margin-top:22px;min-height:400px;border-radius:28px;padding:26px 23px 23px;background:linear-gradient(150deg,#46253e 0%,#2a1937 48%,#1c1330 100%);border:1px solid #eeb3e249;isolation:isolate}
+.hero:before{content:"";position:absolute;z-index:-1;inset:-95px -70px 40px 17%;background:conic-gradient(from 240deg at 55% 20%,transparent,#ffb8dd22 13deg,transparent 26deg,transparent 42deg,#c4a6ff33 62deg,transparent 83deg);transform:rotate(-13deg)}
+.hero:after{content:"";z-index:-1;position:absolute;width:240px;height:240px;border-radius:50%;border:1px solid #ffc3e04a;right:-90px;top:70px;box-shadow:0 0 0 26px #ffb6e00b,0 0 0 52px #ffb6e00b,0 0 0 78px #ffb6e007}
+.overline{font-size:11px;color:var(--lime);letter-spacing:.18em;font-weight:750;text-transform:uppercase}
+.hero h1{font-size:clamp(49px,12vw,80px);letter-spacing:-.08em;line-height:.92;margin:27px 0 23px;font-weight:950;transform:skew(-4deg);text-shadow:0 3px 24px #ff94c43e}
+.hero h1 em{color:var(--pink);font-style:normal;display:block}.hero h2{font-size:clamp(23px,6vw,31px);line-height:1.2;margin:0 0 13px;font-weight:850;letter-spacing:-.045em}.hero p{color:#e8d5e7;font-size:14px;margin:0;line-height:1.8}
+.hero .spark{position:absolute;top:38px;right:27px;color:var(--lime);font-size:37px;transform:rotate(14deg)}.hero .tinyline{margin-top:27px;padding-top:15px;border-top:1px solid #ffffff26;display:flex;gap:14px;align-items:center;color:#d2b9d6;font-size:11px}.tinyline strong{font-size:14px;color:#fff}
+.primary{display:block;width:100%;border:0;background:var(--pink);color:#251127;font-weight:850;padding:17px 18px;border-radius:15px;min-height:58px;box-shadow:0 7px 30px #ff94c421;letter-spacing:.03em;transition:transform 160ms,filter 160ms}.primary:active{transform:scale(.985)}.start{margin:20px 0 0}.meta{display:flex;justify-content:center;gap:14px;font-size:12px;color:var(--muted);padding:15px 0}.footer{color:#9986a5;text-align:center;font-size:11px;margin-top:auto;padding:24px 2px 0;line-height:1.8}
+.progressrow{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;margin:27px 0 10px}.progressrow strong{color:var(--pink);font-size:16px}.track{height:5px;border-radius:20px;background:#ffffff13;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,var(--pink),#b49bff);border-radius:20px;transition:width .25s}
+.q-head{font-size:25px;line-height:1.4;letter-spacing:-.035em;margin:29px 0 20px;min-height:75px;font-weight:800}.choices{display:grid;gap:11px}.option{width:100%;display:flex;align-items:center;text-align:left;gap:13px;border:1px solid #ffffff22;background:#ffffff08;border-radius:15px;min-height:74px;line-height:1.55;padding:14px 16px;font-size:14px;transition:background .13s,border .13s}.option:hover{background:#ffffff10;border-color:#ae779c}.option.selected{background:#ff94c41e;border-color:var(--pink)}.letter{flex:none;display:grid;place-items:center;background:#ffffff0b;border:1px solid #ffffff25;width:32px;height:32px;border-radius:10px;font-weight:800;color:var(--pink)}.selected .letter{background:var(--pink);color:#27142a;border-color:var(--pink)}.option .copy{flex:1}.option .check{color:var(--pink);opacity:0}.option.selected .check{opacity:1}.nav{display:flex;gap:11px;margin-top:21px}.secondary{border:1px solid #ffffff29;background:#ffffff09;border-radius:14px;padding:14px 17px;min-height:52px;font-weight:650}.nav .secondary{flex:0 0 94px}.nav .primary{flex:1;min-width:0;box-shadow:none}.q-tip{margin:13px 0;color:var(--muted);font-size:11px;text-align:center}
+.result-intro{margin:24px 0 11px;font-size:12px;color:var(--muted);letter-spacing:.12em}
+.poster{border:1px solid color-mix(in srgb,var(--accent),#ffffff30 45%);border-radius:23px;overflow:hidden;position:relative;padding:25px;color:#fff;background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--accent),transparent 70%),transparent 70%),linear-gradient(135deg,#3a2747,#1c142b);min-height:270px;isolation:isolate}
+.poster:after{content:"";position:absolute;z-index:-1;right:-70px;top:-28px;width:240px;height:240px;border:1px solid var(--accent);opacity:.22;border-radius:50%;box-shadow:0 0 0 25px #ffffff10,0 0 0 50px #ffffff07,0 0 0 75px #ffffff05}
+.poster .caption{font-size:10px;color:var(--accent);font-weight:900;letter-spacing:.19em}.poster .en{font-size:clamp(41px,10vw,62px);line-height:.98;font-weight:950;color:var(--accent);letter-spacing:-.045em;margin:26px 0 8px;overflow-wrap:break-word}.poster .name{font-size:21px;margin:0;font-weight:800}.poster .group{font-size:12px;color:#e9d7e8}.poster .archetype{font-size:19px;font-weight:800;margin:20px 0 4px}.poster .quote{font-size:14px;color:#f4ddeb;margin:0;line-height:1.65}.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}.tag{font-size:11px;border:1px solid #ffffff40;border-radius:30px;padding:5px 10px}
+.result-body{margin:17px 0;display:grid;gap:11px}.story{border:1px solid #ffffff18;background:#ffffff07;border-radius:16px;padding:18px}.story h3{font-size:14px;margin:0 0 8px;color:var(--accent);font-weight:800}.story p{font-size:14px;line-height:1.8;color:#f3e7f4;margin:0}.story.mirror{border-color:#ff94c448}.story.mirror p{font-size:15px;font-weight:500}
+.related{font-size:12px;color:var(--muted);padding:15px 1px 18px}.related strong{color:var(--text)}.actions{display:grid;gap:10px}.actions .secondary{width:100%}.status{font-size:12px;color:var(--lime);min-height:23px;text-align:center;margin:8px 0}.disclaimer{color:#a895b1;font-size:11px;line-height:1.8;text-align:center;margin-top:12px}.restartlink{border:0;background:none;color:#c6b5ce;font-size:13px;text-decoration:underline;padding:8px}
+@media(max-width:360px){.site{padding:18px 15px 24px}.hero{padding:22px 19px}.q-head{font-size:22px}.option{padding:12px;min-height:68px}.poster{padding:21px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body><div class="site">
+<header class="top"><div class="brand">PARALLEL LIFE LAB<b>平行人生研究所</b></div><div class="edition">KPOP EDITION</div></header>
+<main>
+<section id="home" class="screen">
+<div class="hero"><div class="overline">你的平行人生：爱豆篇</div><div class="spark" aria-hidden="true">✦</div><h1>YOUR<em>KPOP ERA</em></h1><h2>测测你是 KPOP 里的谁</h2><p>假如你在韩国出道，<br>你会怎么火，又会因为什么被骂？</p><div class="tinyline"><span><strong>15</strong> 道题</span><span><strong>12</strong> 种出道剧本</span><span>约 3 分钟</span></div></div>
+<button class="primary start" id="begin">开启我的出道剧本　→</button><div class="meta"><span>无需登录</span><span>·</span><span>答题内容仅在本机处理</span></div>
+</section>
+<section id="quiz" class="screen" hidden aria-label="答题">
+<div class="progressrow"><span>你的出道进度</span><span><strong id="num">01</strong> / 15</span></div><div class="track" role="progressbar" aria-label="测试进度" aria-valuemin="0" aria-valuemax="15" aria-valuenow="1"><div class="bar" id="bar"></div></div>
+<h2 class="q-head" id="question" tabindex="-1"></h2><div class="choices" id="choices" role="group" aria-labelledby="question"></div>
+<div class="nav"><button class="secondary" id="prev">← 上一题</button><button class="primary" id="next" disabled>下一题 →</button></div><div class="q-tip">选最接近你真实想法的答案，没有标准答案。</div>
+</section>
+<section id="result" class="screen" hidden aria-label="测试结果">
+<div class="result-intro">你的平行人生档案 · 已解锁</div><article class="poster" id="poster"><div class="caption">YOUR KPOP ALTER EGO ✦</div><div class="en" id="r-en"></div><div class="name" id="r-name"></div><div class="group" id="r-group"></div><div class="archetype" id="r-type"></div><p class="quote" id="r-quote"></p><div class="tags" id="r-tags"></div></article>
+<div class="result-body" id="details"></div><div class="related">与你相近的另一种出道剧本：<strong id="runner"></strong></div>
+<div class="actions"><button class="primary" id="share">复制我的结果文案</button><button class="secondary" id="save">保存结果卡片</button><button class="restartlink" id="restart">重新测试</button></div><div class="status" id="status" aria-live="polite"></div>
+<p class="disclaimer">本测试为娱乐创作，人物原型来自公开舞台形象与作品风格，不代表真实私下性格，也不构成心理测评。爆红及争议剧本均为虚构情境。</p>
+</section>
+</main><footer class="footer">平行人生研究所 · 独立趣味测试<br>娱乐与自我探索</footer>
+</div>
+<script>
+"use strict";
+const profiles=[
+{id:"wy",en:"WONYOUNG",name:"张元英",group:"IVE",type:"天生主角型",accent:"#ff9dcd",tags:["精致主义","胜负欲","自我激励"],quote:"既然无论如何都会被议论，那就站在最显眼的位置。",mirror:"你并非生来就不在乎评价。你只是太清楚自己想要什么，所以愿意一次次整理情绪、重新出发。那些看似毫不费力的时刻，背后往往是你没有向别人展示的练习与自律。你不必永远完美，也依然值得被喜欢。",rise:"一个几秒钟的直拍出圈，精致的表现力和稳定的镜头感让人记住你，后来连你的日常也成了大家模仿的对象。",heat:"有人会把你的用心误读成刻意，把事业心误读成只想争第一。你可能得学会接受：认真生活并不需要得到所有人的许可。",contrast:"别人眼里的你：永远从容的主角。真实的你：对自己有要求，也会害怕努力没被看见。",career:"从舞台中心到个人时尚风格，逐渐拥有自己的名字与品牌。"},
+{id:"ka",en:"KARINA",name:"柳智敏",group:"aespa",type:"反差型万人迷",accent:"#afbcff",tags:["责任感","外冷内热","重视感情"],quote:"看起来最不好接近，却也有最柔软的一面。",mirror:"你习惯先照顾好局面，也希望自己珍视的人过得好。你有时会在独立和亲密之间反复拉扯：想成为可靠的人，也想偶尔有人替你挡在前面。你真的不需要每一次都表现得无懈可击。",rise:"冷感舞台与温柔日常形成反差，被观众发现你既能接住大场面，也能让身边的人放松下来。",heat:"公众可能对你的选择抱有过高期待，连普通的私人生活都会被过度讨论。你有权在被喜爱之外，保有自己的生活。",contrast:"别人眼里的你：气场强、可靠。真实的你：会撒娇，会纠结，也希望有人懂自己的难处。",career:"发挥稳定的团队核心能力，再逐渐拓展属于个人的舞台与作品。"},
+{id:"je",en:"JENNIE",name:"金珍妮",group:"BLACKPINK",type:"自我规则制定者",accent:"#fcbad6",tags:["个人风格","主体性","自由"],quote:"你可以喜欢我，也可以不喜欢我，但你不能规定我是谁。",mirror:"你真正抗拒的不是努力，而是被别人规定该怎样努力。你需要空间来选择自己喜欢的事、自己认可的生活。你不愿意用消耗自己的方式交换喜爱；即便偶尔被误解，你也希望人生是自己做主。",rise:"独一无二的审美、辨识度与舞台表现，让你成为一种风格本身，而不只是某个团里的成员。",heat:"你的边界感可能被误读成高傲，你的自主选择可能被解读为不合群。并不是每一种误解都必须澄清。",contrast:"别人眼里的你：酷、独立、难以定义。真实的你：很清楚什么会消耗自己，也需要安全感与休息。",career:"个人音乐、时尚、品牌与跨领域创作，建立一个不受单一身份限制的世界。"},
+{id:"li",en:"LISA",name:"Lisa",group:"BLACKPINK",type:"全球冒险家",accent:"#ffe192",tags:["行动力","适应力","探索"],quote:"比起在熟悉的地方获得认可，更想看看自己究竟能走多远。",mirror:"你不喜欢被一张已经写好的地图困住。每当事情变得过于可预测，你就想试试没做过的事。你并不是没有恐惧，只是不愿让恐惧拥有最终决定权。",rise:"舞台上惊人的行动感与跨文化魅力让你拥有超出原本圈层的观众，新的挑战不断带来新鲜的记忆点。",heat:"你尝试新的领域时，可能被质疑为什么不继续走熟悉的道路。有人怀念旧剧本，但你不必为了他们停止成长。",contrast:"别人眼里的你：大胆、开朗、永远向前。真实的你：也会忐忑，只是愿意边走边学。",career:"从舞台到跨界项目、国际合作与新领域，持续探索能力的边界。"},
+{id:"wi",en:"WINTER",name:"金玟庭",group:"aespa",type:"安静的竞争者",accent:"#c5f0ff",tags:["专注","内在好胜","稳定"],quote:"你以为我没在争，其实我什么都知道。",mirror:"你不一定喜欢公开宣告自己的野心，但你记得每一次失败，也会悄悄把不会的东西练到熟练。你希望人们因为你的能力而记住你，不是因为你比别人更擅长表现。你的认真，不必每次都向全世界证明。",rise:"一次稳定的现场表现或令人惊艳的舞台，成为你从默默积累到被大量关注的转折点。",heat:"沉默有时被说成冷淡，专注有时被说成没有野心。你无需为不喜欢抢话这一点道歉。",contrast:"别人眼里的你：随和、安静。真实的你：默默复盘，心里有一套自己的标准。",career:"以专业能力获得长久认可，在个人作品里持续增加表达空间。"},
+{id:"ni",en:"NINGNING",name:"宁艺卓",group:"aespa",type:"野生艺术家",accent:"#ff9caa",tags:["感受力","真性情","个人审美"],quote:"如果讨人喜欢的代价是不再像自己，那还是算了。",mirror:"你对喜欢与不喜欢有非常鲜明的感受。你不是不能适应规则，而是不想把自己所有的棱角磨成统一规格。你需要朋友、音乐、审美和自由表达，这些东西不是事业之外的装饰，而是你生活的底色。",rise:"有辨识度的舞台、鲜活的表达和让人意外的个人审美，吸引喜欢真实与独特的人。",heat:"直接可能被解读为不够圆滑，有自己的风格也可能引来各种评价。真实不意味着必须对所有人敞开。",contrast:"别人眼里的你：松弛、直率。真实的你：感受力强，也会认真记住那些伤人的话。",career:"沿着声音、音乐审美与个人创作，逐步打造无法被复制的表达。"},
+{id:"so",en:"SOYEON",name:"田小娟",group:"i-dle",type:"幕后操盘手",accent:"#d4ff92",tags:["战略","创造力","掌控感"],quote:"与其等待别人给我机会，不如自己创造机会。",mirror:"你很难安心做一个只能接受安排的人。发现问题时，你想的往往是怎样重新设计整件事。你渴望的未必只是聚光灯，而是拥有决定故事走向的权力。允许别人分担责任，并不会削弱你的能力。",rise:"亲手参与的作品突然打开局面，大家不仅认识台上的你，也开始关注你的想法和创作。",heat:"鲜明的主见可能被误读为强势，想对结果负责也可能让人忽略你背后的压力。合作和掌控并不矛盾。",contrast:"别人眼里的你：有主意、有野心。真实的你：习惯承担责任，也会担心局面失控。",career:"从表演者走向创作者、制作人、团队主理人，最终拥有自己的创意决定权。"},
+{id:"yu",en:"YUQI",name:"宋雨琦",group:"i-dle",type:"人际破局者",accent:"#ffc17d",tags:["幽默","主动","社交弹性"],quote:"只要我不尴尬，尴尬的就是别人。",mirror:"你擅长在尴尬的局面里先开口，有办法让本来互不认识的人聊起来。你知道被拒绝很正常，所以更愿意先去试试。只是有时候，不必为了照顾气氛而把自己的情绪也讲成笑话。",rise:"一个综艺名场面或自然有趣的互动迅速传播，让新观众主动去了解你的舞台与作品。",heat:"开玩笑可能被拿掉上下文，活跃也可能被误读为想抢镜。活泼不是义务，你可以偶尔安静。",contrast:"别人眼里的你：自来熟、从不尴尬。真实的你：也会在意关系和评价，只是更擅长化解。",career:"利用表达力与连接能力打开综艺、音乐、合作与更广阔的个人舞台。"},
+{id:"sa",en:"SAKURA",name:"宫脇咲良",group:"LE SSERAFIM",type:"长期主义生存者",accent:"#ffb4bc",tags:["耐力","复盘","重启能力"],quote:"哪怕现在的剧本不够好，我也有耐心等到下一章。",mirror:"你并不相信一次挫折就能定义人生。你会观察环境、复盘选择，再决定下一步该怎么走。有时你会慢一点，但你的重启能力比你想象得更珍贵。你不必拿今天的进展判定十年后的自己。",rise:"不断积累的经验与一次次新阶段，让观众看到一个持续成长的人，而不是只有一段高光。",heat:"人们可能只看眼下的一次表现，却忽略你已经走过的路。接受反馈的同时，也记得保留自己的节奏。",contrast:"别人眼里的你：稳健、适应力强。真实的你：很清楚每一步的不容易，也很珍惜机会。",career:"把阶段性经验沉淀成长期资产，适时重启，拓展可持续的个人事业。"},
+{id:"yj",en:"YUNJIN",name:"许允真",group:"LE SSERAFIM",type:"理想主义表达者",accent:"#e0adff",tags:["表达欲","思考","理想主义"],quote:"我不只想成为一个优秀的人，还想成为一个有意义的人。",mirror:"你会反复问自己，正在做的事情究竟为什么重要。你比看起来更敏感，也更渴望被真正理解。你希望自己的表达可以让某个人不那么孤单。你不必每时每刻都给人生一个宏大的答案。",rise:"原创表达或一段真诚的访谈被大量分享，让听众觉得你说出了他们一直没能说出口的话。",heat:"鲜明的观点不可能让所有人同意，理想与现实之间的落差也容易被放大。成长允许你不断修正自己的想法。",contrast:"别人眼里的你：敢想敢说。真实的你：会自我怀疑，但仍然想保留表达的勇气。",career:"用音乐、创作和公共表达连接同类，在事业中保留对个人价值的追求。"},
+{id:"hw",en:"HWASA",name:"华莎",group:"MAMAMOO",type:"破格者",accent:"#ffaf74",tags:["非传统","自我接纳","独立"],quote:"如果这个世界的标准不适合我，那我就建立自己的标准。",mirror:"你越来越明白，真正舒服的生活不必由别人的打分表决定。你会不满那些只允许一种正确答案的规则。与众不同并不总是轻松，但你有能力把这种差异变成属于自己的力量。",rise:"打破惯例的舞台表达成为记忆点，你让别人看见了另一种拥有自信与魅力的方式。",heat:"突破主流期待的选择很可能遭遇争论。你不是为了反对而反对，也无需用任何人的认可证明自己的价值。",contrast:"别人眼里的你：毫不在乎、格外大胆。真实的你：有过动摇，却不愿把生活交给别人判断。",career:"发展极具辨识度的个人作品，把独特审美和表达转化为长期影响力。"},
+{id:"ir",en:"IRENE",name:"裴珠泫",group:"Red Velvet",type:"高边界感美学家",accent:"#dfb4ed",tags:["秩序感","慢热","私人空间"],quote:"不是所有人都有资格走进我的世界。",mirror:"你对人际距离和生活秩序有自己的偏好。你可能不习惯把每一种情绪都公之于众，更愿意在信任的人面前卸下防备。守住边界并不等于拒绝亲密，你也可以温柔地让别人知道自己需要什么。",rise:"稳定的个人风格、克制的表现力与独特审美，让你成为观众心里很有辨识度的存在。",heat:"慢热可能被误读为冷漠，保持距离也可能被夸大为不友善。边界可以清晰，沟通也可以柔和。",contrast:"别人眼里的你：清冷、有秩序。真实的你：需要熟悉感和安静，才更容易表达内心。",career:"在个人美学、作品与选择性合作中保持长期辨识度，保护自己的生活空间。"}
+];
+// Each option assigns descending points to several overlapping archetypes; none reveals the result.
+const questions=[
+["如果你所在的女团突然爆红，但最火的成员不是你，你的第一反应是？",[
+["研究她为什么会火，以及自己还有哪些潜力没有被开发","so sa wi yu"],["能跟着团一起火就很好，后面还有很多机会","ka sa yu ir"],["有点不甘心，我希望自己也拥有不可替代的位置","wy wi so je"],["无所谓，比起人气排名，我更在意自己的个人发展","je li ni hw"]]],
+["你的一段三秒钟视频被恶意解读，在互联网上引发争议，你会？",[
+["组织措辞，认真解释，不希望别人误解自己","ka yj sa so"],["不回应，下次出现时依然保持漂亮和体面","wy ir wi je"],["发一条带点幽默的动态，把事情变成梗","yu ni li hw"],["关掉评论区，继续做自己的事","hw je ir ni"]]],
+["如果公司允许你策划一次个人活动，你会选择？",[
+["拍摄一组极具个人风格的时尚大片","je wy ir ka"],["发布一首完全由自己创作的歌曲","so yj ni wi"],["参加一档能够展现真实性格的综艺","yu ka ni sa"],["尝试演戏、艺术或者其他全新的领域","li sa hw je"]]],
+["你最不能忍受别人对你的哪一种评价？",[
+["你只是运气好","wi wy sa so"],["你根本没有自己的想法","so je yj hw"],["你没有什么特别之处","wy ni li ir"],["你其实没有那么善良","ka yu yj ir"]]],
+["进入一个全是陌生人的聚会，你通常会？",[
+["主动聊天，很快和大家打成一片","yu li ka ni"],["观察现场，找到自己真正感兴趣的人","je so yj hw"],["表现得礼貌得体，但不会过度展现自己","wy sa ka ir"],["给自己找个舒服的位置，等别人来搭话","ir wi ni hw"]]],
+["如果你已经在一个行业做到顶尖，接下来最想做什么？",[
+["维持优势，成为这个领域无法被超越的人","wy wi sa ir"],["进入一个全新的行业，重新挑战自己","li sa yu yj"],["建立自己的团队，获得更大的决策权","so je wy li"],["减少工作，拥有更多可以自由支配的人生","je hw ni ir"]]],
+["如果喜欢你的人都希望你成为某一种样子，但你并不喜欢那个样子，你会？",[
+["慢慢改变，让大家习惯新的自己","sa ka wy wi"],["直接改变，接受部分人因此离开","hw je li ni"],["在公共场合维持形象，在私下做自己","ir wy ka wi"],["尝试通过作品让大家理解自己的选择","yj so ni hw"]]],
+["你精心准备了一次表演，结果网上最火的是你不经意间做出的一个搞笑动作。你会？",[
+["哈哈哈，既然大家喜欢，那就再玩一次","yu li ka ni"],["有点无奈，我更希望别人关注我的专业能力","wi so sa ir"],["迅速研究这个动作为什么有传播力","so wy yu sa"],["不纠结，观众喜欢什么是他们的自由","ni hw je yj"]]],
+["你更容易在哪个瞬间感到幸福？",[
+["盛装出席，发现自己是全场的焦点","wy je li ir"],["独自完成一件曾经以为做不到的事","wi sa li so"],["和喜欢的人待在一起，暂时忘记外面的世界","ka ir yu sa"],["创作出一件真正代表自己的作品","ni yj so hw"]]],
+["如果你发现一个原本不如你的人，突然获得了比你更好的发展机会，你会？",[
+["激起胜负欲，重新制定自己的计划","wy wi so je"],["复盘对方的选择，寻找其中值得学习的东西","sa so yu wi"],["会失落一阵子，但不想让比较影响自己的生活","ka ir ni hw"],["怀疑自己是不是选错了赛道，考虑换个环境","li je sa yj"]]],
+["如果不得不在以下四种人生中选择，你会选？",[
+["万众瞩目，拥有很高的社会地位，但受到许多约束","wy ka wi sa"],["事业成功，拥有较大的权力，但承担巨大的责任","so sa je wy"],["经济自由，可以到世界各地体验不同的人生","li je yu hw"],["有稳定的收入、喜欢的工作和不受打扰的私人生活","ir ni yj wi"]]],
+["当你状态很差时，你最可能做什么？",[
+["整理房间、打扮自己，把生活重新变得有秩序","ir wy je wi"],["找朋友聊天，把糟糕的事情讲成笑话","yu ka li ni"],["独处，听音乐或者做一些自己喜欢的事","ni yj ir hw"],["制定新的目标，通过行动找回掌控感","so sa wi wy"]]],
+["你的朋友最可能因为什么而对你产生误解？",[
+["我看起来什么都不在乎，其实心里很在意","ka wi ir je"],["我太有自己的想法，有时显得不够合群","hw je so ni"],["我习惯把事情做好，让别人以为我从来不会累","sa wy ka wi"],["我经常开玩笑，让别人以为我没有烦恼","yu li ni yj"]]],
+["如果你可以提前看到十年后的人生，你最想确认什么？",[
+["我有没有成为一个非常厉害的人？","wy wi so sa"],["我有没有真正做过自己想做的事情？","li hw je ni"],["我有没有得到真诚、稳定的爱？","ka ir yu sa"],["我有没有留下属于自己的作品或事业？","yj so ni je"]]],
+["如果你的人生是一部纪录片，你希望它叫什么？",[
+["《她从来没有打算成为配角》","wy so wi je"],["《世界很大，而我不止一种可能》","li yu sa je"],["《那些没有被任何人看见的日子》","sa wi ir ka"],["《我终于成为了我自己》","hw yj ni je"]]]
+];
+const $=id=>document.getElementById(id);
+let current=0, answers=Array(questions.length).fill(null), result=null, runner=null;
+const points=[4,3,2,1];
+// Calibrate for unequal opportunities to earn points across the fixed question bank.
+const calibration=Object.fromEntries(profiles.map(p=>{
+  let mean=0,variance=0;
+  questions.forEach(q=>{const values=q[1].map(o=>{const k=o[1].split(" ").indexOf(p.id);return k<0?0:points[k]});const m=values.reduce((a,b)=>a+b,0)/4;mean+=m;variance+=values.reduce((a,b)=>a+(b-m)**2,0)/4;});
+  return [p.id,{mean,sd:Math.sqrt(variance)||1}];
+}));
+function rank(a){
+  const scores=Object.fromEntries(profiles.map(p=>[p.id,0]));
+  const prim=Object.fromEntries(profiles.map(p=>[p.id,0]));
+  a.forEach((v,i)=>{if(v===null)return;questions[i][1][v][1].split(" ").forEach((id,j)=>{scores[id]+=points[j];if(j===0)prim[id]++;});});
+  const adjusted=id=>(scores[id]-calibration[id].mean)/calibration[id].sd;
+  return profiles.slice().sort((x,y)=>adjusted(y.id)-adjusted(x.id)||prim[y.id]-prim[x.id]||x.id.localeCompare(y.id));
+}
+function show(id){["home","quiz","result"].forEach(s=>$(s).hidden=s!==id);window.scrollTo(0,0)}
+function render(focus=false){
+  const [q,options]=questions[current];$("num").textContent=String(current+1).padStart(2,"0");$("bar").style.width=((current+1)/questions.length*100)+"%";document.querySelector(".track").setAttribute("aria-valuenow",current+1);$("question").textContent=q;
+  $("choices").replaceChildren();
+  options.forEach(([label],i)=>{const button=document.createElement("button");button.type="button";button.className="option"+(answers[current]===i?" selected":"");button.setAttribute("aria-pressed",String(answers[current]===i));const le=document.createElement("span");le.className="letter";le.textContent="ABCD"[i];const text=document.createElement("span");text.className="copy";text.textContent=label;const check=document.createElement("span");check.className="check";check.textContent="✓";check.setAttribute("aria-hidden","true");button.append(le,text,check);button.addEventListener("click",()=>{answers[current]=i;render();$("choices").children[i].focus({preventScroll:true});});$("choices").append(button)});
+  $("prev").textContent=current===0?"← 返回":"← 上一题";$("next").disabled=answers[current]===null;$("next").textContent=current===questions.length-1?"解锁我的结果 ✦":"下一题 →";if(focus){$("question").focus({preventScroll:true});window.scrollTo(0,0)}
+}
+function reveal(){
+  if(answers.some(v=>v===null))return;
+  [result,runner]=rank(answers);const p=result;document.documentElement.style.setProperty("--accent",p.accent);
+  $("r-en").textContent=p.en;$("r-name").textContent=p.name;$("r-group").textContent=p.group;$("r-type").textContent=p.type;$("r-quote").textContent=p.quote;$("r-tags").replaceChildren(...p.tags.map(t=>{const span=document.createElement("span");span.className="tag";span.textContent=t;return span}));
+  $("details").replaceChildren();[["被看见的你",p.mirror,"mirror"],["你的爆红剧本",p.rise,""],["你的黑粉剧本",p.heat,""],["你的隐藏反差",p.contrast,""],["你的事业发展路线",p.career,""]].forEach(([title,body,cls])=>{const section=document.createElement("section");section.className="story "+cls;const h=document.createElement("h3");h.textContent=title;const par=document.createElement("p");par.textContent=body;section.append(h,par);$("details").append(section)});
+  $("runner").textContent=runner.name+" · "+runner.type;$("status").textContent="";show("result")
+}
+function start(reset=false){if(reset){answers=Array(questions.length).fill(null);current=0;result=null;runner=null;}show("quiz");render(true)}
+$("begin").addEventListener("click",()=>start());$("prev").addEventListener("click",()=>{if(current===0){show("home");return;}current--;render(true)});$("next").addEventListener("click",()=>{if(answers[current]===null)return;if(current===questions.length-1)reveal();else{current++;render(true)}});$("restart").addEventListener("click",()=>{answers=Array(questions.length).fill(null);current=0;result=null;runner=null;show("home")});
+function shareText(){return "我的KPOP平行人生： "+result.name+" · "+result.type+"\n"+result.quote+"\n假如你在韩国出道，你会怎么火，又会因为什么被骂？\n"+(location.protocol.startsWith("http")?location.origin+location.pathname:"https://luminary123-dyy.github.io/parallel-life-lab/kpop.html")}
+$("share").addEventListener("click",async()=>{if(!result)return;const t=shareText();try{if(!navigator.clipboard)throw Error("clipboard");await navigator.clipboard.writeText(t);$("status").textContent="已复制，快分享给朋友吧！"}catch{const area=document.createElement("textarea");area.value=t;area.style.position="fixed";area.style.opacity="0";document.body.append(area);area.select();let ok=false;try{ok=document.execCommand("copy")}catch{}area.remove();$("status").textContent=ok?"已复制，快分享给朋友吧！":"无法自动复制，请截图分享。"}});
+function lineWrap(ctx,text,width){const lines=[];let line="";for(const char of text){if(ctx.measureText(line+char).width>width&&line){lines.push(line);line=char;}else line+=char;}if(line)lines.push(line);return lines}
+function drawText(ctx,text,x,y,maxWidth,step){for(const line of lineWrap(ctx,text,maxWidth)){ctx.fillText(line,x,y);y+=step;}return y}
+$("save").addEventListener("click",()=>{if(!result)return;try{const p=result,c=document.createElement("canvas");c.width=840;c.height=1120;const g=c.getContext("2d");let bg=g.createLinearGradient(0,0,840,1120);bg.addColorStop(0,"#472a48");bg.addColorStop(1,"#171023");g.fillStyle=bg;g.fillRect(0,0,840,1120);g.strokeStyle=p.accent;g.globalAlpha=.23;for(let i=0;i<5;i++){g.beginPath();g.arc(770,145,110+i*38,0,Math.PI*2);g.stroke();}g.globalAlpha=1;g.strokeStyle="#ffffff54";g.strokeRect(40,40,760,1040);g.fillStyle=p.accent;g.font="bold 22px sans-serif";g.fillText("PARALLEL LIFE LAB  /  KPOP EDITION",74,100);g.font="bold 76px sans-serif";drawText(g,p.en,74,225,700,83);g.fillStyle="#fff5fb";g.font="bold 43px sans-serif";g.fillText(p.name+"  ·  "+p.group,74,340);g.font="bold 37px sans-serif";g.fillStyle=p.accent;g.fillText(p.type,74,414);g.font="30px sans-serif";g.fillStyle="#fff";let y=drawText(g,p.quote,74,492,690,48);g.fillStyle="#ffffff50";g.fillRect(74,y+28,690,2);g.font="26px sans-serif";g.fillStyle="#f4e7f5";y=drawText(g,p.mirror,74,y+89,690,43);g.font="bold 23px sans-serif";g.fillStyle=p.accent;g.fillText(p.tags.join("  /  "),74,950);g.font="22px sans-serif";g.fillStyle="#d7bddc";g.fillText("测测你是 KPOP 里的谁 · 平行人生研究所",74,1012);g.font="17px sans-serif";g.fillText("娱乐向公开形象原型，不代表真实私下性格",74,1046);c.toBlob(blob=>{if(!blob){$("status").textContent="保存失败，请截图分享。";return}const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="KPOP-"+p.en+".png";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);$("status").textContent="已生成结果卡片，如未自动下载可直接截图。"},"image/png")}catch{$("status").textContent="无法生成图片，请截图分享。"}});
+</script></body></html>
