@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>你在《甄嬛传》里能活到第几集？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#380f19;color:#ffeac3;font:17px/1.85 "Songti SC",SimSun,serif;text-align:center}main{max-width:620px;margin:auto;padding:26px 6% 40px;padding-inline:min(6%,36px);background:radial-gradient(ellipse at top,#a33130,#641622 60%,#380f19);min-height:100svh}header,small,footer{font:12px/2 sans-serif;letter-spacing:2px;color:#edc59e}h1{font-size:clamp(29px,7vw,42px);line-height:1.5;letter-spacing:2px;margin:12px 0}svg{width:100%;max-height:34svh;display:block;margin:18px auto}button{font:inherit;color:inherit;background:#470c1844;border:1px solid #dfa97988;padding:13px 16px;width:100%;border-radius:5px;margin:7px auto;cursor:pointer}button:hover,button:focus-visible{border-color:#ffe8a9;background:#ffffff12}.gold,.gold:hover{background:linear-gradient(105deg,#e7b779,#ffe6b4,#e1ae70);color:#601920;letter-spacing:4px;font-weight:bold}footer{margin-top:22px;letter-spacing:1px}article{text-align:left;background:#fff1d8;color:#51221e;padding:22px;border:5px double #c99965;margin:18px 0}b{color:#ae3027}section{text-align:left;margin:38px 0 20px}h2{font-size:23px;line-height:1.65}i{font-style:normal;color:#edbb81;margin-right:12px}progress{width:100%;height:5px;accent-color:#ebbe81}aside{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:15px;margin:18px 0}aside div{border-bottom:1px solid #b3906666;padding:5px 0}em{font:54px Georgia;color:#ffda91}hr{border:0;border-top:1px solid #bd956a77}
+</style><main><header>平行人生研究所　·　PARALLEL LIFE LAB</header><div id="view"></div><footer>宫廷人格测试　｜　仅供娱乐 · 答案仅在本页计算</footer></main><script>
+const v=document.getElementById('view'),ans=[]
+const roles=[
+'甄嬛|掌局者|你肯为一个人破例，也会在下一次谈条件时把那条例外写清楚。受委屈时你往往先安静下来，等旁人以为风波已过，你已经给自己找到了新的靠山。你最难放下的，是当年那个敢把全部身家押在一句承诺上的自己。|沈眉庄|宜修',
+'华妃|烈火美人|喜欢谁，你恨不得把整座翊坤宫的好东西都搬过去。可若那个人把同样的东西赏给旁人，你连自己的那份也不想要了。你争的那口气里，藏着一句很难问出口的话，难道我也和别人一样吗？|曹琴默|甄嬛',
+'宜修|幕后执棋人|一桌人谈笑风生，你已经记住谁换了座，谁没举杯。你习惯把所有变数都提前安顿好，唯独很难接受，有些东西即使你做得无可挑剔，别人也会轻易给了另一个人。|安陵容|甄嬛',
+'沈眉庄|清醒贵人|你给人留足体面，连失望都很安静。别人以为送来一件贵重的礼物就能和好，只有你知道，那扇门早在某个寻常的下午就关上了。此后对方的荣宠再盛，也换不回你主动奉上的一盏茶。|甄嬛|华妃',
+'安陵容|暗香攀枝者|席间谁轻轻皱了一下眉，你回去都能琢磨半宿。同样的细心也让你学什么都快，旁人听过就忘的曲子，你能一句一句唱到惊艳四座。下回有人夸你，试着把那句话也记得久一点。|宜修|沈眉庄',
+'敬妃|深宫长跑者|别人看你院中冷清，你却知道每块砖在雨后是什么颜色。你很会把漫长的等待过成日子，也记得谁曾在雪天送过一篓炭。到了人人都想找个可信之人的时候，你的门前反倒最热闹。|甄嬛|华妃',
+'端妃|静观者|你喜欢等人把话说完。第一句常常是场面话，最后那句随口的抱怨才值千金。你很少欠人情，也很少轻易许诺，所以当你终于开口替谁作证，满殿的人都会停下来听。|甄嬛|华妃',
+'欣贵人|宫中明白人|你能用一句玩笑，替满屋子人解围。旁人笑完就忘，你却从笑声里听出了谁和谁是一伙的。你肯陪朋友熬过难关，至于陪人争一口没来由的闲气，恕你还约了人打叶子牌。|敬妃|祺贵人',
+'淳贵人|春日来客|有人请你吃点心，你会认真挑出最好吃的那块，留着带给另一个朋友。你表达喜欢很大方，让身边的人也愿意卸下戒心。宫里最值得你学会的一件事，是听见秘密时悄悄绕路。|甄嬛|曹琴默',
+'曹琴默|局中军师|别人忙着争论谁有理，你先问一句，事情办成了，谁得好处？你总能替身边的人想出办法。可每当局势逆转，出主意的人最容易被推到台前。记得也替自己留一辆出宫的马车。|华妃|端妃',
+'叶澜依|不驯之人|满宫的人都在等一顶轿子来接，你只惦记天黑前还能不能跑一圈马。你很清楚自己喜欢谁，也清楚哪些恩赏带着价码。最能打动你的，是有人记得给你留一扇可以随时离开的门。|甄嬛|祺贵人',
+'太后|定局之人|你听两个人争执时，已经开始想明年谁来接手这件事。你容得下脾气古怪的能人，也舍得在最热闹的时候退到帘后。偶尔你也会怀念，还能偏心一个人、无需向任何人交代理由的日子。|端妃|华妃'
+].map(x=>x.split('|'))
+const q=`明日选秀，姑姑问你想穿哪一身。|挑件不起眼的，最好能落选|穿正红绣花，叫人一眼记住|先打听皇上近日喜欢什么|哪件衬我好看就穿哪件
+初入宫门，你想先结识谁？|家世显赫的宠妃|掌管宫中用度的老人|同车聊得来的姑娘|先看看谁和谁走得近
+头一回侍寝，轿子半路被人截了。|这笔账我记下了|正好，卸妆睡觉|打听她用了什么法子|对着镜子想自己哪里不好
+好姐妹连你说话的腔调都学了去。|往后少与她来往|她学得了样子，学不了脑子|故意透露一个假的喜好|她若因此过得好些，随她去
+皇上说，满宫只有你懂他。|这一刻我愿意信|这话他对几个人说过？|趁机替家里求个恩典|记下今天聊了什么，下次继续
+宫中许你一项天赋，你想要哪样？|倾城的容貌|一眼看穿人心|让人忍不住亲近|危急关头依然冷静
+请安时，有人当众拿你的出身取笑。|当场顶回去，受罚也认|低头奉茶，来日方长|笑着回一句让她接不上话|看看谁在笑，谁在替我解围
+你捡到一封足以扳倒皇后的密信。|放回原处，悄悄走开|藏好，等到最需要的那天|让她的对头偶然捡到|拿去向皇后换一份庇护
+入宫多年无子，最好的姐妹却有喜了。|赶紧给孩子绣双鞋|替她高兴，夜里也会难过|重新打算自己的后路|和她商量往后一起养孩子
+后宫里，你最想握住哪张底牌？|帝王的偏爱|强大的母家|亲手培养的心腹|随时放下一切的勇气
+旧爱为前程舍弃了你，如今求你原谅。|听见他的声音还是会心软|让他看看我如今过得多好|先听听他能替我做什么|帘子都不必掀了
+贴身宫女因家人受胁迫，泄露了你的行踪。|给她盘缠，送出宫去|救下她的家人，再给一次机会|请她明日传个假消息|照宫规处置
+若必须舍弃一样，你会选什么？|爱情|财富|名声|权力
+凤印终于交到你手里，头一件事是？|翻出当年的旧案|重新安排六宫人手|接故人来同住|独自去御花园走一走
+多年之后，你希望史书如何写你？|她曾是帝王一生挚爱|她一言可定天下大事|她历经几朝，始终安稳|只知她后来过得很好`.split('\n').map(x=>x.split('|'))
+const keys='a35 1b0 942 874/194 956 830 62b/140 7a5 962 481/3a5 170 294 856/814 7a3 b90 426/184 629 870 b53/1a3 524 780 69b/537 20b 690 49b/830 418 629 5b0/814 13b 290 a75/841 104 926 3a5/357 80a 962 b21/2b6 381 94a 758/140 2b9 853 a76/814 b02 569 a73'.split('/').map(x=>x.split(' '))
+const safe=['2131','1323','1230','2232','0223','0313','0323','2331','2123','0132','0123','3231','3232','1332','0332']
+const btn=(s,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+s+'</button>'
+function home(){ans.length=0;v.innerHTML=`<svg viewBox="0 0 480 290" aria-hidden="true"><defs><linearGradient id="m" x2="0" y2="1"><stop stop-color="#fff2c7"/><stop offset="1" stop-color="#df8762"/></linearGradient><g id="p"><path fill="#421322" d="M100 290V200H380V290"/><path stroke="#e9aa6e" stroke-width="3" fill="#391222" d="M218 87Q203 139 110 126Q132 152 167 153H313Q348 152 370 126Q277 139 262 87Z M184 153Q155 198 42 173Q70 209 122 211H358Q410 209 438 173Q325 198 296 153Z"/><path stroke="#edbd7d" stroke-width="4" d="M240 61V90M203 87H277M84 199H396"/><circle cx="240" cy="64" r="6" fill="#ffd58c"/>${Array.from({length:9},(_,i)=>'<path stroke="#c56b48" stroke-width="5" d="M'+(120+i*30)+' 218v72"/>').join('')}<path fill="#ffcc85" d="M216 290V231H264V290"/></g></defs><circle fill="url(#m)" cx="240" cy="151" r="140"/><use href="#p"/><use href="#p" transform="translate(-132 116) scale(.6)"/><use href="#p" transform="translate(324 116) scale(.6)"/></svg><small>十五道抉择　·　十二种命格</small><h1>你在《甄嬛传》里<br>能活到第几集？</h1><p>宫门一合，你的名字上了秀女册。<br>七十六集过后，谁还在看这轮月亮？</p>`+btn('入宫一试　→','ask()','gold')}
+function ask(){scrollTo(0,0);let n=ans.length;if(n===15)return end();let [title,...opts]=q[n];v.innerHTML=`<section><small>第 ${n+1} 问　/　15</small><progress max="15" value="${n+1}"></progress><h2>${title}</h2></section>`+opts.map((o,j)=>btn('<i>'+'甲乙丙丁'[j]+'</i>'+o,`if(event.detail<2){ans.push(${j});ask()}`)).join('')+btn(n?'←　上一题':'←　封面',n?'ans.pop();ask()':'home()')}
+function calc(a){let points=[6,-4,-1,2,2,1,3,3,-5,-2,4,4],s=0; a.forEach((j,i)=>{[...keys[i][j]].forEach((r,k)=>points[parseInt(r,12)]+=[4,3,2][k]);s+=+safe[i][j]});return [points.indexOf(Math.max(...points)),Math.min(76,Math.round(4+s*1.86))]}
+function end(){let [r,e]=calc(ans),[name,title,desc,friend,enemy]=roles[r],a=ans,level=e<32?0:e<46?1:e<59?2:e<70?3:4
+let rank=['答应','贵人','嫔','贵妃',a[14]==1?'太后':'皇贵妃'][level],fate=['一句席间闲话被人添油加醋，赐下的白绫比辩解先到。','密信上的笔迹被认了出来。你被送入冷宫，没能熬过那年冬天。','你替故人担下旧案，削去封号，余生在宫外清修。','你借病交还宫权，迁居行宫。最后一次出场，是在廊下教小宫女认字。',e===76?'新帝登基，旧人散尽。最后一个镜头里，你亲手推开了那扇曾经不许你走的门。':'你提前辞别了这场争斗。大结局前，宫外送来一封报平安的家书。'][level]
+let score=(...pairs)=>Math.min(99,35+pairs.reduce((s,[i,str])=>s+Number(str[a[i]])*6,0)),love=score([0,'1312'],[4,'3013'],[5,'3121'],[9,'3200']),danger=score([3,'1230'],[7,'0322'],[11,'1033'],[13,'3300'])
+let summary=`我在《甄嬛传》里活到了第 ${e} 集！本命角色是${name}，最高位分${rank}。盟友${friend}，宿敌${enemy}，黑化危险值 ${danger}/100。你能活到哪一集？`
+v.innerHTML=`<p>你的戏份止于</p><em>${e}</em> / 76 集<h1>${name} · ${title}</h1><article><center>平 行 人 生　·　命 簿</center><aside>${['最高位分 '+rank,'盟友 '+friend,'宿敌 '+enemy,'帝王真心 '+love,'黑化危险 '+danger,'生存能力 '+Math.round(e/76*100),'心机 '+score([1,'1303'],[3,'0231'],[6,'0123'],[7,'1332']),'野心 '+score([0,'0331'],[9,'1230'],[13,'2310'],[14,'1320']),'手段 '+score([2,'1030'],[4,'0132'],[7,'1332'],[11,'2131']),'清醒 '+score([4,'0322'],[10,'0123'],[5,'1303'],[9,'0133']),'情种指数 '+score([4,'3001'],[9,'3100'],[10,'3200'],[14,'3001'])].map(x=>'<div>'+x+'</div>').join('')}</aside>${desc}<hr><b>你的结局</b><br>${fate}<p>关键一念 · ${['你放走了泄密的宫女，也断了她再接近你的机会。','你救下宫女的家人，从此多了一个肯替你冒险的人。','你让宫女传出假消息，顺藤摸瓜认出了幕后的人。','你按宫规处置了宫女，从此身边的人说话都小心了几分。'][a[11]]}</p><small style="color:#855044">以上数值均为百分制 · 平行剧情</small></article>`+btn('复制战绩分享','copyScore()','gold')+'<div id="msg"></div>'+btn('重选最后一题','ans.pop();ask()')+btn('再入宫一次','home();scrollTo(0,0)')
+window.copyScore=async()=>{let m=document.getElementById('msg');try{await navigator.clipboard.writeText(summary);m.textContent='战绩已复制'}catch{m.textContent=summary}}}
+home()
+</script></html>
