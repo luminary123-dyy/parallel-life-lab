@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>测测你的阴暗面人格</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: radial-gradient(120% 90% at 50% 0%, #2a2438 0%, #14101d 55%, #0b0812 100%);
+    color:#ece7f5; min-height:100vh;
+    display:flex; align-items:center; justify-content:center; padding:20px 16px;
+  }
+  .wrap { width:100%; max-width:440px; }
+  .card {
+    background: rgba(255,255,255,.045);
+    border:1px solid rgba(255,255,255,.09);
+    border-radius:22px; padding:30px 24px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.5);
+    backdrop-filter: blur(8px);
+  }
+  .moon { font-size:44px; text-align:center; margin-bottom:10px; }
+  h1 { font-size:26px; text-align:center; letter-spacing:1px; line-height:1.4; }
+  .sub { text-align:center; color:#a79fc0; font-size:14px; margin:12px 0 26px; line-height:1.7; }
+  .btn {
+    display:block; width:100%; padding:15px; border:none; border-radius:14px;
+    background: linear-gradient(135deg,#7c5cff,#b04dff);
+    color:#fff; font-size:16px; font-weight:600; letter-spacing:2px; cursor:pointer;
+  }
+  .btn:active { transform:scale(.98); }
+  .meta { text-align:center; color:#6f6890; font-size:12px; margin-top:16px; }
+  .progress { height:5px; background:rgba(255,255,255,.1); border-radius:99px; overflow:hidden; margin-bottom:8px; }
+  .bar { height:100%; background:linear-gradient(90deg,#7c5cff,#e04dff); border-radius:99px; transition:width .35s ease; }
+  .qnum { color:#8f87ad; font-size:12px; letter-spacing:2px; margin-bottom:14px; }
+  .qtext { font-size:19px; line-height:1.65; margin-bottom:22px; font-weight:600; }
+  .opt {
+    display:block; width:100%; text-align:left; padding:15px 16px; margin-bottom:11px;
+    background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.1);
+    border-radius:14px; color:#ece7f5; font-size:15px; line-height:1.55; cursor:pointer;
+  }
+  .opt:active { background:rgba(124,92,255,.28); border-color:#7c5cff; }
+  .back { background:none; border:none; color:#8f87ad; font-size:13px; cursor:pointer; padding:6px 0; }
+  .hidden { display:none; }
+  /* result */
+  .rcard { border-radius:22px; padding:30px 24px; text-align:center; position:relative; overflow:hidden;
+    box-shadow:0 24px 60px rgba(0,0,0,.55); }
+  .rcard::before { content:""; position:absolute; inset:0;
+    background:radial-gradient(90% 60% at 50% 0%, rgba(255,255,255,.22), transparent 60%); pointer-events:none; }
+  .rlabel { font-size:12px; letter-spacing:4px; opacity:.85; }
+  .remoji { font-size:56px; margin:14px 0 6px; }
+  .rname { font-size:30px; font-weight:800; letter-spacing:1px; line-height:1.35; }
+  .rcontrast { margin:14px auto 0; display:inline-block; padding:7px 16px; border-radius:99px;
+    background:rgba(0,0,0,.28); font-size:13.5px; }
+  .rdesc { text-align:left; font-size:15px; line-height:1.85; margin:20px 0 0; }
+  .rrow { text-align:left; margin-top:14px; font-size:14.5px; line-height:1.75;
+    background:rgba(0,0,0,.22); border-radius:14px; padding:13px 15px; }
+  .rrow b { opacity:.9; }
+  .rquote { margin-top:20px; font-size:16.5px; font-weight:700; line-height:1.6; }
+  .rfoot { margin-top:18px; font-size:11.5px; opacity:.75; letter-spacing:1px; }
+  .again { margin-top:18px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16);
+    color:#ece7f5; }
+  .shot { text-align:center; color:#8f87ad; font-size:12.5px; margin-top:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- start -->
+  <div class="card" id="start">
+    <div class="moon">🌑</div>
+    <h1>测测你的<br>阴暗面人格</h1>
+    <p class="sub">表面上的你，和没人看见的你<br>到底差多远？<br>12 道题，测出你的主阴暗面 + 隐藏副人格</p>
+    <button class="btn" onclick="startQuiz()">开始测试</button>
+    <p class="meta">趣味测试 · 结果仅供娱乐</p>
+  </div>
+
+  <!-- quiz -->
+  <div class="card hidden" id="quiz">
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="qnum" id="qnum"></div>
+    <div class="qtext" id="qtext"></div>
+    <div id="opts"></div>
+    <button class="back" id="backBtn" onclick="goBack()">← 上一题</button>
+  </div>
+
+  <!-- result -->
+  <div class="hidden" id="result">
+    <div class="rcard" id="rcard">
+      <div class="rlabel">你 的 阴 暗 面 人 格</div>
+      <div class="remoji" id="remoji"></div>
+      <div class="rname" id="rname"></div>
+      <div class="rcontrast" id="rcontrast"></div>
+      <p class="rdesc" id="rdesc"></p>
+      <div class="rrow" id="rflaw"></div>
+      <div class="rrow" id="rsub"></div>
+      <div class="rrow" id="radvice"></div>
+      <div class="rquote" id="rquote"></div>
+      <div class="rfoot">阴暗面人格测试 · 碳基小模型</div>
+    </div>
+    <button class="btn again" onclick="location.reload()">再测一次</button>
+    <p class="shot">截图晒出你的阴暗面，看看谁和你同款 🌑</p>
+  </div>
+
+</div>
+
+<script>
+// 类型: A操盘手 B反骨仔 C疯批 D野心家 E占有欲 F冷眼人
+// 12题×4选项, 每种类型恰好出现8次, 计分机会配平
+const QUESTIONS = [
+  { q:"朋友在群里阴阳怪气你，你的第一反应是？", opts:[
+    ["先记下，找个合适的时机不动声色地还回去","A"],
+    ["当场就想怼回去，谁也别想管我怎么说话","B"],
+    ["表面无所谓，心里已经把这句话循环播放一百遍","C"],
+    ["不值得浪费时间，我的精力要留给更重要的事","D"]]},
+  { q:"你最受不了别人对你做哪件事？", opts:[
+    ["把我当傻子，以为我看不出来","C"],
+    ["抢我想要的东西，还装无辜","D"],
+    ["对所有人都一样好，我不是特别的那个","E"],
+    ["在我面前演，我一眼就看穿了还要配合","F"]]},
+  { q:"深夜睡不着的时候，你脑子里通常在想什么？", opts:[
+    ["复盘今天说过的话，哪句说得不够好","E"],
+    ["观察了一天的人和事，在心里给每个人打分","F"],
+    ["下一步棋怎么走，谁能用、谁要防","A"],
+    ["凭什么我要按他们说的活","B"]]},
+  { q:"如果可以拥有一项超能力，你选？", opts:[
+    ["读心术，谁在想什么我全知道","A"],
+    ["没人能命令我，彻底自由","B"],
+    ["让在乎的人眼里只有我","C"],
+    ["心想事成，想要的最后都归我","D"]]},
+  { q:"在一段关系里，你最怕的是？", opts:[
+    ["对方慢慢对我没兴趣了","C"],
+    ["我付出了很多，却没得到相应的回报","D"],
+    ["他对别人比对我好","E"],
+    ["看清一个人之后，装不下去了","F"]]},
+  { q:"别人夸你的时候，你心里想的是？", opts:[
+    ["他夸我的点，正是我想让他看到的","E"],
+    ["夸吧，我什么样我自己清楚","F"],
+    ["这步棋走对了，印象分到手","A"],
+    ["别夸了，我又不是为了讨好谁","B"]]},
+  { q:"团队里有人抢你的功劳，你会？", opts:[
+    ["先忍着，等他露出破绽一并算账","A"],
+    ["直接摊牌，我的东西谁也别想拿走","B"],
+    ["表面笑笑，晚上越想越气，记仇本+1","C"],
+    ["功劳不重要，我要的是最后的位置","D"]]},
+  { q:"你删掉一个人的联系方式，通常是因为？", opts:[
+    ["他让我患得患失，太消耗了","C"],
+    ["他对我已经没有价值了","D"],
+    ["他不只属于我，那不如不要","E"],
+    ["看透了，没意思了","F"]]},
+  { q:"朋友们对你的评价，最常出现的是？", opts:[
+    ["温柔好说话，从来不生气","E"],
+    ["跟谁都聊得来，气氛组组长","F"],
+    ["看着无害，其实很有主意","A"],
+    ["乖乖的，但总觉得有点叛逆","B"]]},
+  { q:"如果人生是一部剧，你想演？", opts:[
+    ["幕后黑手，全剧的棋都是我下的","A"],
+    ["谁都不服的独行侠","B"],
+    ["表面淡然、内心偏执的疯批美人","C"],
+    ["从底层爬到顶端的大女主","D"]]},
+  { q:"你生气的时候是什么样？", opts:[
+    ["不吵不闹，但会冷暴力到对方先崩溃","C"],
+    ["把气变成动力，回去加倍努力","D"],
+    ["翻旧账，一笔一笔都记得清清楚楚","E"],
+    ["直接疏远，在心里把这个人划掉","F"]]},
+  { q:"选一句最像你内心独白的话：", opts:[
+    ["我对你好，是因为你值得；不值得的人，我连演都懒得演","E"],
+    ["热闹是他们的，我什么都看在眼里","F"],
+    ["温柔是我的武器，不是我的性格","A"],
+    ["你们越想管我，我越要活成自己的样子","B"]]}
+];
+
+const RESULTS = {
+  A:{ emoji:"🕸️", name:"白切黑 · 操盘手", contrast:"表面温柔无害 ／ 内心步步为营",
+      bg:"linear-gradient(160deg,#3b2d5c,#171126)",
+      desc:"你看起来是最好说话的那种人：温柔、体贴、从不撕破脸。但只有你自己知道，你说的每一句话、做的每一个决定，心里都过了一遍棋。谁能亲近、谁要提防、什么话该在什么时候说，你门儿清。别人以为你在随波逐流，其实你一直在掌舵。",
+      flaw:"小缺点：太会算，有时候连真心都忍不住要包装一下，累的是自己。",
+      advice:"生存建议：留一两个不用演的人，操盘手也需要下棋盘的时候。",
+      quote:"「温柔是我的武器，不是我的性格。」" },
+  B:{ emoji:"🦴", name:"乖乖女 · 反骨仔", contrast:"表面听话懂事 ／ 内心谁也别管我",
+      bg:"linear-gradient(160deg,#5c2d3a,#1d1016)",
+      desc:"从小到大你都是别人家的孩子：懂事、省心、不惹事。但你心里有一根反骨，越是被安排、被要求、被说教，你越想反着来。你不是不懂事，你只是把所有「不」都攒在心里，攒够了就一次性爆发——然后吓所有人一跳。",
+      flaw:"小缺点：叛逆来得太突然，身边人常常不知道你为什么突然就变了。",
+      advice:"生存建议：小事上多说几次「不」，就不用攒成一次大爆炸。",
+      quote:"「我乖，是因为我愿意，不是因为我怕。」" },
+  C:{ emoji:"🌋", name:"淡人 · 疯批", contrast:"表面佛系无所谓 ／ 内心执念深不见底",
+      bg:"linear-gradient(160deg,#5c3a1e,#1d130b)",
+      desc:"你平时淡淡的：不争、不抢、随便、都行。所有人都以为你没什么在乎的。但你心里有一团火，只是烧得安静——认准的人、认准的事，你能记很多年、等很多年。你的疯不在表面，在那种「表面越平静，心里越汹涌」的反差里。",
+      flaw:"小缺点：什么都憋着，情绪像火山，平时看不见，喷发时自己都怕。",
+      advice:"生存建议：执念不是缺点，但要给它一个出口，别只在深夜里烧。",
+      quote:"「我不是无所谓，我是太有所谓了。」" },
+  D:{ emoji:"👑", name:"甜妹 · 野心家", contrast:"表面软萌好欺负 ／ 内心想要的都要拿到",
+      bg:"linear-gradient(160deg,#6b2d4f,#200f1a)",
+      desc:"你长着一张人畜无害的脸，说话软软的，看起来没什么攻击性。但你的野心比谁都大：想要的位置、想要的生活、想要的人，你心里都标好了价。你不声张，不炫耀，只是一步一步往上走——等别人反应过来，你已经在他们够不着的地方了。",
+      flaw:"小缺点：太能忍、太能装没野心，有时候连自己都骗过去了。",
+      advice:"生存建议：野心不用藏一辈子，偶尔亮出来，能帮你筛选同类。",
+      quote:"「别被我的脸骗了，我想要的，从来没失手过。」" },
+  E:{ emoji:"🔒", name:"清冷 · 占有欲", contrast:"表面高冷疏离 ／ 内心我的就是我的",
+      bg:"linear-gradient(160deg,#1e3a5c,#0b1520)",
+      desc:"你看起来清清冷冷，对谁都不热络，好像什么都不在乎。但对你认准的人和东西，你的占有欲强得惊人：他的时间、他的注意力、他的偏爱，你都想要独一份。你不说，你只是默默观察、默默记账，然后在某个瞬间冷下来——对方还不知道发生了什么。",
+      flaw:"小缺点：占有欲不说出口，就变成了冷暴力和翻旧账，伤人也伤己。",
+      advice:"生存建议：想要偏爱就直说，清冷人设和撒娇并不冲突。",
+      quote:"「我不争不抢，但我的，谁也别碰。」" },
+  F:{ emoji:"👁️", name:"社牛 · 冷眼人", contrast:"表面热情好相处 ／ 内心谁都看得透",
+      bg:"linear-gradient(160deg,#1e5c4a,#0b1f18)",
+      desc:"你是气氛组组长，跟谁都能聊，聚会没你不行。但热闹散场之后，你比谁都清醒：谁在演、谁真心、谁在利用谁，你一眼就看穿了。你对所有人都好，但真正走进你心里的人，一只手数得过来。你的热情是真的，你的疏离也是真的。",
+      flaw:"小缺点：看得太透，容易对人失望，最后谁都不想深交。",
+      advice:"生存建议：看透不说破是本事，但偶尔装一次糊涂，快乐会多一点。",
+      quote:"「我跟谁都聊得来，但我只对极少数人认真。」" }
+};
+
+let idx = 0, answers = [];
+
+function startQuiz(){
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  render();
+}
+function render(){
+  const q = QUESTIONS[idx];
+  document.getElementById('bar').style.width = (idx/QUESTIONS.length*100)+'%';
+  document.getElementById('qnum').textContent = '第 '+(idx+1)+' / '+QUESTIONS.length+' 题';
+  document.getElementById('qtext').textContent = q.q;
+  document.getElementById('backBtn').style.visibility = idx===0 ? 'hidden' : 'visible';
+  const box = document.getElementById('opts'); box.innerHTML='';
+  q.opts.forEach(function(o){
+    const b=document.createElement('button'); b.className='opt'; b.textContent=o[0];
+    b.onclick=function(){ answers[idx]=o[1]; idx++; idx<QUESTIONS.length ? render() : showResult(); };
+    box.appendChild(b);
+  });
+  window.scrollTo(0,0);
+}
+function goBack(){ if(idx>0){ idx--; render(); } }
+function showResult(){
+  const score={A:0,B:0,C:0,D:0,E:0,F:0};
+  answers.forEach(function(a){ score[a]++; });
+  const order=Object.keys(score).sort(function(x,y){ return score[y]-score[x]; });
+  const main=RESULTS[order[0]], sub=RESULTS[order[1]];
+  const pct=Math.round(score[order[0]]/QUESTIONS.length*100);
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('result').classList.remove('hidden');
+  document.getElementById('rcard').style.background=main.bg;
+  document.getElementById('remoji').textContent=main.emoji;
+  document.getElementById('rname').textContent=main.name;
+  document.getElementById('rcontrast').textContent=main.contrast+' · 阴暗面浓度 '+pct+'%';
+  document.getElementById('rdesc').textContent=main.desc;
+  document.getElementById('rflaw').innerHTML='<b>'+main.flaw.split('：')[0]+'：</b>'+main.flaw.split('：')[1];
+  document.getElementById('rsub').innerHTML='<b>隐藏副人格：</b>'+sub.name+'（'+sub.contrast+'）——平时藏得深，关键时刻会冒出来。';
+  document.getElementById('radvice').innerHTML='<b>'+main.advice.split('：')[0]+'：</b>'+main.advice.split('：')[1];
+  document.getElementById('rquote').textContent=main.quote;
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
