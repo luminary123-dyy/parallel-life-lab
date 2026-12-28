@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>测测你被什么困住了</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body {
+    font-family: "Songti SC", "STSong", -apple-system, "PingFang SC", serif;
+    background: linear-gradient(180deg,#f4efe4 0%,#ece4d2 60%,#e2d7bf 100%);
+    color:#3d382c; min-height:100vh;
+    display:flex; align-items:center; justify-content:center; padding:20px 16px;
+  }
+  .wrap { width:100%; max-width:440px; }
+  .card {
+    background: rgba(255,253,247,.82);
+    border:1px solid rgba(122,106,72,.22);
+    border-radius:22px; padding:32px 24px;
+    box-shadow: 0 20px 50px rgba(90,76,48,.16);
+  }
+  .lotus { font-size:42px; text-align:center; margin-bottom:10px; }
+  h1 { font-size:26px; text-align:center; letter-spacing:2px; line-height:1.5; font-weight:700; }
+  .sub { text-align:center; color:#7a6f57; font-size:14.5px; margin:14px 0 28px; line-height:1.9; }
+  .btn {
+    display:block; width:100%; padding:15px; border:none; border-radius:14px;
+    background: linear-gradient(135deg,#5d7261,#42584a);
+    color:#f7f3e8; font-size:16px; letter-spacing:4px; cursor:pointer; font-family:inherit;
+  }
+  .btn:active { transform:scale(.98); }
+  .meta { text-align:center; color:#9a8d6f; font-size:12px; margin-top:16px; letter-spacing:1px; }
+  .progress { height:4px; background:rgba(122,106,72,.18); border-radius:99px; overflow:hidden; margin-bottom:8px; }
+  .bar { height:100%; background:linear-gradient(90deg,#8aa48d,#42584a); border-radius:99px; transition:width .35s ease; }
+  .qnum { color:#9a8d6f; font-size:12px; letter-spacing:3px; margin-bottom:14px; }
+  .qtext { font-size:19px; line-height:1.7; margin-bottom:22px; font-weight:700; }
+  .opt {
+    display:block; width:100%; text-align:left; padding:15px 16px; margin-bottom:11px;
+    background:rgba(255,255,255,.6); border:1px solid rgba(122,106,72,.25);
+    border-radius:14px; color:#3d382c; font-size:15px; line-height:1.6; cursor:pointer; font-family:inherit;
+  }
+  .opt:active { background:rgba(93,114,97,.18); border-color:#5d7261; }
+  .back { background:none; border:none; color:#9a8d6f; font-size:13px; cursor:pointer; padding:6px 0; font-family:inherit; }
+  .hidden { display:none; }
+  .rcard { border-radius:22px; padding:32px 24px; text-align:center; position:relative; overflow:hidden;
+    box-shadow:0 20px 50px rgba(90,76,48,.22); color:#f7f3e8; }
+  .rcard::before { content:""; position:absolute; inset:0;
+    background:radial-gradient(90% 55% at 50% 0%, rgba(255,255,255,.25), transparent 60%); pointer-events:none; }
+  .rlabel { font-size:12px; letter-spacing:5px; opacity:.9; }
+  .remoji { font-size:54px; margin:14px 0 6px; }
+  .rname { font-size:30px; font-weight:800; letter-spacing:3px; line-height:1.4; }
+  .rcontrast { margin:14px auto 0; display:inline-block; padding:7px 16px; border-radius:99px;
+    background:rgba(0,0,0,.22); font-size:13.5px; letter-spacing:1px; }
+  .rdesc { text-align:left; font-size:15px; line-height:1.95; margin:20px 0 0; }
+  .rrow { text-align:left; margin-top:14px; font-size:14.5px; line-height:1.85;
+    background:rgba(0,0,0,.18); border-radius:14px; padding:13px 15px; }
+  .rquote { margin-top:22px; font-size:16.5px; font-weight:700; line-height:1.7; letter-spacing:1px; }
+  .rfoot { margin-top:18px; font-size:11.5px; opacity:.8; letter-spacing:2px; }
+  .again { margin-top:18px; background:rgba(255,253,247,.7); border:1px solid rgba(122,106,72,.3); color:#3d382c; }
+  .shot { text-align:center; color:#7a6f57; font-size:12.5px; margin-top:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="card" id="start">
+    <div class="lotus">🪷</div>
+    <h1>测测你被<br>什么困住了</h1>
+    <p class="sub">人生不是考试，是游乐场<br>认真玩，轻轻放<br>12 道题，看看你的执念在哪里</p>
+    <button class="btn" onclick="startQuiz()">开始测试</button>
+    <p class="meta">趣味测试 · 结果仅供娱乐</p>
+  </div>
+
+  <div class="card hidden" id="quiz">
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="qnum" id="qnum"></div>
+    <div class="qtext" id="qtext"></div>
+    <div id="opts"></div>
+    <button class="back" id="backBtn" onclick="goBack()">← 上一题</button>
+  </div>
+
+  <div class="hidden" id="result">
+    <div class="rcard" id="rcard">
+      <div class="rlabel">你 的 人 生 执 念</div>
+      <div class="remoji" id="remoji"></div>
+      <div class="rname" id="rname"></div>
+      <div class="rcontrast" id="rcontrast"></div>
+      <p class="rdesc" id="rdesc"></p>
+      <div class="rrow" id="rflaw"></div>
+      <div class="rrow" id="rsub"></div>
+      <div class="rrow" id="radvice"></div>
+      <div class="rquote" id="rquote"></div>
+      <div class="rfoot">人生执念测试 · 碳基小模型</div>
+    </div>
+    <button class="btn again" onclick="location.reload()">再测一次</button>
+    <p class="shot">截图晒出你的执念，看看谁和你困在同一处 🪷</p>
+  </div>
+
+</div>
+
+<script>
+// 类型: A名 B情 C胜负 D完美 E认可 F控制
+// 12题×4选项, 每种类型恰好出现8次, 计分机会配平
+const QUESTIONS = [
+  { q:"深夜睡不着，你脑子里转得最多的是？", opts:[
+    ["白天那句话，我是不是显得很没面子","A"],
+    ["他到底爱不爱我，那句话是什么意思","B"],
+    ["那件事我明明可以赢，为什么输了","C"],
+    ["还有好多事没做到最好，越想越焦虑","D"]]},
+  { q:"朋友突然过得比你好很多，你的第一反应是？", opts:[
+    ["替她开心，但心里有点堵，想较劲","C"],
+    ["我是不是也该更努力一点了","D"],
+    ["她会不会就看不上我了","E"],
+    ["以后的聚会，还能不能按我习惯的来","F"]]},
+  { q:"你最怕别人怎么评价你？", opts:[
+    ["怕被说没出息、混得不好","E"],
+    ["怕计划被打乱，事情脱离掌控","F"],
+    ["怕在人前出丑、丢面子","A"],
+    ["怕被说冷漠、不够爱","B"]]},
+  { q:"一段关系里，什么最让你难受？", opts:[
+    ["在朋友面前，他让我下不来台","A"],
+    ["他忽冷忽热，我整颗心都悬着","B"],
+    ["吵架吵输了，比吵架本身还难受","C"],
+    ["这段关系和我想象中的样子不一样","D"]]},
+  { q:"发了一条朋友圈/小红书之后，你会？", opts:[
+    ["隔几分钟看一次点赞，少了就想删","C"],
+    ["反复检查有没有错别字、照片够不够好","D"],
+    ["在意谁点赞了、谁没点赞","E"],
+    ["发之前就想好了每个人的反应","F"]]},
+  { q:"如果可以立刻放下一样东西，你选？", opts:[
+    ["对某个人的惦记","E"],
+    ["对未知的恐惧","F"],
+    ["对面子的在意","A"],
+    ["对一段感情的执着","B"]]},
+  { q:"工作中最让你崩溃的瞬间是？", opts:[
+    ["当众被批评，脸都丢尽了","A"],
+    ["喜欢的人和别人走得很近","B"],
+    ["明明我做得更好，机会给了别人","C"],
+    ["交出去的东西有一点瑕疵","D"]]},
+  { q:"你羡慕别人，通常羡慕什么？", opts:[
+    ["她好像从来不内耗，活得好松弛","C"],
+    ["她什么都做得又快又好","D"],
+    ["她到哪儿都受欢迎","E"],
+    ["她的生活井井有条，一切尽在掌握","F"]]},
+  { q:"做决定时，你最常卡在哪一步？", opts:[
+    ["怕选错了被人笑话","E"],
+    ["怕选了之后局面失控","F"],
+    ["怕这个选择显得我不够体面","A"],
+    ["怕这个选择会失去某个人","B"]]},
+  { q:"选一句最戳你的话：", opts:[
+    ["人活一口气，面子不能丢","A"],
+    ["爱一个人，就想把全世界都给他","B"],
+    ["我可以输，但不能输给她","C"],
+    ["要么不做，要做就做到最好","D"]]},
+  { q:"你快乐的时候，通常是因为？", opts:[
+    ["赢了一件在意很久的事","C"],
+    ["把一件事做得无可挑剔","D"],
+    ["被人夸了、被看见了","E"],
+    ["一切都按计划顺利进行","F"]]},
+  { q:"如果人生是一场游戏，你最想改掉自己的哪一点？", opts:[
+    ["太在意别人的眼光","E"],
+    ["太想掌控一切","F"],
+    ["太要面子","A"],
+    ["太容易为情所困","B"]]}
+];
+
+const RESULTS = {
+  A:{ emoji:"🏮", name:"困于名", contrast:"面子是你的牢笼",
+      bg:"linear-gradient(160deg,#8a5a44,#4a2f22)",
+      desc:"你其实没那么在乎输赢，你在乎的是「看起来怎么样」。体面、身份、别人眼里的你——这些虚的东西，常常比你真实的感受还重要。你为面子花掉的力气，够你舒舒服服活好几遍了。",
+      flaw:"松绑的话：名者，实之宾也。面子是给别人看的，日子是自己过的。",
+      advice:"小练习：故意做一件有点丢脸但无伤大雅的小事，你会发现天没塌。",
+      quote:"「放下面子的人，才真正有面子。」" },
+  B:{ emoji:"🌙", name:"困于情", contrast:"爱得太满，把自己弄丢了",
+      bg:"linear-gradient(160deg,#6b5b8a,#352a4a)",
+      desc:"你一旦爱上，就全心全意，喜怒哀乐都系在一个人身上。对方一句话能让你开心一整天，也能让你失眠一整夜。你不是不独立，你只是把心交出去的时候，忘了给自己留一份。",
+      flaw:"松绑的话：情深不寿，慧极必伤。爱是锦上添花，不是雪中送炭。",
+      advice:"小练习：每天留一小时，只做取悦自己的事，不向任何人汇报。",
+      quote:"「先爱自己，再爱世界，顺序别反了。」" },
+  C:{ emoji:"⚔️", name:"困于胜负", contrast:"什么都要赢，输一次难受一周",
+      bg:"linear-gradient(160deg,#7a4a4a,#3d2222)",
+      desc:"你的字典里没有「算了」。吵架要赢，工作要赢，连朋友过得好你都要暗暗较劲。赢的时候确实爽，但你有没有发现，你的快乐越来越短暂，焦虑却越来越长——因为总有下一场要赢。",
+      flaw:"松绑的话：不争，故天下莫能与之争。退一步不是输，是换个玩法。",
+      advice:"小练习：这周主动让一次，看看心里是难受，还是意外地轻松。",
+      quote:"「人生不是擂台，是游乐场。」" },
+  D:{ emoji:"🪞", name:"困于完美", contrast:"事事要最好，累死在细节里",
+      bg:"linear-gradient(160deg,#5d7261,#2e3d33)",
+      desc:"你对自己是真的狠：方案改八遍，照片修半天，一句话没说好能复盘一晚上。别人看你优秀，你自己只看到瑕疵。完美主义听起来是优点，其实是把快乐的门槛抬到了够不着的地方。",
+      flaw:"松绑的话：大成若缺，其用不弊。缺口不是缺陷，是光进来的地方。",
+      advice:"小练习：交一次 80 分的答卷，你会发现世界照样运转。",
+      quote:"「完成比完美重要，快乐比完成重要。」" },
+  E:{ emoji:"👀", name:"困于认可", contrast:"活在别人的评价里",
+      bg:"linear-gradient(160deg,#8a7a4a,#4a3f22)",
+      desc:"你的心情常常由别人决定：一句夸奖能开心半天，一个冷淡的眼神能想一晚上。你太想被喜欢、被看见、被肯定了，于是慢慢活成了别人期待的样子，却越来越不知道自己想要什么。",
+      flaw:"松绑的话：应无所住，而生其心。别人的评价是天气，不是你的气候。",
+      advice:"小练习：做一件不发朋友圈的好事，快乐只留给自己。",
+      quote:"「你不需要被所有人喜欢，你只需要喜欢自己。」" },
+  F:{ emoji:"🧭", name:"困于控制", contrast:"什么都要按计划来",
+      bg:"linear-gradient(160deg,#4a6b7a,#22363d)",
+      desc:"你喜欢一切尽在掌握：计划列好，变量排除，连惊喜都要在预期之内。失控对你来说不是小事，是天塌。你活得很用力，也很累——因为人生偏偏是最不听计划的东西。",
+      flaw:"松绑的话：水善利万物而不争。顺势而为，不是放弃，是省力。",
+      advice:"小练习：这周留半天不做任何计划，走到哪算哪。",
+      quote:"「放下控制，人生反而开始流动。」" }
+};
+
+let idx = 0, answers = [];
+
+function startQuiz(){
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  render();
+}
+function render(){
+  const q = QUESTIONS[idx];
+  document.getElementById('bar').style.width = (idx/QUESTIONS.length*100)+'%';
+  document.getElementById('qnum').textContent = '第 '+(idx+1)+' / '+QUESTIONS.length+' 题';
+  document.getElementById('qtext').textContent = q.q;
+  document.getElementById('backBtn').style.visibility = idx===0 ? 'hidden' : 'visible';
+  const box = document.getElementById('opts'); box.innerHTML='';
+  q.opts.forEach(function(o){
+    const b=document.createElement('button'); b.className='opt'; b.textContent=o[0];
+    b.onclick=function(){ answers[idx]=o[1]; idx++; idx<QUESTIONS.length ? render() : showResult(); };
+    box.appendChild(b);
+  });
+  window.scrollTo(0,0);
+}
+function goBack(){ if(idx>0){ idx--; render(); } }
+function showResult(){
+  const score={A:0,B:0,C:0,D:0,E:0,F:0};
+  answers.forEach(function(a){ score[a]++; });
+  const order=Object.keys(score).sort(function(x,y){ return score[y]-score[x]; });
+  const main=RESULTS[order[0]], sub=RESULTS[order[1]];
+  const xiaoyao=Math.max(35, 100-Math.round(score[order[0]]/QUESTIONS.length*100));
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('result').classList.remove('hidden');
+  document.getElementById('rcard').style.background=main.bg;
+  document.getElementById('remoji').textContent=main.emoji;
+  document.getElementById('rname').textContent=main.name;
+  document.getElementById('rcontrast').textContent=main.contrast+' · 逍遥指数 '+xiaoyao+'%';
+  document.getElementById('rdesc').textContent=main.desc;
+  document.getElementById('rflaw').textContent=main.flaw;
+  document.getElementById('rsub').innerHTML='<b>副执念：</b>'+sub.name+'（'+sub.contrast+'）——平时不显眼，累的时候会冒出来。';
+  document.getElementById('radvice').textContent=main.advice;
+  document.getElementById('rquote').textContent=main.quote;
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
