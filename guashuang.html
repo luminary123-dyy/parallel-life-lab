@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>刮霜花</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;overflow:hidden;background:#1b2735;font-family:"Songti SC","STSong","PingFang SC",serif}
+  #stage{position:relative;width:100%;max-width:480px;height:100dvh;margin:0 auto;overflow:hidden}
+  canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+  #scene{z-index:1}
+  #frost{z-index:2;cursor:pointer}
+  #frame{position:absolute;inset:0;z-index:3;pointer-events:none;
+    box-shadow:inset 0 0 0 14px #4a3826,inset 0 0 0 18px #6b5236,inset 0 0 90px rgba(0,0,0,.45)}
+  #frame::before,#frame::after{content:"";position:absolute;background:#4a3826}
+  #frame::before{left:50%;top:0;width:10px;height:100%;transform:translateX(-50%);box-shadow:0 0 0 2px #6b5236}
+  #frame::after{top:38%;left:0;height:10px;width:100%;box-shadow:0 0 0 2px #6b5236}
+  #hint{position:absolute;z-index:4;left:0;right:0;top:9%;text-align:center;color:#fff;
+    text-shadow:0 2px 14px rgba(20,40,70,.8);pointer-events:none;transition:opacity .6s}
+  #hint .big{font-size:34px;letter-spacing:8px;font-weight:700}
+  #hint .small{margin-top:8px;font-size:14px;letter-spacing:3px;opacity:.92}
+  #done{position:absolute;z-index:4;left:0;right:0;bottom:9%;text-align:center;color:#fff;opacity:0;
+    transition:opacity 1.2s;pointer-events:none;text-shadow:0 2px 16px rgba(20,40,70,.85)}
+  #done .line{font-size:22px;letter-spacing:5px}
+  #done .sub{margin-top:8px;font-size:13px;letter-spacing:3px;opacity:.9}
+  #again{position:absolute;z-index:5;left:50%;bottom:3.5%;transform:translateX(-50%);
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.55);color:#fff;
+    padding:9px 26px;border-radius:99px;font-size:14px;letter-spacing:3px;cursor:pointer;
+    font-family:inherit;backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .8s}
+  #again.show{opacity:1;pointer-events:auto}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene"></canvas>
+  <canvas id="frost"></canvas>
+  <div id="frame"></div>
+  <div id="hint"><div class="big">刮 霜 花</div><div class="small">手指划过玻璃，看看窗外</div></div>
+  <div id="done"><div class="line">窗外有雪，屋里有光</div><div class="sub">这个冬天，慢慢过</div></div>
+  <button id="again" onclick="location.reload()">再刮一次</button>
+</div>
+<script>
+const stage=document.getElementById('stage');
+const scene=document.getElementById('scene'), frost=document.getElementById('frost');
+const sctx=scene.getContext('2d'), fctx=frost.getContext('2d');
+let W,H,DPR=Math.min(devicePixelRatio||1,2);
+
+function resize(){
+  W=stage.clientWidth; H=stage.clientHeight;
+  [scene,frost].forEach(c=>{c.width=W*DPR;c.height=H*DPR});
+  sctx.setTransform(DPR,0,0,DPR,0,0); fctx.setTransform(DPR,0,0,DPR,0,0);
+  drawScene(); drawFrost();
+}
+
+/* ---------- 窗外雪景 ---------- */
+let snow=[],houses=[];
+function drawScene(){
+  const g=sctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#16283f');g.addColorStop(.45,'#2c4a6b');g.addColorStop(.75,'#7d9bb8');g.addColorStop(1,'#dfe9f2');
+  sctx.fillStyle=g;sctx.fillRect(0,0,W,H);
+  // 月亮
+  const mx=W*.78,my=H*.14;
+  const mg=sctx.createRadialGradient(mx,my,4,mx,my,70);
+  mg.addColorStop(0,'rgba(255,248,220,.95)');mg.addColorStop(.25,'rgba(255,244,200,.55)');mg.addColorStop(1,'rgba(255,244,200,0)');
+  sctx.fillStyle=mg;sctx.beginPath();sctx.arc(mx,my,70,0,7);sctx.fill();
+  sctx.fillStyle='#fdf6dd';sctx.beginPath();sctx.arc(mx,my,26,0,7);sctx.fill();
+  // 远山
+  sctx.fillStyle='#3d5a78';
+  sctx.beginPath();sctx.moveTo(0,H*.62);
+  for(let x=0;x<=W;x+=20)sctx.lineTo(x,H*.62-Math.sin(x*.012)*34-Math.sin(x*.03)*12);
+  sctx.lineTo(W,H);sctx.lineTo(0,H);sctx.fill();
+  // 雪地
+  const gg=sctx.createLinearGradient(0,H*.72,0,H);
+  gg.addColorStop(0,'#cfe0ee');gg.addColorStop(1,'#f4f8fc');
+  sctx.fillStyle=gg;
+  sctx.beginPath();sctx.moveTo(0,H*.76);
+  for(let x=0;x<=W;x+=20)sctx.lineTo(x,H*.76-Math.sin(x*.015+2)*16);
+  sctx.lineTo(W,H);sctx.lineTo(0,H);sctx.fill();
+  // 小屋
+  houses=[];
+  const base=H*.80;
+  [[.08,64,52],[.30,84,66],[.56,58,48],[.76,78,60]].forEach(([fx,w,h],i)=>{
+    const x=fx*W,y=base-h+((i%2)*10);
+    houses.push({x,y,w,h});
+    sctx.fillStyle=i%2?'#5a4632':'#4c3a2a';sctx.fillRect(x,y,w,h);
+    sctx.fillStyle='#3a2c1e';
+    sctx.beginPath();sctx.moveTo(x-8,y);sctx.lineTo(x+w/2,y-h*.55);sctx.lineTo(x+w+8,y);sctx.closePath();sctx.fill();
+    sctx.fillStyle='#eef4fa';
+    sctx.beginPath();sctx.moveTo(x-8,y);sctx.lineTo(x+w/2,y-h*.55);sctx.lineTo(x+w+8,y);
+    sctx.lineTo(x+w+2,y+3);sctx.lineTo(x+w/2,y-h*.55+7);sctx.lineTo(x-2,y+3);sctx.closePath();sctx.fill();
+    // 暖窗
+    for(let r=0;r<2;r++)for(let c=0;c<2;c++){
+      const wx=x+10+c*(w/2),wy=y+12+r*(h/2.4);
+      const wg=sctx.createRadialGradient(wx+7,wy+8,1,wx+7,wy+8,26);
+      wg.addColorStop(0,'rgba(255,196,90,.9)');wg.addColorStop(1,'rgba(255,196,90,0)');
+      sctx.fillStyle=wg;sctx.fillRect(wx-18,wy-18,50,52);
+      sctx.fillStyle='#ffcf7d';sctx.fillRect(wx,wy,14,16);
+      sctx.strokeStyle='#4c3a2a';sctx.lineWidth=2;sctx.strokeRect(wx,wy,14,16);
+      sctx.beginPath();sctx.moveTo(wx+7,wy);sctx.lineTo(wx+7,wy+16);sctx.stroke();
+    }
+    // 烟囱烟
+    sctx.fillStyle='rgba(255,255,255,.5)';
+    for(let s=0;s<4;s++){sctx.beginPath();sctx.arc(x+w*.72+s*4,y-h*.55-10-s*13,5+s*2.4,0,7);sctx.fill()}
+  });
+  // 松树
+  [[.02,.86,90],[.46,.88,70],[.94,.87,96],[.66,.90,56]].forEach(([fx,fy,th])=>{
+    const x=fx*W,y=fy*H;
+    sctx.fillStyle='#2c4a3e';
+    for(let i=0;i<3;i++){
+      const tw=th*(.62-i*.16),ty=y-th+i*th*.3;
+      sctx.beginPath();sctx.moveTo(x-tw/2,ty+th*.42);sctx.lineTo(x,ty);sctx.lineTo(x+tw/2,ty+th*.42);sctx.closePath();sctx.fill();
+      sctx.fillStyle='rgba(240,248,255,.85)';
+      sctx.beginPath();sctx.moveTo(x-tw*.32,ty+th*.3);sctx.lineTo(x,ty);sctx.lineTo(x+tw*.32,ty+th*.3);
+      sctx.lineTo(x+tw*.2,ty+th*.32);sctx.lineTo(x,ty+th*.1);sctx.lineTo(x-tw*.2,ty+th*.32);sctx.closePath();sctx.fill();
+      sctx.fillStyle='#2c4a3e';
+    }
+  });
+  // 路灯
+  const lx=W*.5,ly=H*.84;
+  const lg=sctx.createRadialGradient(lx,ly-64,2,lx,ly-64,60);
+  lg.addColorStop(0,'rgba(255,210,120,.95)');lg.addColorStop(1,'rgba(255,210,120,0)');
+  sctx.fillStyle=lg;sctx.beginPath();sctx.arc(lx,ly-64,60,0,7);sctx.fill();
+  sctx.strokeStyle='#2e2a26';sctx.lineWidth=4;
+  sctx.beginPath();sctx.moveTo(lx,ly);sctx.lineTo(lx,ly-64);sctx.stroke();
+  sctx.fillStyle='#ffe2a0';sctx.beginPath();sctx.arc(lx,ly-68,7,0,7);sctx.fill();
+  // 雪花
+  snow=Array.from({length:130},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,s:.4+Math.random()*1.1,ph:Math.random()*7}));
+}
+function tickSnow(t){
+  // 重绘静态层太贵: 只在雪景上叠雪花并用半透明覆盖制造拖尾感不可行,
+  // 改为每帧重画场景(元素不多, 性能可接受)
+  drawSceneStatic();
+  sctx.fillStyle='rgba(255,255,255,.92)';
+  snow.forEach(f=>{
+    f.y+=f.s; f.x+=Math.sin(t/900+f.ph)*.35;
+    if(f.y>H+4){f.y=-4;f.x=Math.random()*W}
+    if(f.x>W+4)f.x=-4; if(f.x<-4)f.x=W+4;
+    sctx.beginPath();sctx.arc(f.x,f.y,f.r,0,7);sctx.fill();
+  });
+  requestAnimationFrame(tickSnow);
+}
+let staticCache=null;
+function drawSceneStatic(){
+  if(!staticCache){
+    staticCache=document.createElement('canvas');
+    staticCache.width=W*DPR;staticCache.height=H*DPR;
+    const c=staticCache.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);
+    const keep=sctx; // drawScene 用 sctx, 先把当前画面拷走
+    drawScene();
+    c.drawImage(scene,0,0,W,H);
+  }
+  sctx.clearRect(0,0,W,H);
+  sctx.drawImage(staticCache,0,0,W,H);
+}
+
+/* ---------- 霜花层 ---------- */
+function drawFrost(){
+  const g=fctx.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,'rgba(226,238,248,.97)');
+  g.addColorStop(.5,'rgba(205,224,240,.96)');
+  g.addColorStop(1,'rgba(232,242,250,.97)');
+  fctx.globalCompositeOperation='source-over';
+  fctx.fillStyle=g;fctx.fillRect(0,0,W,H);
+  // 霜花结晶: 从四角和边缘向内生长的枝杈
+  fctx.strokeStyle='rgba(255,255,255,.85)';
+  function branch(x,y,ang,len,w,depth){
+    if(depth<=0||len<4)return;
+    const nx=x+Math.cos(ang)*len,ny=y+Math.sin(ang)*len;
+    fctx.lineWidth=w;fctx.beginPath();fctx.moveTo(x,y);fctx.lineTo(nx,ny);fctx.stroke();
+    branch(nx,ny,ang-.5,len*.72,w*.7,depth-1);
+    branch(nx,ny,ang+.5,len*.72,w*.7,depth-1);
+    branch(nx,ny,ang+(Math.random()-.5)*.3,len*.8,w*.8,depth-1);
+  }
+  const seeds=[];
+  for(let i=0;i<26;i++)seeds.push([Math.random()*W,0,Math.PI/2]);
+  for(let i=0;i<26;i++)seeds.push([Math.random()*W,H,-Math.PI/2]);
+  for(let i=0;i<18;i++)seeds.push([0,Math.random()*H,0]);
+  for(let i=0;i<18;i++)seeds.push([W,Math.random()*H,Math.PI]);
+  seeds.forEach(([x,y,a])=>branch(x,y,a+(Math.random()-.5)*.7,26+Math.random()*40,1.6,5));
+  // 细碎冰晶点
+  fctx.fillStyle='rgba(255,255,255,.75)';
+  for(let i=0;i<900;i++){
+    fctx.beginPath();fctx.arc(Math.random()*W,Math.random()*H,Math.random()*1.6,0,7);fctx.fill();
+  }
+  // 中央薄雾(让标题可读但保留霜感)
+  const cg=fctx.createRadialGradient(W/2,H*.42,10,W/2,H*.42,W*.62);
+  cg.addColorStop(0,'rgba(240,248,255,.35)');cg.addColorStop(1,'rgba(240,248,255,0)');
+  fctx.fillStyle=cg;fctx.fillRect(0,0,W,H);
+}
+
+/* ---------- 刮擦 ---------- */
+let scraping=false,last=null,scraped=0,totalMoves=0,finished=false;
+let audioCtx=null,noiseGain=null;
+function initAudio(){
+  if(audioCtx)return;
+  try{
+    audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    const len=audioCtx.sampleRate*1;
+    const buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
+    const d=buf.getChannelData(0);
+    for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*.6;
+    const src=audioCtx.createBufferSource();src.buffer=buf;src.loop=true;
+    const filter=audioCtx.createBiquadFilter();filter.type='bandpass';filter.frequency.value=3800;filter.Q.value=.7;
+    noiseGain=audioCtx.createGain();noiseGain.gain.value=0;
+    src.connect(filter).connect(noiseGain).connect(audioCtx.destination);
+    src.start();
+  }catch(e){}
+}
+function scrapeTo(x,y){
+  fctx.globalCompositeOperation='destination-out';
+  const R=42;
+  if(last){
+    const dist=Math.hypot(x-last.x,y-last.y),steps=Math.max(1,Math.floor(dist/8));
+    for(let i=0;i<=steps;i++){
+      const px=last.x+(x-last.x)*i/steps,py=last.y+(y-last.y)*i/steps;
+      const rg=fctx.createRadialGradient(px,py,2,px,py,R);
+      rg.addColorStop(0,'rgba(0,0,0,1)');rg.addColorStop(.75,'rgba(0,0,0,.92)');rg.addColorStop(1,'rgba(0,0,0,0)');
+      fctx.fillStyle=rg;fctx.beginPath();fctx.arc(px,py,R,0,7);fctx.fill();
+    }
+    scraped+=dist;
+  }
+  last={x,y};
+  totalMoves++;
+  if(totalMoves===3)document.getElementById('hint').style.opacity=0;
+  if(!finished&&scraped>W*H/260){ // 刮掉足够多
+    finished=true;
+    document.getElementById('done').style.opacity=1;
+    document.getElementById('again').classList.add('show');
+  }
+}
+function pos(e){
+  const r=frost.getBoundingClientRect();
+  const t=e.touches?e.touches[0]:e;
+  return {x:t.clientX-r.left,y:t.clientY-r.top};
+}
+frost.addEventListener('pointerdown',e=>{
+  initAudio();if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();
+  scraping=true;last=null;const p=pos(e);scrapeTo(p.x,p.y);
+  if(noiseGain)noiseGain.gain.linearRampToValueAtTime(.12,audioCtx.currentTime+.05);
+});
+frost.addEventListener('pointermove',e=>{
+  if(!scraping)return;
+  const p=pos(e);scrapeTo(p.x,p.y);
+  if(noiseGain)noiseGain.gain.linearRampToValueAtTime(.14,audioCtx.currentTime+.03);
+});
+function endScrape(){
+  scraping=false;last=null;
+  if(noiseGain)noiseGain.gain.linearRampToValueAtTime(0,audioCtx.currentTime+.12);
+}
+frost.addEventListener('pointerup',endScrape);
+frost.addEventListener('pointercancel',endScrape);
+frost.addEventListener('pointerleave',endScrape);
+
+resize();
+requestAnimationFrame(tickSnow);
+addEventListener('resize',()=>{staticCache=null;resize()});
+</script>
+</body>
+</html>
