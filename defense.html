@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>心理防御机制测评</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:"Songti SC","STSong","Noto Serif SC",serif;background:#f4f1ea;color:#2e2a24;
+    min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:28px 16px 40px}
+  .wrap{width:100%;max-width:520px}
+  .card{background:#fbf9f4;border:1px solid #ddd4c2;border-radius:6px;padding:36px 28px;
+    box-shadow:0 10px 34px rgba(80,68,45,.10)}
+  .kicker{text-align:center;font-size:12px;letter-spacing:6px;color:#8a7a5c;margin-bottom:14px}
+  h1{font-size:27px;text-align:center;font-weight:700;letter-spacing:2px;line-height:1.5}
+  .rule{width:52px;height:1.5px;background:#a68d5f;margin:20px auto}
+  .intro{font-size:14.5px;line-height:2;color:#4d463a;text-align:justify}
+  .intro b{color:#2e2a24}
+  .btn{display:block;width:100%;padding:15px;border:none;border-radius:4px;background:#3d4a42;color:#f4f1ea;
+    font-size:15.5px;letter-spacing:6px;cursor:pointer;font-family:inherit;margin-top:28px}
+  .btn:active{opacity:.88}
+  .note{font-size:12px;color:#9a8d72;line-height:1.9;margin-top:18px;text-align:justify}
+  .progress{height:3px;background:#e4dcc9;border-radius:99px;overflow:hidden;margin-bottom:10px}
+  .bar{height:100%;background:#3d4a42;transition:width .35s ease}
+  .qnum{font-size:12px;letter-spacing:3px;color:#9a8d72;margin-bottom:16px}
+  .qtext{font-size:17.5px;line-height:1.85;margin-bottom:24px;font-weight:700}
+  .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+  .scale button{padding:13px 2px;background:#fff;border:1px solid #cfc3a8;border-radius:4px;
+    font-family:inherit;font-size:12.5px;color:#4d463a;cursor:pointer;line-height:1.5}
+  .scale button:active,.scale button.sel{background:#3d4a42;color:#f4f1ea;border-color:#3d4a42}
+  .scale-labels{display:flex;justify-content:space-between;font-size:11.5px;color:#9a8d72;margin-top:9px}
+  .back{background:none;border:none;color:#9a8d72;font-size:13px;cursor:pointer;padding:14px 0 0;font-family:inherit}
+  .hidden{display:none}
+  .rlabel{font-size:12px;letter-spacing:6px;color:#8a7a5c;text-align:center}
+  .rname{font-size:30px;font-weight:700;text-align:center;letter-spacing:3px;margin:12px 0 4px}
+  .ren{text-align:center;font-size:13px;color:#9a8d72;letter-spacing:2px;font-style:italic}
+  .rdesc{font-size:14.5px;line-height:2.05;color:#3d382e;text-align:justify;margin-top:20px}
+  h2{font-size:15px;letter-spacing:3px;margin:28px 0 14px;padding-bottom:8px;border-bottom:1px solid #ddd4c2}
+  .prof-row{display:grid;grid-template-columns:64px 1fr 40px;align-items:center;gap:10px;margin-bottom:11px;font-size:13.5px}
+  .prof-track{height:9px;background:#eae3d2;border-radius:99px;overflow:hidden}
+  .prof-fill{height:100%;border-radius:99px}
+  .prof-val{text-align:right;color:#8a7a5c}
+  .sec{font-size:14.5px;line-height:2.05;color:#3d382e;text-align:justify}
+  .sec b{color:#2e2a24}
+  .refs{font-size:11.5px;color:#9a8d72;line-height:1.95;text-align:justify}
+  .again{background:#fff;border:1px solid #cfc3a8;color:#4d463a}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="start">
+    <div class="kicker">心 理 测 评</div>
+    <h1>心理防御机制测评</h1>
+    <div class="rule"></div>
+    <p class="intro">心理防御机制（defense mechanisms）是自我在面对焦虑与心理冲突时，无意识地采用的自我保护方式。这一概念由弗洛伊德提出，其女安娜·弗洛伊德在《自我与防御机制》（1936）中系统化；精神科医生乔治·威兰特（George Vaillant）在此基础上提出了防御机制的<b>成熟度层级</b>理论。</p>
+    <p class="intro" style="margin-top:12px">本测评共 <b>24 题</b>，采用五点量表，测量六种常见防御机制的使用倾向：<b>否认、压抑、投射、合理化、升华、幽默</b>。请根据你<b>一贯的真实反应</b>作答，而非你希望自己成为的样子。</p>
+    <button class="btn" onclick="startQuiz()">开始测评</button>
+    <p class="note">说明：本测评为基于防御机制理论编制的自评工具，用于自我探索与心理学知识普及，不构成临床诊断。如存在持续的情绪困扰，建议寻求专业心理咨询或精神科评估。</p>
+  </div>
+
+  <div class="card hidden" id="quiz">
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="qnum" id="qnum"></div>
+    <div class="qtext" id="qtext"></div>
+    <div class="scale" id="scale"></div>
+    <div class="scale-labels"><span>完全不符合</span><span>完全符合</span></div>
+    <button class="back" id="backBtn" onclick="goBack()">← 上一题</button>
+  </div>
+
+  <div class="card hidden" id="result">
+    <div class="rlabel">你 的 主 要 防 御 机 制</div>
+    <div class="rname" id="rname"></div>
+    <div class="ren" id="ren"></div>
+    <p class="rdesc" id="rdesc"></p>
+
+    <h2>六种机制倾向剖面</h2>
+    <div id="profile"></div>
+    <p class="note">分值为该机制 4 道题目的平均分（1–5 分）。防御机制并非单一使用，剖面反映的是相对倾向。</p>
+
+    <h2>成熟度层级</h2>
+    <p class="sec" id="maturity"></p>
+
+    <h2>次要防御机制</h2>
+    <p class="sec" id="secondary"></p>
+
+    <h2>发展建议</h2>
+    <p class="sec" id="advice"></p>
+
+    <div class="rule"></div>
+    <p class="refs">理论来源：Freud, S. (1926). <i>Inhibitions, Symptoms and Anxiety</i>；Freud, A. (1936). <i>The Ego and the Mechanisms of Defence</i>；Vaillant, G. E. (1977). <i>Adaptation to Life</i>；Bond, M. et al. (1983). Defense Style Questionnaire (DSQ)。本测评题目为理论取向的自编条目，未经临床标准化常模校准，结果仅供自我探索参考。</p>
+    <button class="btn again" onclick="location.reload()">重新测评</button>
+  </div>
+</div>
+
+<script>
+// 六种机制: DN否认 RP压抑 PJ投射 RT合理化 SB升华 HM幽默, 每种4题, 共24题, 五点量表
+const ITEMS=[
+ ["遇到难以接受的消息时，我的第一反应是「这不可能，一定是搞错了」。","DN"],
+ ["心里难受的时候，我通常不会表现出来，别人也看不出来。","RP"],
+ ["我觉得周围的人对我多少有些敌意或不满。","PJ"],
+ ["事情没做好时，我能很快找到客观原因，心里也就释然了。","RT"],
+ ["压力大的时候，我会把精力投入工作、学习或创作中。","SB"],
+ ["再尴尬的场面，我也能用一句玩笑化解。","HM"],
+ ["有些明显存在的问题，我会下意识地当作不存在，拖着不去面对。","DN"],
+ ["我很少向别人倾诉负面情绪，习惯自己消化。","RP"],
+ ["别人无意的一句话，我常常会想：他是不是在针对我。","PJ"],
+ ["得不到的东西，我会觉得「其实也没那么好」。","RT"],
+ ["失恋或受挫之后，我反而会在某件事上取得进步。","SB"],
+ ["面对自己的缺点和糗事，我能坦然自嘲。","HM"],
+ ["体检报告、账单这类让人焦虑的东西，我会推迟去看。","DN"],
+ ["我经常说「我没事」，哪怕当时其实很难受。","RP"],
+ ["我总觉得别人在背后议论我、评价我。","PJ"],
+ ["我做的决定即使结果不好，我也能说服自己那是当时最好的选择。","RT"],
+ ["我把对生活的感悟和情绪，转化成了文字、作品或行动。","SB"],
+ ["痛苦的经历过后，我能把它讲成一个好笑的故事。","HM"],
+ ["关系出现问题时，我倾向于认为「一切都还好」，不愿承认裂痕。","DN"],
+ ["很多情绪我当时没什么感觉，过后才慢慢反应过来。","RP"],
+ ["我讨厌某些人，往往是因为他们身上有我不喜欢的特质。","PJ"],
+ ["错过机会时，我会想「塞翁失马，这未必是坏事」。","RT"],
+ ["竞争和好胜心，我会用在正当的成就追求上。","SB"],
+ ["气氛紧张的时候，我习惯用幽默让大家放松下来。","HM"]
+];
+
+const MECH={
+ DN:{name:"否认",en:"Denial",level:"不成熟层级",color:"#9a6b4f",
+   desc:"否认是最原始的防御机制之一：通过拒绝承认痛苦的现实，来回避随之而来的焦虑。你的主要防御方式是与不愉快的事实保持距离——不看、不想、不承认，问题在心理上便暂时不存在。这种方式在短期内能缓冲冲击（例如重大变故初期的「这不是真的」），但若长期使用，会延误对现实问题的处理，焦虑也会以其他形式累积。",
+   advice:"练习「分级面对」：把不愿面对的事情拆小，一次只看一小部分。承认事实并不等于被事实压垮——恰恰相反，问题一旦被命名，就开始变得可处理。"},
+ RP:{name:"压抑",en:"Repression / Suppression",level:"神经症性层级",color:"#6b7a8a",
+   desc:"压抑是将不被接受的情绪与冲动排除在意识之外。你的情绪管理方式偏向内收：难受不说、委屈自消化，表面维持平静。威兰特将有意识的压制（suppression）视为相对成熟的应对，但无意识的压抑若长期主导，情绪并不会消失，而可能转化为躯体不适、失眠或某次毫无征兆的爆发。",
+   advice:"为情绪建立出口：写作、运动、或向信任的人表达。情绪需要被命名——「我现在感到委屈」这一句话本身，就是压抑的解药。"},
+ PJ:{name:"投射",en:"Projection",level:"不成熟层级",color:"#8a5a6b",
+   desc:"投射是将自身不被接受的感受、冲动归因于他人。你的心理警觉性较高，容易感知到他人的敌意与评价——其中一部分可能来自真实的人际信号，另一部分则可能是你自身不安的外化。投射的代价是人际关系中的误读：你防御的，有时是自己内心的声音。",
+   advice:"当强烈地感到「他在针对我」时，暂停并核查证据：这是事实，还是感受？练习区分「我感到被攻击」与「他攻击了我」，是投射松动的第一步。"},
+ RT:{name:"合理化",en:"Rationalization",level:"神经症性层级",color:"#7a8a5f",
+   desc:"合理化是为行为或结果构造看似合理的解释，以维护自尊、缓解失望——经典的「酸葡萄」与「甜柠檬」都是其形式。你的自我修复能力较强，很少长时间陷入自责；但合理化的风险在于，它可能掩盖真实的原因，使人错过从失败中学习的机会。",
+   advice:"区分两种解释：一种是安慰自己的，一种是复盘事实的。前者可以保留，后者不可省略。问自己一句：「如果朋友遇到同样的事，我会怎么分析？」"},
+ SB:{name:"升华",en:"Sublimation",level:"成熟层级",color:"#3d4a42",
+   desc:"升华被威兰特列为成熟层级的防御机制：将原始冲动与痛苦情绪转化为社会认可的创造性活动。你的应对方式是将压力、失落与好胜心导向工作、创作与成就——痛苦在你这里不只是被承受，而是被加工成了产出。这是防御机制中最具建设性的一种，众多艺术家与成就者的人生轨迹都印证了这一点。",
+   advice:"继续保持转化通道的畅通，同时留意：升华不能替代休息与亲密关系。允许自己偶尔不产出、不进步，单纯地感受。"},
+ HM:{name:"幽默",en:"Humor",level:"成熟层级",color:"#b08d57",
+   desc:"幽默在威兰特的层级中属于成熟防御：它不否认痛苦，而是改变与痛苦的距离。你的应对方式是把尴尬、挫败转化为笑声——这要求你先承认现实，再超越它。与否认不同，幽默者看得清问题，只是选择不被问题定义。自嘲而不自贬，是心理韧性的重要标志。",
+   advice:"留意幽默的边界：当玩笑成为回避一切严肃话题的习惯时，它会滑向另一种防御。有些时刻，允许自己不笑、认真地难过，也是成熟。"}
+};
+
+let idx=0,answers=new Array(ITEMS.length).fill(null);
+function startQuiz(){
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  render();
+}
+function render(){
+  document.getElementById('bar').style.width=(idx/ITEMS.length*100)+'%';
+  document.getElementById('qnum').textContent='第 '+(idx+1)+' / '+ITEMS.length+' 题';
+  document.getElementById('qtext').textContent=ITEMS[idx][0];
+  document.getElementById('backBtn').style.visibility=idx===0?'hidden':'visible';
+  const labels=['1','2','3','4','5'];
+  const box=document.getElementById('scale');box.innerHTML='';
+  labels.forEach(function(l,i){
+    const b=document.createElement('button');b.textContent=l;
+    if(answers[idx]===i+1)b.className='sel';
+    b.onclick=function(){
+      answers[idx]=i+1;
+      b.className='sel';
+      setTimeout(function(){idx++;idx<ITEMS.length?render():showResult();},180);
+    };
+    box.appendChild(b);
+  });
+  window.scrollTo(0,0);
+}
+function goBack(){if(idx>0){idx--;render();}}
+function showResult(){
+  const sums={},counts={};
+  ITEMS.forEach(function(it,i){
+    sums[it[1]]=(sums[it[1]]||0)+answers[i];
+    counts[it[1]]=(counts[it[1]]||0)+1;
+  });
+  const avg={};
+  Object.keys(sums).forEach(function(k){avg[k]=sums[k]/counts[k];});
+  const order=Object.keys(avg).sort(function(a,b){return avg[b]-avg[a];});
+  const main=MECH[order[0]],sub=MECH[order[1]];
+
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('result').classList.remove('hidden');
+  document.getElementById('rname').textContent=main.name;
+  document.getElementById('ren').textContent=main.en+' · '+main.level;
+  document.getElementById('rdesc').textContent=main.desc;
+
+  const prof=document.getElementById('profile');prof.innerHTML='';
+  order.forEach(function(k){
+    const m=MECH[k],v=avg[k];
+    const row=document.createElement('div');row.className='prof-row';
+    row.innerHTML='<span>'+m.name+'</span><div class="prof-track"><div class="prof-fill" style="width:'+(v/5*100)+'%;background:'+m.color+'"></div></div><span class="prof-val">'+v.toFixed(1)+'</span>';
+    prof.appendChild(row);
+  });
+
+  const mature=(avg.SB+avg.HM)/2, immature=(avg.DN+avg.PJ)/2, neurotic=(avg.RP+avg.RT)/2;
+  let matText;
+  if(mature>=neurotic&&mature>=immature){
+    matText='你的防御结构以<b>成熟层级</b>（升华、幽默）为主导。威兰特的长期追踪研究显示，成熟防御与更好的心理健康、亲密关系质量和职业成就显著相关——你倾向于直面现实，并将其转化为建设性的行动。';
+  }else if(neurotic>=immature){
+    matText='你的防御结构以<b>神经症性层级</b>（压抑、合理化）为主导。这一层级的防御能有效维持日常功能与社会适应，代价是情绪的内耗。多数成年人的主要防御位于此层级，它并非病理，而是提示了自我成长的空间。';
+  }else{
+    matText='你的防御结构中<b>不成熟层级</b>（否认、投射）占比较高。这类防御在压力期能提供保护，但长期主导会扭曲对现实的感知、损耗人际关系。值得留意的是，防御层级并非固定不变——它随心理成熟与生活经验而演进。';
+  }
+  document.getElementById('maturity').innerHTML=matText+'<br><br>成熟层级均分 '+mature.toFixed(1)+' · 神经症性层级均分 '+neurotic.toFixed(1)+' · 不成熟层级均分 '+immature.toFixed(1)+'（满分 5 分）';
+
+  document.getElementById('secondary').innerHTML='你的次要防御机制是<b>'+sub.name+'（'+sub.en+'）</b>，属于'+sub.level+'。主要与次要机制的组合，构成了你应对焦虑与冲突的典型风格：先以'+main.name+'处理，'+main.name+'不足以应对时，'+sub.name+'随之启动。';
+  document.getElementById('advice').textContent=main.advice;
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
