@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>你在别人眼里最大的魅力是什么</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:linear-gradient(170deg,#fdf0f2 0%,#fbe3e8 45%,#f3d9e4 100%);
+    color:#4a2f3a;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px 16px}
+  .wrap{width:100%;max-width:440px}
+  .card{background:rgba(255,252,253,.88);border:1px solid rgba(201,120,150,.25);border-radius:22px;
+    padding:32px 24px;box-shadow:0 20px 50px rgba(160,90,120,.18)}
+  .spark{font-size:42px;text-align:center;margin-bottom:10px}
+  h1{font-size:25px;text-align:center;line-height:1.55;font-weight:800}
+  .sub{text-align:center;color:#9a6a7c;font-size:14.5px;margin:14px 0 28px;line-height:1.9}
+  .btn{display:block;width:100%;padding:15px;border:none;border-radius:14px;
+    background:linear-gradient(135deg,#e58bab,#c95d84);color:#fff;font-size:16px;letter-spacing:4px;cursor:pointer;font-family:inherit}
+  .btn:active{transform:scale(.98)}
+  .meta{text-align:center;color:#bb8fa0;font-size:12px;margin-top:16px;letter-spacing:1px}
+  .progress{height:4px;background:rgba(201,120,150,.2);border-radius:99px;overflow:hidden;margin-bottom:8px}
+  .bar{height:100%;background:linear-gradient(90deg,#f0a8c0,#c95d84);border-radius:99px;transition:width .35s ease}
+  .qnum{color:#bb8fa0;font-size:12px;letter-spacing:3px;margin-bottom:14px}
+  .qtext{font-size:19px;line-height:1.7;margin-bottom:22px;font-weight:700}
+  .opt{display:block;width:100%;text-align:left;padding:15px 16px;margin-bottom:11px;
+    background:rgba(255,255,255,.65);border:1px solid rgba(201,120,150,.3);border-radius:14px;
+    color:#4a2f3a;font-size:15px;line-height:1.6;cursor:pointer;font-family:inherit}
+  .opt:active{background:rgba(229,139,171,.2);border-color:#c95d84}
+  .back{background:none;border:none;color:#bb8fa0;font-size:13px;cursor:pointer;padding:6px 0;font-family:inherit}
+  .hidden{display:none}
+  .rcard{border-radius:22px;padding:32px 24px;text-align:center;position:relative;overflow:hidden;
+    box-shadow:0 20px 50px rgba(160,90,120,.28);color:#fff}
+  .rcard::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(90% 55% at 50% 0%,rgba(255,255,255,.32),transparent 60%);pointer-events:none}
+  .rlabel{font-size:12px;letter-spacing:5px;opacity:.92}
+  .remoji{font-size:54px;margin:14px 0 6px}
+  .rname{font-size:29px;font-weight:800;letter-spacing:2px;line-height:1.45}
+  .rcontrast{margin:14px auto 0;display:inline-block;padding:7px 16px;border-radius:99px;
+    background:rgba(0,0,0,.2);font-size:13.5px;letter-spacing:1px}
+  .rdesc{text-align:left;font-size:15px;line-height:1.95;margin:20px 0 0}
+  .rrow{text-align:left;margin-top:14px;font-size:14.5px;line-height:1.85;
+    background:rgba(0,0,0,.16);border-radius:14px;padding:13px 15px}
+  .rquote{margin-top:22px;font-size:16.5px;font-weight:700;line-height:1.7;letter-spacing:1px}
+  .rfoot{margin-top:18px;font-size:11.5px;opacity:.82;letter-spacing:2px}
+  .again{margin-top:18px;background:rgba(255,252,253,.75);border:1px solid rgba(201,120,150,.35);color:#4a2f3a}
+  .shot{text-align:center;color:#9a6a7c;font-size:12.5px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="start">
+    <div class="spark">✨</div>
+    <h1>你在别人眼里<br>最大的魅力是什么</h1>
+    <p class="sub">你以为的自己，和别人眼里的你<br>可能完全不是一回事<br>12 道题，照见你的魅力</p>
+    <button class="btn" onclick="startQuiz()">开始测试</button>
+    <p class="meta">趣味测试 · 结果仅供娱乐</p>
+  </div>
+
+  <div class="card hidden" id="quiz">
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="qnum" id="qnum"></div>
+    <div class="qtext" id="qtext"></div>
+    <div id="opts"></div>
+    <button class="back" id="backBtn" onclick="goBack()">← 上一题</button>
+  </div>
+
+  <div class="hidden" id="result">
+    <div class="rcard" id="rcard">
+      <div class="rlabel">别 人 眼 里 的 你</div>
+      <div class="remoji" id="remoji"></div>
+      <div class="rname" id="rname"></div>
+      <div class="rcontrast" id="rcontrast"></div>
+      <p class="rdesc" id="rdesc"></p>
+      <div class="rrow" id="rflaw"></div>
+      <div class="rrow" id="rsub"></div>
+      <div class="rrow" id="radvice"></div>
+      <div class="rquote" id="rquote"></div>
+      <div class="rfoot">魅力测试 · 碳基小模型</div>
+    </div>
+    <button class="btn again" onclick="location.reload()">再测一次</button>
+    <p class="shot">截图晒出你的魅力，看看朋友认不认 ✨</p>
+  </div>
+</div>
+
+<script>
+// 类型: A神秘感 B生命力 C亲和力 D智性 E松弛感 F贵气感
+// 12题×4选项, 每种类型恰好出现8次
+const QUESTIONS=[
+ {q:"第一次见面，别人通常对你什么印象？",opts:[
+   ["话不多，有点猜不透","A"],["笑起来很有感染力","B"],["很好相处，没距离感","C"],["说话有条理，很聪明","D"]]},
+ {q:"朋友聚会里，你通常是哪个角色？",opts:[
+   ["气氛担当，有我在就不冷场","B"],["倾听者，谁都愿意跟我聊","C"],["出主意的人，点子最多","D"],["最松弛的那个，天塌下来先吃饭","E"]]},
+ {q:"你最常被夸的是什么？",opts:[
+   ["温柔、脾气好","C"],["有想法、见识广","D"],["心态好、不内耗","E"],["气质好、有品味","F"]]},
+ {q:"你发朋友圈的风格是？",opts:[
+   ["很少发，发了也不露脸","A"],["日常碎片，热气腾腾","B"],["和朋友的合照最多","C"],["分享书、电影和观点","D"]]},
+ {q:"别人向你求助，通常因为？",opts:[
+   ["我情绪稳定，不慌","E"],["我眼光好，会挑东西","F"],["我嘴严，靠得住","A"],["我品味好，审美在线","F"]]},
+ {q:"选一种你最想拥有的超能力：",opts:[
+   ["读心术，看透人心","D"],["瞬间移动，去任何地方","E"],["让人一见难忘","F"],["隐身，来去自如","A"]]},
+ {q:"你的穿搭风格更接近？",opts:[
+   ["简约有质感，低调显贵","F"],["黑白灰，不抢眼但耐看","A"],["色彩明亮，元气满满","B"],["舒服第一，松弛随性","E"]]},
+ {q:"在喜欢的人面前，你会？",opts:[
+   ["保持一点距离和神秘","A"],["主动靠近，热情大方","B"],["自然相处，像朋友一样","C"],["聊深度话题，展示思想","D"]]},
+ {q:"工作中，同事最依赖你什么？",opts:[
+   ["我的热情，能带动团队","B"],["我的好人缘，能协调关系","C"],["我的脑子，能解决问题","D"],["我的稳，能压住场","E"]]},
+ {q:"你理想中的周末是？",opts:[
+   ["和朋友热热闹闹聚一聚","C"],["看展、读书、充电","D"],["睡到自然醒，什么都不安排","E"],["去一家有格调的店坐坐","F"]]},
+ {q:"别人说你「有魅力」，你觉得是因为？",opts:[
+   ["我不随波逐流","E"],["我有自己的审美和标准","F"],["我不轻易被看透","A"],["我身上有股劲儿","B"]]},
+ {q:"选一句最像你的话：",opts:[
+   ["距离产生美","A"],["人生苦短，及时行乐","B"],["与人为善，福虽未至祸已远","C"],["真正的贵气，是不慌不忙","F"]]}
+];
+
+const RESULTS={
+ A:{emoji:"🌙",name:"月光型 · 神秘感",contrast:"越看不透，越想靠近",
+    bg:"linear-gradient(160deg,#5b5f97,#2e3054)",
+    desc:"你在别人眼里像月亮：不刺眼，但移不开眼。你话不多，不轻易交底，情绪也不外露——正是这种留白，让人忍不住想一探究竟。你的魅力不在热闹里，在安静里，越相处越上头。",
+    flaw:"别人对你的评价：「她好像什么都懂，但什么都不说。」",
+    advice:"放大魅力：继续保持你的节奏感，神秘不是冷漠，是分寸。偶尔主动分享一点小事，反差会更迷人。",
+    quote:"「月亮不说话，却照亮了所有人。」"},
+ B:{emoji:"☀️",name:"太阳型 · 生命力",contrast:"有你在，气氛就亮了",
+    bg:"linear-gradient(160deg,#e8975a,#b85c2e)",
+    desc:"你在别人眼里像太阳：热烈、明亮、充满生命力。你笑起来有感染力，做事有股劲儿，低气压的人靠近你都会被带起来。你的魅力是活着的证据——让人觉得生活值得。",
+    flaw:"别人对你的评价：「跟她在一起，莫名其妙就开心了。」",
+    advice:"放大魅力：你的能量是天赋，但记得留一点给自己充电。太阳也要落山休息。",
+    quote:"「你一笑，整个房间都亮了。」"},
+ C:{emoji:"🌸",name:"春风型 · 亲和力",contrast:"谁都愿意靠近你",
+    bg:"linear-gradient(160deg,#e58bab,#b84f78)",
+    desc:"你在别人眼里像春风：温柔、包容、没有攻击性。你善于倾听，记得别人的小事，和你相处不用设防。你的魅力不张扬，却最长久——大家最后记住的，往往是最舒服的那个人。",
+    flaw:"别人对你的评价：「有什么事都想跟她说，她懂。」",
+    advice:"放大魅力：温柔也要有边界。学会拒绝之后，你的亲和力会更珍贵。",
+    quote:"「温柔是最高级的力量。」"},
+ D:{emoji:"⭐",name:"星辰型 · 智性魅力",contrast:"越聊，越被吸引",
+    bg:"linear-gradient(160deg,#4a6b8a,#24384d)",
+    desc:"你在别人眼里像星辰：清醒、独立、有自己的宇宙。你说话有条理，看问题有深度，不随波逐流。你的魅力不在外表，在思想——和你聊过天的人，都会记住你的观点。",
+    flaw:"别人对你的评价：「她想得比我们都深一层。」",
+    advice:"放大魅力：多分享你的想法。你的脑子就是你最好的名片，别藏着。",
+    quote:"「腹有诗书气自华。」"},
+ E:{emoji:"☁️",name:"云朵型 · 松弛感",contrast:"天塌下来，你先吃饭",
+    bg:"linear-gradient(160deg,#7aa5a0,#42655f)",
+    desc:"你在别人眼里像云朵：松弛、舒展、不内耗。大家都在焦虑的时候，你稳稳地过自己的日子，这种「不着相」的自在，是现在最稀缺的魅力。靠近你，就像靠近一片晴空。",
+    flaw:"别人对你的评价：「她好像从来不慌，看着她就安心。」",
+    advice:"放大魅力：你的松弛是修出来的，不是躺出来的。继续游戏人间，认真玩，轻轻放。",
+    quote:"「心不受力，谁能奈我何。」"},
+ F:{emoji:"🦪",name:"珍珠型 · 贵气感",contrast:"低调，但一眼显贵",
+    bg:"linear-gradient(160deg,#b08d57,#6e5326)",
+    desc:"你在别人眼里像珍珠：温润、内敛、自带光泽。你有审美有标准，不张扬不廉价，举手投足都有分寸。你的魅力是质感——不需要大声证明，懂的人一眼就懂。",
+    flaw:"别人对你的评价：「她身上有种说不出的贵气。」",
+    advice:"放大魅力：贵气来自自律和审美，继续投资自己，你会越老越有味道。",
+    quote:"「真正的贵气，是不慌不忙。」"}
+};
+
+let idx=0,answers=[];
+function startQuiz(){
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  render();
+}
+function render(){
+  const q=QUESTIONS[idx];
+  document.getElementById('bar').style.width=(idx/QUESTIONS.length*100)+'%';
+  document.getElementById('qnum').textContent='第 '+(idx+1)+' / '+QUESTIONS.length+' 题';
+  document.getElementById('qtext').textContent=q.q;
+  document.getElementById('backBtn').style.visibility=idx===0?'hidden':'visible';
+  const box=document.getElementById('opts');box.innerHTML='';
+  q.opts.forEach(function(o){
+    const b=document.createElement('button');b.className='opt';b.textContent=o[0];
+    b.onclick=function(){answers[idx]=o[1];idx++;idx<QUESTIONS.length?render():showResult();};
+    box.appendChild(b);
+  });
+  window.scrollTo(0,0);
+}
+function goBack(){if(idx>0){idx--;render();}}
+function showResult(){
+  const score={A:0,B:0,C:0,D:0,E:0,F:0};
+  answers.forEach(function(a){score[a]++;});
+  const order=Object.keys(score).sort(function(x,y){return score[y]-score[x];});
+  const main=RESULTS[order[0]],sub=RESULTS[order[1]];
+  const pct=Math.round(score[order[0]]/QUESTIONS.length*100);
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('result').classList.remove('hidden');
+  document.getElementById('rcard').style.background=main.bg;
+  document.getElementById('remoji').textContent=main.emoji;
+  document.getElementById('rname').textContent=main.name;
+  document.getElementById('rcontrast').textContent=main.contrast+' · 魅力占比 '+pct+'%';
+  document.getElementById('rdesc').textContent=main.desc;
+  document.getElementById('rflaw').textContent=main.flaw;
+  document.getElementById('rsub').innerHTML='<b>隐藏魅力：</b>'+sub.name+'（'+sub.contrast+'）——熟了之后，别人会发现你的这一面。';
+  document.getElementById('radvice').textContent=main.advice;
+  document.getElementById('rquote').textContent=main.quote;
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
