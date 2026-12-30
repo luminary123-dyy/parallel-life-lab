@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>测测你是《后会友期》里的谁</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#f5efe4;min-height:100vh;
+    background:linear-gradient(180deg,#1c2b3a 0%,#33506b 42%,#7d9bb8 72%,#e8dcc3 100%);
+    display:flex;align-items:flex-start;justify-content:center;padding:24px 16px 40px}
+  .wrap{width:100%;max-width:450px}
+  .card{background:rgba(20,32,45,.55);border:1px solid rgba(245,239,228,.22);border-radius:22px;
+    padding:32px 24px;box-shadow:0 22px 55px rgba(8,18,30,.45);backdrop-filter:blur(8px)}
+  .kicker{text-align:center;font-size:11px;letter-spacing:6px;color:#e8c98a}
+  .train{text-align:center;font-size:48px;margin:14px 0 6px}
+  h1{text-align:center;font-size:26px;line-height:1.55;font-weight:800}
+  .sub{text-align:center;color:#d8e2ec;font-size:14px;line-height:2;margin:14px 0 26px}
+  .btn{display:block;width:100%;padding:16px;border:none;border-radius:15px;cursor:pointer;font-family:inherit;
+    background:linear-gradient(135deg,#e8c98a,#c98d4b);color:#2e2110;font-size:16px;letter-spacing:4px;font-weight:800}
+  .btn:active{transform:scale(.98)}
+  .meta{text-align:center;color:#a9bccd;font-size:12px;margin-top:16px;letter-spacing:1px;line-height:1.9}
+  .hidden{display:none}
+  .progress{height:4px;background:rgba(245,239,228,.2);border-radius:99px;overflow:hidden;margin-bottom:10px}
+  .bar{height:100%;background:linear-gradient(90deg,#e8c98a,#f5efe4);border-radius:99px;transition:width .35s ease}
+  .qnum{font-size:12px;letter-spacing:3px;color:#a9bccd;margin-bottom:14px}
+  .qtext{font-size:18.5px;line-height:1.75;margin-bottom:22px;font-weight:700}
+  .opt{display:block;width:100%;text-align:left;padding:15px 16px;margin-bottom:11px;cursor:pointer;font-family:inherit;
+    background:rgba(245,239,228,.08);border:1px solid rgba(245,239,228,.25);border-radius:15px;color:#f5efe4;font-size:15px;line-height:1.65}
+  .opt:active{background:rgba(232,201,138,.3);border-color:#e8c98a}
+  .back{background:none;border:none;color:#a9bccd;font-size:13px;cursor:pointer;padding:6px 0;font-family:inherit}
+  .rcard{border-radius:22px;padding:34px 24px;text-align:center;position:relative;overflow:hidden;
+    box-shadow:0 22px 55px rgba(8,18,30,.5);color:#fff}
+  .rcard::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(90% 50% at 50% 0%,rgba(255,255,255,.32),transparent 60%);pointer-events:none}
+  .rlabel{font-size:11px;letter-spacing:6px;opacity:.92}
+  .remoji{font-size:54px;margin:14px 0 6px}
+  .rname{font-size:30px;font-weight:800;letter-spacing:3px}
+  .rtag{margin:13px auto 0;display:inline-block;padding:7px 16px;border-radius:99px;background:rgba(0,0,0,.25);font-size:13.5px}
+  .rdesc{text-align:left;font-size:15px;line-height:2;margin-top:20px}
+  .rrow{text-align:left;margin-top:13px;font-size:14px;line-height:1.85;background:rgba(0,0,0,.2);border-radius:14px;padding:13px 15px}
+  .rquote{margin-top:22px;font-size:16.5px;font-weight:700;line-height:1.75}
+  .again{margin-top:18px;background:rgba(20,32,45,.55);border:1px solid rgba(245,239,228,.3);color:#f5efe4}
+  .shot{text-align:center;color:#d8e2ec;font-size:12.5px;margin-top:14px;text-shadow:0 1px 8px rgba(8,18,30,.6)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="start">
+    <div class="kicker">友 情 测 试</div>
+    <div class="train">🚂</div>
+    <h1>测测你是<br>《后会友期》里的谁</h1>
+    <p class="sub">四对旧友，八种友情<br>画地为牢的、留信离开的、等了八年的……<br>16 道题，看你在友情里是哪一种人</p>
+    <button class="btn" onclick="startQuiz()">上车，开始测试</button>
+    <p class="meta">趣味测试 · 基于节目公开表现与网友讨论<br>结果仅供娱乐</p>
+  </div>
+
+  <div class="card hidden" id="quiz">
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="qnum" id="qnum"></div>
+    <div class="qtext" id="qtext"></div>
+    <div id="opts"></div>
+    <button class="back" id="backBtn" onclick="goBack()">← 上一题</button>
+  </div>
+
+  <div class="hidden" id="result">
+    <div class="rcard" id="rcard">
+      <div class="rlabel">你 是</div>
+      <div class="remoji" id="remoji"></div>
+      <div class="rname" id="rname"></div>
+      <div class="rtag" id="rtag"></div>
+      <p class="rdesc" id="rdesc"></p>
+      <div class="rrow" id="rflaw"></div>
+      <div class="rrow" id="rsub"></div>
+      <div class="rrow" id="radvice"></div>
+      <div class="rquote" id="rquote"></div>
+    </div>
+    <button class="btn again" onclick="location.reload()">再测一次</button>
+    <p class="shot">截图晒出你是谁，看看朋友认不认 🚂</p>
+  </div>
+</div>
+
+<script>
+// LN厉娜 XF许飞 MTY马天宇 ZM张萌 WJE文吉儿 WZX王子璇 QZ青稚 BX白小纯
+// 16题x4选项, 每人恰好出现8次
+const QUESTIONS=[
+ {q:"和朋友闹掰了，你的第一反应是？",opts:[
+   ["当面说清楚，憋着难受","LN"],["写一封长信，把心里话都写下来","XF"],
+   ["默默删掉联系方式，独自消化","MTY"],["先冷静，但会一直惦记着对方","ZM"]]},
+ {q:"朋友之间谈钱，你的态度是？",opts:[
+   ["亲兄弟明算账，账要算清楚","WJE"],["该我出的我出，吃亏也无所谓","WZX"],
+   ["一起奋斗的伙伴，不分彼此","QZ"],["嘴上说无所谓，心里其实很在意","BX"]]},
+ {q:"你表达情绪的方式是？",opts:[
+   ["直来直去，想到什么说什么","LN"],["遣词造句，金句频出","XF"],
+   ["表面云淡风轻，内心翻江倒海","MTY"],["强势但真诚，有话直说","ZM"]]},
+ {q:"一段友情结束了，你会？",opts:[
+   ["保存好所有证据，等一个说法","WJE"],["反思自己，体面告别","WZX"],
+   ["只要误会说开，还能继续并肩","QZ"],["嘴硬说不在乎，夜里偷偷难过","BX"]]},
+ {q:"你最受不了朋友哪一点？",opts:[
+   ["背叛信任，泄露秘密","LN"],["不理解我的表达，误读我的真心","XF"],
+   ["高密度亲密，让我喘不过气","MTY"],["不尊重我，把我的付出当理所当然","ZM"]]},
+ {q:"在友情里，你最像哪种角色？",opts:[
+   ["出题人：我来考验这段关系","WJE"],["答题人：努力证明我值得","WZX"],
+   ["队友：一起赢比什么都重要","QZ"],["照顾者：习惯先顾及别人感受","BX"]]},
+ {q:"多年后和旧友重逢，你会？",opts:[
+   ["把当年的事一件件问清楚","LN"],["先抱一抱，哭一场再说","XF"],
+   ["吃瓜模式：先问问别人怎么掰的","MTY"],["记得他所有喜好，默默准备好","ZM"]]},
+ {q:"你的心愿清单里，最多的是？",opts:[
+   ["得到一个公道和道歉","LN"],["被真正理解一次","XF"],
+   ["和旧友一起完成未完成的事","QZ"],["不再被冤枉，清清白白","BX"]]},
+ {q:"吵架时你的风格是？",opts:[
+   ["生猛直接，软肋都敢亮出来","LN"],["长篇输出，逻辑严密","XF"],
+   ["回避冲突，先抽离冷静","MTY"],["目标明确，一定要把问题解决","ZM"]]},
+ {q:"朋友向你借钱/请你帮忙，你会？",opts:[
+   ["帮忙可以，但要留个凭证","WJE"],["二话不说帮，事后也不提","WZX"],
+   ["看是不是自己人，是就全力以赴","QZ"],["帮了又怕对方觉得理所当然","BX"]]},
+ {q:"你被误解时，会？",opts:[
+   ["当场对峙：你把话说清楚","LN"],["写长文解释，字字斟酌","XF"],
+   ["算了，懂我的人自然懂","MTY"],["据理力争，我的价值不容贬低","ZM"]]},
+ {q:"你理想中的友情是？",opts:[
+   ["经得起考验，账目清白","WJE"],["彼此坦诚，错了就认","WZX"],
+   ["并肩作战，互相成就","QZ"],["被理解、被信任、不被冤枉","BX"]]},
+ {q:"深夜情绪低落，你会？",opts:[
+   ["翻旧账，越想越清醒","LN"],["写东西，把情绪变成文字","XF"],
+   ["翻遍通讯录，最后找AI聊天","MTY"],["给老朋友发消息：出来聊聊","ZM"]]},
+ {q:"面对最终抉择：和好还是告别，你选？",opts:[
+   ["不下车。有些事，回不去了","LN"],["相拥痛哭，但还是不下车","XF"],
+   ["留一封信，独自离开","MTY"],["下车。我等这一天等了很久","ZM"]]},
+ {q:"别人评价你，最常说的是？",opts:[
+   ["心眼子多，记性太好","WJE"],["真诚，零差评","WZX"],
+   ["目标感强，不太会共情","QZ"],["敏感细腻，容易受伤","BX"]]},
+ {q:"选一句最像你的话：",opts:[
+   ["我画地为牢，但我问心无愧","LN"],["和你浪费时间，也是幸福","XF"],
+   ["我珍惜过去，但不想替未来做承诺","MTY"],["我等了八年，就等你加回我","ZM"]]}
+];
+
+const RESULTS={
+ LN:{emoji:"🔥",name:"厉娜",tag:"画地为牢 · 直觉赤诚",bg:"linear-gradient(160deg,#c0392b,#6e1423)",
+   desc:"你说话不加修饰，生猛又赤诚。被背叛过的事，你记了很多年，不是放不下，是要一个清白。你敢把软肋亮出来说「你的攻击让我很难过」，这种坦荡，全网都为你刷屏——连句号都变成了你的名字。",
+   flaw:"网友锐评：「十五年前被背刺，十五年后当你面说清楚。」",
+   advice:"友情建议：你的直白是天赋，但不是所有人都接得住。把力气留给值得的人，别再画地为牢。",
+   quote:"「我画地为牢。」"},
+ XF:{emoji:"✉️",name:"许飞",tag:"遣词造句 · 长信派",bg:"linear-gradient(160deg,#7e57c2,#311b92)",
+   desc:"你是创作者式思维，表达情绪也要遣词造句，金句频出。你习惯用长信和长文说心里话，浓度很高，有时会被误读成表演。但只有你知道，那些字字斟酌的背后，是真的在乎。",
+   flaw:"网友锐评：「擅长修辞的人，连委屈都说得像诗。」",
+   advice:"友情建议：少一点修辞，多一点直白。对方要的不是一篇好文章，是一句真心话。",
+   quote:"「和你浪费时间做无聊的事，也是一种幸福。」"},
+ MTY:{emoji:"🌙",name:"马天宇",tag:"温柔回避 · 互联网嘴替",bg:"linear-gradient(160deg,#455a64,#102027)",
+   desc:"你是温柔的回避型：表面是吃瓜嘴替，搬着椅子追问别人怎么掰的；内心翻遍通讯录，找不到一个能打电话的人。对高密度亲密本能后退，珍惜过去，却不敢替未来做承诺。",
+   flaw:"网友锐评：「他活得比我们想象中要孤独得多。」",
+   advice:"友情建议：回避不是不在乎，但对方感受不到。试着把那封信，当面念出来。",
+   quote:"「我珍惜这18天，但我不想替未来做承诺。」"},
+ ZM:{emoji:"☕",name:"张萌",tag:"强势真诚 · 等了八年",bg:"linear-gradient(160deg,#ef6c00,#bf360c)",
+   desc:"你强势、目标感强，极度在意独立价值与被尊重。但你也是最长情的那个：断联八年，还记得他爱收藏杯子，旅行时持续为他收集。你会自我反省，也敢说「我等了八年」。",
+   flaw:"网友锐评：「稳赢型选手，温度是她的稀缺品。」",
+   advice:"友情建议：你的付出值得被看见。别只默默收集杯子，也要让对方知道你等了多久。",
+   quote:"「我等了八年，马天宇。」"},
+ WJE:{emoji:"🧾",name:"文吉儿",tag:"留存凭证 · 出题人",bg:"linear-gradient(160deg,#6d4c41,#3e2723)",
+   desc:"你记性极好，凭证留存八年，习惯在关系里掌握出题权和审判权。你预设「好朋友不该收钱」，然后用考题验证对方。你的执念不是钱，是「我在你心里到底值多少」。",
+   flaw:"网友锐评：「这不是解决心结，这是鸿门宴。」",
+   advice:"友情建议：考验出来的答案，往往不是你想要的。有些账，算清了，情也就没了。",
+   quote:"「如果她已经愧疚了，我还是要给她看证据。」"},
+ WZX:{emoji:"🌸",name:"王子璇",tag:"真诚坦荡 · 零差评",bg:"linear-gradient(160deg,#ec407a,#880e4f)",
+   desc:"你是全场零差评选手。错了就认，钱当场还回去，还说「我昨天很狼狈，但我不丢人，我直面了20岁的自己」。你的真诚不带算计，所以哪怕开局不利，最后全网都站你这边。",
+   flaw:"网友锐评：「道歉利索，反思到位，体面。」",
+   advice:"友情建议：你的坦荡是最好的护身符。继续做自己，别被别人的考题改变。",
+   quote:"「我不丢人，我直面了20岁的自己。」"},
+ QZ:{emoji:"🎮",name:"青稚",tag:"目标导向 · 并肩作战",bg:"linear-gradient(160deg,#00897b,#004d40)",
+   desc:"你是目标导向的直线思维，擅长竞技奋斗，习惯用完成任务的逻辑处理关系，共情偏弱。你的心愿清单很多条以「和他一起」开头——你表达在乎的方式，是一起赢。",
+   flaw:"网友锐评：「错位的人格：他要的是并肩，对方要的是理解。」",
+   advice:"友情建议：不是所有问题都能靠赢解决。偶尔停下来，听听对方没说出口的话。",
+   quote:"「我的心愿，很多都和你一起。」"},
+ BX:{emoji:"🫧",name:"白小纯",tag:"高敏感 · 怕被冤枉",bg:"linear-gradient(160deg,#5c6bc0,#1a237e)",
+   desc:"你高敏感、高共情，习惯照顾他人，极度害怕被冤枉。你嘴硬，用不在乎掩饰在乎；你的委屈积压很久，一旦引爆，威力惊人。你要的其实很简单：被信任，清清白白。",
+   flaw:"网友锐评：「嘴硬心软，破碎感拉满。」",
+   advice:"友情建议：别等委屈攒满了才爆发。误会说开的那天，你们是唯一和好的一对——早点说，结局会更好。",
+   quote:"「我最怕的，是被冤枉。」"}
+};
+
+let idx=0,answers=[];
+function startQuiz(){
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  render();
+}
+function render(){
+  const q=QUESTIONS[idx];
+  document.getElementById('bar').style.width=(idx/QUESTIONS.length*100)+'%';
+  document.getElementById('qnum').textContent='第 '+(idx+1)+' / '+QUESTIONS.length+' 题';
+  document.getElementById('qtext').textContent=q.q;
+  document.getElementById('backBtn').style.visibility=idx===0?'hidden':'visible';
+  const box=document.getElementById('opts');box.innerHTML='';
+  q.opts.forEach(function(o){
+    const b=document.createElement('button');b.className='opt';b.textContent=o[0];
+    b.onclick=function(){answers[idx]=o[1];idx++;idx<QUESTIONS.length?render():showResult();};
+    box.appendChild(b);
+  });
+  window.scrollTo(0,0);
+}
+function goBack(){if(idx>0){idx--;render();}}
+function showResult(){
+  const score={LN:0,XF:0,MTY:0,ZM:0,WJE:0,WZX:0,QZ:0,BX:0};
+  answers.forEach(function(a){score[a]++;});
+  const order=Object.keys(score).sort(function(x,y){return score[y]-score[x];});
+  const main=RESULTS[order[0]],sub=RESULTS[order[1]];
+  const pct=Math.round(score[order[0]]/QUESTIONS.length*100);
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('result').classList.remove('hidden');
+  document.getElementById('rcard').style.background=main.bg;
+  document.getElementById('remoji').textContent=main.emoji;
+  document.getElementById('rname').textContent=main.name;
+  document.getElementById('rtag').textContent=main.tag+' · 相似度 '+pct+'%';
+  document.getElementById('rdesc').textContent=main.desc;
+  document.getElementById('rflaw').textContent=main.flaw;
+  document.getElementById('rsub').innerHTML='<b>你的另一面：</b>'+sub.name+'（'+sub.tag+'）——在另一段友情里，你可能是这个样子。';
+  document.getElementById('radvice').textContent=main.advice;
+  document.getElementById('rquote').textContent=main.quote;
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
