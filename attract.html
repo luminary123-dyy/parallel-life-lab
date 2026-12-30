@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>你天生吸引哪种男人</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh;
+    background:linear-gradient(170deg,#2b1a2e 0%,#4a2340 50%,#7a2e4d 100%);color:#fdf0f4;
+    display:flex;align-items:flex-start;justify-content:center;padding:24px 16px 40px}
+  .wrap{width:100%;max-width:450px}
+  .card{background:rgba(255,240,244,.08);border:1px solid rgba(253,240,244,.2);border-radius:22px;
+    padding:32px 24px;box-shadow:0 22px 55px rgba(20,5,15,.45);backdrop-filter:blur(8px)}
+  .kicker{text-align:center;font-size:11px;letter-spacing:6px;color:#f0a8c0}
+  .heart{text-align:center;font-size:48px;margin:14px 0 6px}
+  h1{text-align:center;font-size:27px;line-height:1.55;font-weight:800}
+  .sub{text-align:center;color:#e8c6d4;font-size:14px;line-height:2;margin:14px 0 26px}
+  .btn{display:block;width:100%;padding:16px;border:none;border-radius:15px;cursor:pointer;font-family:inherit;
+    background:linear-gradient(135deg,#f06292,#c2185b);color:#fff;font-size:16px;letter-spacing:4px;font-weight:700;
+    box-shadow:0 12px 30px rgba(240,98,146,.35)}
+  .btn:active{transform:scale(.98)}
+  .meta{text-align:center;color:#c49ab0;font-size:12px;margin-top:16px;letter-spacing:1px}
+  .hidden{display:none}
+  .progress{height:4px;background:rgba(253,240,244,.18);border-radius:99px;overflow:hidden;margin-bottom:10px}
+  .bar{height:100%;background:linear-gradient(90deg,#f78fb8,#f06292);border-radius:99px;transition:width .35s ease}
+  .qnum{font-size:12px;letter-spacing:3px;color:#c49ab0;margin-bottom:14px}
+  .qtext{font-size:18.5px;line-height:1.75;margin-bottom:22px;font-weight:700}
+  .opt{display:block;width:100%;text-align:left;padding:15px 16px;margin-bottom:11px;cursor:pointer;font-family:inherit;
+    background:rgba(253,240,244,.07);border:1px solid rgba(253,240,244,.22);border-radius:15px;color:#fdf0f4;font-size:15px;line-height:1.65}
+  .opt:active{background:rgba(240,98,146,.3);border-color:#f06292}
+  .back{background:none;border:none;color:#c49ab0;font-size:13px;cursor:pointer;padding:6px 0;font-family:inherit}
+  .rcard{border-radius:22px;padding:34px 24px;text-align:center;position:relative;overflow:hidden;
+    box-shadow:0 22px 55px rgba(20,5,15,.5);color:#fff}
+  .rcard::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(90% 50% at 50% 0%,rgba(255,255,255,.32),transparent 60%);pointer-events:none}
+  .rlabel{font-size:11px;letter-spacing:6px;opacity:.92}
+  .remoji{font-size:54px;margin:14px 0 6px}
+  .rname{font-size:28px;font-weight:800;letter-spacing:2px;line-height:1.5}
+  .rtag{margin:13px auto 0;display:inline-block;padding:7px 16px;border-radius:99px;background:rgba(0,0,0,.25);font-size:13.5px}
+  .rdesc{text-align:left;font-size:15px;line-height:2;margin-top:20px}
+  .rrow{text-align:left;margin-top:13px;font-size:14px;line-height:1.85;background:rgba(0,0,0,.2);border-radius:14px;padding:13px 15px}
+  .rquote{margin-top:22px;font-size:16.5px;font-weight:700;line-height:1.75}
+  .again{margin-top:18px;background:rgba(255,240,244,.1);border:1px solid rgba(253,240,244,.3);box-shadow:none}
+  .shot{text-align:center;color:#e8c6d4;font-size:12.5px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="start">
+    <div class="kicker">恋 爱 测 试</div>
+    <div class="heart">💘</div>
+    <h1>你天生吸引<br>哪种男人</h1>
+    <p class="sub">为什么你总是遇到同一类人？<br>不是巧合，是你的气场在筛选<br>12 道题，照见你的吸引力类型</p>
+    <button class="btn" onclick="startQuiz()">开始测试</button>
+    <p class="meta">趣味测试 · 结果仅供娱乐</p>
+  </div>
+
+  <div class="card hidden" id="quiz">
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="qnum" id="qnum"></div>
+    <div class="qtext" id="qtext"></div>
+    <div id="opts"></div>
+    <button class="back" id="backBtn" onclick="goBack()">← 上一题</button>
+  </div>
+
+  <div class="hidden" id="result">
+    <div class="rcard" id="rcard">
+      <div class="rlabel">你 天 生 吸 引 的 是</div>
+      <div class="remoji" id="remoji"></div>
+      <div class="rname" id="rname"></div>
+      <div class="rtag" id="rtag"></div>
+      <p class="rdesc" id="rdesc"></p>
+      <div class="rrow" id="rwhy"></div>
+      <div class="rrow" id="rsub"></div>
+      <div class="rrow" id="rwatch"></div>
+      <div class="rquote" id="rquote"></div>
+    </div>
+    <button class="btn again" onclick="location.reload()">再测一次</button>
+    <p class="shot">截图晒出你吸引的类型，看看准不准 💘</p>
+  </div>
+</div>
+
+<script>
+// A霸道总裁 B温柔年上 C少年感弟弟 D艺术家浪子 E事业型精英 F忠犬型
+// 12题x4选项, 每种恰好8次
+const QUESTIONS=[
+ {q:"朋友说你身上最明显的气质是？",opts:[
+   ["清冷疏离，不好接近","A"],["温柔懂事，让人安心","B"],
+   ["活泼元气，像个小太阳","C"],["文艺忧郁，有故事感","D"]]},
+ {q:"你理想中的约会是？",opts:[
+   ["他安排好一切，我只负责出现","E"],["他提前订好餐厅，照顾我的口味","F"],
+   ["说走就走，去海边看日落","C"],["看展、听live、逛旧书店","D"]]},
+ {q:"吵架时，你希望对方？",opts:[
+   ["强势一点，把我哄服帖","A"],["耐心讲道理，情绪稳定","B"],
+   ["撒娇卖萌，主动认错","F"],["写首歌/画幅画哄我","D"]]},
+ {q:"你最容易被什么打动？",opts:[
+   ["他的野心和掌控力","A"],["他的成熟和包容","B"],
+   ["他的少年气和真诚","C"],["他的才华和自由灵魂","D"]]},
+ {q:"你的恋爱模式更像？",opts:[
+   ["势均力敌，互相征服","E"],["被照顾、被宠着","F"],
+   ["一起疯一起玩，像战友","C"],["灵魂共鸣，精神恋爱","D"]]},
+ {q:"选一种你最想收到的礼物：",opts:[
+   ["限量款包包，他随手买的","A"],["他亲手做的饭和热牛奶","B"],
+   ["他攒钱买的演唱会门票","F"],["他为我写的一首诗","D"]]},
+ {q:"你在感情里最在意的是？",opts:[
+   ["他够不够强，能不能护住我","A"],["他情不情绪稳定","B"],
+   ["和他在一起开不开心","C"],["他懂不懂我的内心世界","D"]]},
+ {q:"你的穿搭风格是？",opts:[
+   ["简约高级，低调显贵","E"],["温柔甜美，邻家感","F"],
+   ["色彩明亮，元气少女","C"],["复古文艺，有自己的调调","D"]]},
+ {q:"他加班到深夜，你会？",opts:[
+   ["理解，强者都这样","E"],["给他留一盏灯和一碗汤","B"],
+   ["发消息撒娇：想你了","F"],["自己看书听歌，各自安好","D"]]},
+ {q:"你被夸最多的是？",opts:[
+   ["有气场，不好惹","A"],["善解人意，脾气好","B"],
+   ["可爱，显年轻","C"],["有才华，有想法","D"]]},
+ {q:"选一句最戳你的情话：",opts:[
+   ["「我的女人，我来护。」","A"],["「别怕，有我在。」","B"],
+   ["「姐姐，我只听你的。」","C"],["「你是我所有灵感的来源。」","D"]]},
+ {q:"你希望他为你做的事是？",opts:[
+   ["为我对抗全世界","E"],["记住我所有的小喜好","F"],
+   ["陪我去冒险去疯","C"],["懂我的沉默和眼泪","D"]]}
+];
+
+const RESULTS={
+ A:{emoji:"👑",name:"霸道总裁型",tag:"强者只对你低头",bg:"linear-gradient(160deg,#37474f,#102027)",
+   desc:"你清冷、独立、不讨好，身上有种「不好惹」的气场。正是这种疏离感，让掌控欲强的男人产生征服欲——他们见惯了顺从，唯独对你这种不卑不亢的女人上头。他对全世界强势，唯独对你例外。",
+   why:"为什么吸引他：你的独立让他觉得你「值得」，你的冷淡让他想证明自己。",
+   watch:"避坑提醒：霸道和控制欲只有一线之隔。护着你的，和管着你的，要分清。",
+   quote:"「强者慕强，而你就是强者本身。」"},
+ B:{emoji:"🍵",name:"温柔年上型",tag:"成熟男人为你弯腰",bg:"linear-gradient(160deg,#6d4c41,#3e2723)",
+   desc:"你温柔懂事、情绪稳定，有种超越年龄的通透。成熟男人最吃这一套——他们经历过风浪，知道什么样的女人能过一辈子。他会照顾你、包容你，把你当小姑娘宠，也把你当知己聊。",
+   why:"为什么吸引他：你的温柔不廉价，是看透世事后的选择，年上男最懂这份珍贵。",
+   watch:"避坑提醒：温柔年上也可能爹味十足。照顾你和管教你，是两回事。",
+   quote:"「被成熟的爱包围，是一种福气。」"},
+ C:{emoji:"☀️",name:"少年感弟弟型",tag:"弟弟只对你撒娇",bg:"linear-gradient(160deg,#ffa726,#e65100)",
+   desc:"你活泼元气、显年轻，笑起来有感染力。少年感的男生最爱你这种姐姐——有主见、会照顾人，又不老气。他在别人面前是酷哥，在你面前是奶狗，撒娇卖萌只给你一个人看。",
+   why:"为什么吸引他：你的成熟给了他安全感，你的元气让他觉得你和他是同龄人。",
+   watch:"避坑提醒：弟弟的爱热烈但可能不成熟。看他愿不愿意为你长大，而不是只会撒娇。",
+   quote:"「姐姐的快乐，是弟弟给的。」"},
+ D:{emoji:"🎨",name:"艺术家浪子型",tag:"自由灵魂为你停留",bg:"linear-gradient(160deg,#7e57c2,#311b92)",
+   desc:"你文艺、忧郁、有故事感，内心世界丰富。艺术家和浪子最被你吸引——他们觉得你懂他们的孤独，你是他们的缪斯。他会为你写歌、画画，把你写进他的作品里，浪漫得不像话。",
+   why:"为什么吸引他：你的灵魂有深度，他在你身上看到了自己缺失的那一半。",
+   watch:"避坑提醒：浪子的爱来得快去得也快。灵感会枯竭，看看他愿不愿意为你落地。",
+   quote:"「你是他所有作品里，最动人的那一幅。」"},
+ E:{emoji:"💼",name:"事业型精英",tag:"势均力敌的爱情",bg:"linear-gradient(160deg,#455a64,#263238)",
+   desc:"你独立、有野心、有自己的事业和判断。事业型精英最欣赏你这种女人——不依附、不矫情，能和他并肩作战。你们的爱情是势均力敌的：他征服世界，你征服他。",
+   why:"为什么吸引他：你不需要他拯救，你是他的战友和对手，这种关系最长久。",
+   watch:"避坑提醒：精英男时间宝贵。看他愿不愿意把最稀缺的时间，分给你。",
+   quote:"「最好的爱情，是两个强者的相遇。」"},
+ F:{emoji:"🐶",name:"忠犬型",tag:"满心满眼都是你",bg:"linear-gradient(160deg,#ec407a,#880e4f)",
+   desc:"你甜美、柔软、让人有保护欲。忠犬型男人最吃这一套——他会记住你所有小喜好，提前订好餐厅，你随口说的话他都当圣旨。他的爱不轰轰烈烈，但细水长流，满心满眼都是你。",
+   why:"为什么吸引他：你的柔软激发了他的保护欲，你的依赖让他觉得自己被需要。",
+   watch:"避坑提醒：忠犬也可能变成黏人精。好的爱是陪伴，不是窒息。",
+   quote:"「被一个人坚定地选择，是最幸福的事。」"}
+};
+
+let idx=0,answers=[];
+function startQuiz(){
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  render();
+}
+function render(){
+  const q=QUESTIONS[idx];
+  document.getElementById('bar').style.width=(idx/QUESTIONS.length*100)+'%';
+  document.getElementById('qnum').textContent='第 '+(idx+1)+' / '+QUESTIONS.length+' 题';
+  document.getElementById('qtext').textContent=q.q;
+  document.getElementById('backBtn').style.visibility=idx===0?'hidden':'visible';
+  const box=document.getElementById('opts');box.innerHTML='';
+  q.opts.forEach(function(o){
+    const b=document.createElement('button');b.className='opt';b.textContent=o[0];
+    b.onclick=function(){answers[idx]=o[1];idx++;idx<QUESTIONS.length?render():showResult();};
+    box.appendChild(b);
+  });
+  window.scrollTo(0,0);
+}
+function goBack(){if(idx>0){idx--;render();}}
+function showResult(){
+  const score={A:0,B:0,C:0,D:0,E:0,F:0};
+  answers.forEach(function(a){score[a]++;});
+  const order=Object.keys(score).sort(function(x,y){return score[y]-score[x];});
+  const main=RESULTS[order[0]],sub=RESULTS[order[1]];
+  const pct=Math.round(score[order[0]]/QUESTIONS.length*100);
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('result').classList.remove('hidden');
+  document.getElementById('rcard').style.background=main.bg;
+  document.getElementById('remoji').textContent=main.emoji;
+  document.getElementById('rname').textContent=main.name;
+  document.getElementById('rtag').textContent=main.tag+' · 吸引力占比 '+pct+'%';
+  document.getElementById('rdesc').textContent=main.desc;
+  document.getElementById('rwhy').textContent=main.why;
+  document.getElementById('rsub').innerHTML='<b>你还吸引：</b>'+sub.name+'（'+sub.tag+'）——这类男人也常常出现在你身边。';
+  document.getElementById('rwatch').textContent=main.watch;
+  document.getElementById('rquote').textContent=main.quote;
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
