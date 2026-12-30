@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>如果你在 K-pop 出道</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#fff;min-height:100vh;
+    background:radial-gradient(120% 70% at 50% -10%,#5b2a6e 0%,#2a1538 45%,#140a20 100%);
+    display:flex;align-items:flex-start;justify-content:center;padding:22px 16px 40px;overflow-x:hidden}
+  .sparkle{position:fixed;border-radius:50%;background:#fff;pointer-events:none;animation:tw 2.4s infinite ease-in-out}
+  @keyframes tw{0%,100%{opacity:.15}50%{opacity:.9}}
+  .wrap{width:100%;max-width:460px;position:relative;z-index:1}
+  .card{background:linear-gradient(165deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+    border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:30px 24px;
+    box-shadow:0 24px 60px rgba(0,0,0,.45);backdrop-filter:blur(8px)}
+  .kicker{text-align:center;font-size:11px;letter-spacing:6px;color:#f0a8c8}
+  .mic{text-align:center;font-size:52px;margin:14px 0 6px}
+  h1{text-align:center;font-size:28px;line-height:1.5;font-weight:800;
+    background:linear-gradient(90deg,#ffd3e6,#f78fb8,#c9a7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{text-align:center;color:#d8c6e8;font-size:14px;line-height:2;margin:14px 0 26px}
+  .btn{display:block;width:100%;padding:16px;border:none;border-radius:16px;cursor:pointer;font-family:inherit;
+    background:linear-gradient(135deg,#f06292,#ba68c8);color:#fff;font-size:16px;letter-spacing:4px;font-weight:700;
+    box-shadow:0 12px 30px rgba(240,98,146,.4)}
+  .btn:active{transform:scale(.98)}
+  .meta{text-align:center;color:#9d86b8;font-size:12px;margin-top:16px;letter-spacing:1px;line-height:1.9}
+  .hidden{display:none}
+  /* 属性栏 */
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:20px}
+  .stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px 4px;text-align:center}
+  .stat .n{font-size:11px;color:#d8c6e8;letter-spacing:1px}
+  .stat .v{font-size:17px;font-weight:800;margin-top:2px}
+  .stat .track{height:4px;background:rgba(255,255,255,.14);border-radius:99px;margin-top:6px;overflow:hidden}
+  .stat .fill{height:100%;border-radius:99px;transition:width .6s ease}
+  .chapter{font-size:11.5px;letter-spacing:4px;color:#f0a8c8;margin-bottom:10px}
+  .scene{font-size:17px;line-height:1.95;margin-bottom:22px}
+  .scene b{color:#ffd3e6}
+  .opt{display:block;width:100%;text-align:left;padding:15px 16px;margin-bottom:11px;cursor:pointer;font-family:inherit;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-radius:15px;color:#fff;font-size:15px;line-height:1.65}
+  .opt:active{background:rgba(240,98,146,.28);border-color:#f06292}
+  .opt small{display:block;color:#c9a7ff;font-size:12px;margin-top:4px}
+  .feedback{font-size:14.5px;line-height:1.9;color:#ffe3ef;background:rgba(240,98,146,.14);
+    border:1px solid rgba(240,98,146,.35);border-radius:15px;padding:15px 16px;margin-bottom:16px}
+  /* 结局 */
+  .ecard{border-radius:24px;padding:34px 24px;text-align:center;position:relative;overflow:hidden;
+    box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .ecard::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(90% 50% at 50% 0%,rgba(255,255,255,.35),transparent 60%);pointer-events:none}
+  .elabel{font-size:11px;letter-spacing:6px;opacity:.92}
+  .eemoji{font-size:56px;margin:14px 0 6px}
+  .ename{font-size:28px;font-weight:800;letter-spacing:2px;line-height:1.5}
+  .etag{margin:13px auto 0;display:inline-block;padding:7px 16px;border-radius:99px;background:rgba(0,0,0,.25);font-size:13px}
+  .edesc{text-align:left;font-size:15px;line-height:2;margin-top:20px}
+  .erow{text-align:left;margin-top:13px;font-size:14px;line-height:1.85;background:rgba(0,0,0,.2);border-radius:14px;padding:13px 15px}
+  .equote{margin-top:22px;font-size:16.5px;font-weight:700;line-height:1.75}
+  .efans{margin-top:16px;font-size:12.5px;opacity:.9;letter-spacing:2px}
+  .again{margin-top:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);box-shadow:none}
+  .shot{text-align:center;color:#9d86b8;font-size:12.5px;margin-top:14px}
+  .progress{height:4px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden;margin-bottom:16px}
+  .pbar{height:100%;background:linear-gradient(90deg,#f78fb8,#c9a7ff);border-radius:99px;transition:width .4s ease}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="start">
+    <div class="kicker">INTERACTIVE STORY</div>
+    <div class="mic">🎤</div>
+    <h1>如果你在 K-pop 出道</h1>
+    <p class="sub">从练习生到出道舞台<br>你的每一个选择，都在改写结局<br>12 种命运，你会拿到哪一种</p>
+    <button class="btn" onclick="startGame()">开始练习生生涯</button>
+    <p class="meta">属性：唱功 · 舞蹈 · 颜值 · 人气 · 心态<br>结局共 12 种 · 含隐藏结局</p>
+  </div>
+
+  <div class="card hidden" id="game">
+    <div class="progress"><div class="pbar" id="pbar"></div></div>
+    <div class="stats" id="stats"></div>
+    <div class="chapter" id="chapter"></div>
+    <div class="scene" id="scene"></div>
+    <div id="feedback" class="feedback hidden"></div>
+    <div id="opts"></div>
+  </div>
+
+  <div class="hidden" id="ending">
+    <div class="ecard" id="ecard">
+      <div class="elabel">你 的 结 局</div>
+      <div class="eemoji" id="eemoji"></div>
+      <div class="ename" id="ename"></div>
+      <div class="etag" id="etag"></div>
+      <p class="edesc" id="edesc"></p>
+      <div class="erow" id="estats"></div>
+      <div class="erow" id="efuture"></div>
+      <div class="equote" id="equote"></div>
+      <div class="efans" id="efans"></div>
+    </div>
+    <button class="btn again" onclick="location.reload()">重开一局，换个命运</button>
+    <p class="shot">截图晒出你的出道结局 ✨</p>
+  </div>
+</div>
+
+<script>
+// 属性: vocal唱功 dance舞蹈 visual颜值 pop人气 mental心态, 初始各30
+let S={vocal:30,dance:30,visual:30,pop:30,mental:30};
+let flags={};
+const STATMETA=[["vocal","唱功","#f78fb8"],["dance","舞蹈","#c9a7ff"],["visual","颜值","#ffd3e6"],["pop","人气","#ffb74d"],["mental","心态","#81d4fa"]];
+
+const SCENES=[
+ {ch:"第一章 · 海选",text:"首尔，凌晨五点。你站在经纪公司大楼下，手里攥着海选号码牌。前面还有三百人。评委只给每人<b>三十秒</b>，你决定展示什么？",opts:[
+   {t:"清唱一首高难度抒情歌",s:"用声音征服评委",fx:{vocal:18,mental:-4},fb:"副歌高音一出，评委抬起了头。三十秒到了，没人喊停——你唱完了整段。"},
+   {t:"跳一段自己编的舞",s:"用身体说话",fx:{dance:18,mental:-4},fb:"最后一个ending pose定格，全场安静了两秒，然后有人开始鼓掌。"},
+   {t:"什么都不做，就站在那里笑",s:"颜值即正义",fx:{visual:18,pop:6},fb:"评委小声说：「这张脸，不用唱也行。」你通过了，但心里有点不服气。",flag:"faceFirst"}]},
+ {ch:"第二章 · 练习生宿舍",text:"你通过了海选，成为练习生。宿舍六个人，上下铺。第一天晚上，室友们在聊各自的梦想，只有一个女孩一直沉默地压腿。你会？",opts:[
+   {t:"主动和大家打成一片，分享零食",s:"人缘也是实力",fx:{pop:14,mental:6},fb:"一包辣条收买了整个宿舍。以后谁有消息，都会先告诉你。"},
+   {t:"陪沉默的女孩一起压腿",s:"强者互相吸引",fx:{dance:10,mental:8},fb:"她叫小澪，舞蹈天才。你们成了彼此的镜子，进步快得吓人。",flag:"friend"},
+   {t:"早点睡，明天五点起床练习",s:"自律是武器",fx:{vocal:8,dance:8,mental:-2},fb:"你成了宿舍里起得最早的人。老师开始注意到你了。"}]},
+ {ch:"第三章 · 月末评价",text:"第一次月末评价，社长亲自到场。你的表演中途，伴奏突然卡了。音乐停了，全场看着你。",opts:[
+   {t:"清唱着把歌唱完，稳住全场",s:"临场反应拉满",fx:{vocal:14,pop:12,mental:6},fb:"没有伴奏，你的声音反而更动人。社长在评价表上写了两个字：大将。"},
+   {t:"即兴freestyle一段舞蹈救场",s:"把事故变舞台",fx:{dance:14,pop:12},fb:"你把卡顿的节拍跳成了编舞的一部分。老师说：这叫舞台本能。"},
+   {t:"僵在原地，脑子一片空白",s:"完了",fx:{mental:-14,pop:-6},fb:"你站在台上，听见自己的心跳声。评价结果：待观察。那晚你哭了很久。",flag:"freeze"}]},
+ {ch:"第四章 · 抉择",text:"公司让你在两个方向里选一个主攻：<b>主唱路线</b>要每天练声六小时；<b>主舞路线</b>要把身体练到极限。而你的经纪人私下说，你的脸其实最适合走门面。",opts:[
+   {t:"主唱。声音是我的武器",s:"唱功大幅提升",fx:{vocal:20,dance:-4},fb:"六小时练声，嗓子哑了又好。半年后，你能唱出以前不敢想的高音。"},
+   {t:"主舞。舞台属于身体",s:"舞蹈大幅提升",fx:{dance:20,vocal:-4},fb:"膝盖的淤青没消过。你的动作开始有了自己的风格，老师说像在看艺术品。"},
+   {t:"门面。但我偷偷加练基本功",s:"颜值与实力都要",fx:{visual:16,vocal:6,dance:6,mental:-6},fb:"别人休息你练习。门面只是起点，你要的是全能。",flag:"allRounder"}]},
+ {ch:"第五章 · 危机",text:"出道组名单公布前一周，有人把你练习时崩溃大哭的视频发到了网上，标题是「这种心理素质也配出道？」评论区吵翻了。",opts:[
+   {t:"发长文回应：哭完我继续练了",s:"坦诚是最好的公关",fx:{pop:16,mental:10},fb:"长文被转发十万次。「哭完继续练」成了你的标签，路人转粉无数。"},
+   {t:"不回应，用下一次舞台说话",s:"沉默的反击",fx:{mental:12,vocal:6,dance:6},fb:"你关掉手机，练到凌晨。下一次评价，你的表演让所有质疑闭嘴。"},
+   {t:"心态崩了，想退出",s:"太累了",fx:{mental:-18},fb:"你给妈妈打了电话，哭着说想回家。妈妈说：累了就回来，妈妈养你。",flag:"wantQuit"}]},
+ {ch:"第六章 · 出道组",text:"出道组五人名单公布。你在名单上——但位置是<b>最边缘的那个</b>，part最少，站位最靠边。C位是另一个女孩。",opts:[
+   {t:"边缘就边缘，我用直拍杀出重围",s:"直拍女王预定",fx:{pop:18,dance:8,mental:6},fb:"你的直拍播放量是全团最高。评论区：「边缘位置都挡不住她发光。」",flag:"fancam"},
+   {t:"找老师谈，争取更多part",s:"机会要自己争取",fx:{vocal:12,pop:8,mental:-4},fb:"老师给了你一段副歌。争取来的东西，你唱得格外用力。"},
+   {t:"心态失衡，开始嫉妒C位",s:"比较是毒药",fx:{mental:-14,pop:-8},fb:"你开始盯着她的part数，越盯越睡不着。练习状态明显下滑。",flag:"jealous"}]},
+ {ch:"第七章 · 出道舞台",text:"出道舞台，音乐银行直播。候场时，你的心跳快得像要跳出来。主持人念出你们团的名字——",opts:[
+   {t:"深呼吸，把台下当成练习室",s:"稳",fx:{mental:12,vocal:8,dance:8},fb:"你稳得不像新人。ending时你对着镜头笑了一下，那一帧被做成了动图。"},
+   {t:"对着镜头比心，饭撒拉满",s:"粉丝的心是抢来的",fx:{pop:18,visual:6},fb:"你的ending妖精镜头上了热搜。粉丝站连夜成立。"},
+   {t:"太紧张，唱错了一句词",s:"直播事故",fx:{mental:-10,pop:6},fb:"你唱错了，但临场改词圆了回来。有人说可爱，有人说不专业。",flag:"mistake"}]},
+ {ch:"第八章 · 回归",text:"出道曲成绩平平。公司决定下一次回归换概念，让成员们投票：清纯风、girl crush、还是实验性音乐？",opts:[
+   {t:"girl crush。女孩要帅",s:"市场验证过的路",fx:{pop:14,dance:8},fb:"girl crush概念大爆。你的part成了整首歌的高光，模仿挑战刷屏。"},
+   {t:"实验性音乐。做没人做过的",s:"赌一把艺术性",fx:{vocal:12,mental:8,pop:-4},fb:"音源成绩一般，但乐评人一致好评。你们成了「有音乐追求的团」。",flag:"artist"},
+   {t:"清纯风。稳扎稳打",s:"国民度路线",fx:{visual:12,pop:10},fb:"清纯概念让你们拿下了国民品牌代言，妈妈辈都认识你们了。"}]},
+ {ch:"第九章 · 综艺",text:"你被邀请上国民综艺。节目里有个环节：随机舞蹈+清唱挑战，失败要接受惩罚。这是你个人曝光的机会。",opts:[
+   {t:"全能发挥，唱跳俱佳",s:"实力认证",fx:{vocal:10,dance:10,pop:14},fb:"主持人惊呼：「这孩子什么都会！」你的个人热搜挂了一整天。"},
+   {t:"故意搞笑，综艺感拉满",s:"好感度爆棚",fx:{pop:18,mental:8},fb:"你成了综艺宠儿，邀约不断。路人缘好到离谱。",flag:"variety"},
+   {t:"太拘谨，没什么镜头",s:"查无此人",fx:{pop:-8,mental:-6},fb:"节目播出后，你的镜头加起来不到一分钟。"}]},
+ {ch:"第十章 · 风波",text:"深夜，热搜爆了：有人扒出你出道前的言论，断章取义，全网声讨。公司让你先不要发声，等公关方案。",opts:[
+   {t:"手写信道歉，坦诚面对",s:"真诚是必杀技",fx:{pop:10,mental:12},fb:"手写信字迹工整，态度诚恳。舆论反转，粉丝说：这才是偶像的样子。"},
+   {t:"等公司处理，专注舞台",s:"专业的人做专业的事",fx:{mental:8,vocal:6,dance:6},fb:"公司发了澄清，热度慢慢降了。你用舞台一点点把口碑挣回来。"},
+   {t:"小号下场和网友对线",s:"冲动是魔鬼",fx:{pop:-20,mental:-12},fb:"小号被扒，二次舆论爆炸。公司紧急公关，你被停了两周活动。",flag:"scandal"}]},
+ {ch:"第十一章 · 个人机会",text:"公司给你三个个人发展机会，只能选一个：<b>电视剧女主</b>、<b>solo专辑</b>、还是<b>给后辈当制作人</b>？",opts:[
+   {t:"电视剧女主",s:"国民度再上一层",fx:{visual:14,pop:14},fb:"剧爆了。你的脸出现在每个便利店的海报上，演技还被夸有灵气。",flag:"actress"},
+   {t:"solo专辑",s:"用音乐证明自己",fx:{vocal:16,pop:10},fb:"solo曲空降音源榜一位。乐评说：她终于唱了自己的故事。",flag:"solo"},
+   {t:"当制作人，捧后辈",s:"从台前到幕后",fx:{mental:14,vocal:8},fb:"你制作的后辈团出道即爆。业内说：她有造星的眼睛。",flag:"producer"}]},
+ {ch:"第十二章 · 巅峰之夜",text:"年末颁奖礼，你们入围大赏。台下是五万人的应援棒海。颁奖嘉宾打开信封，念出名字前，你在想什么？",opts:[
+   {t:"想起凌晨五点的海选队伍",s:"一切都值得",fx:{mental:14,pop:8},fb:"眼泪先于欢呼掉下来。五万人的尖叫里，你想起了那个攥着号码牌的自己。"},
+   {t:"盯着奖杯：它必须是我们的",s:"野心从不掩饰",fx:{pop:12,vocal:6,dance:6},fb:"你的眼神被大屏幕捕捉，粉丝说：这就是女王的眼神。"},
+   {t:"平静。得不得奖，我都已经是自己了",s:"游戏人间",fx:{mental:18},fb:"你笑了笑。奖杯也好，掌声也好，都只是路过的风景。",flag:"zen"}]}
+];
+
+let idx=0;
+function clamp(){for(const k in S)S[k]=Math.max(0,Math.min(100,S[k]));}
+function renderStats(){
+  clamp();
+  document.getElementById('stats').innerHTML=STATMETA.map(function(m){
+    return '<div class="stat"><div class="n">'+m[1]+'</div><div class="v">'+S[m[0]]+'</div>'+
+      '<div class="track"><div class="fill" style="width:'+S[m[0]]+'%;background:'+m[2]+'"></div></div></div>';
+  }).join('');
+}
+function startGame(){
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('game').classList.remove('hidden');
+  renderScene();
+}
+function renderScene(){
+  const sc=SCENES[idx];
+  document.getElementById('pbar').style.width=(idx/SCENES.length*100)+'%';
+  renderStats();
+  document.getElementById('chapter').textContent=sc.ch;
+  document.getElementById('scene').innerHTML=sc.text;
+  document.getElementById('feedback').classList.add('hidden');
+  const box=document.getElementById('opts');box.innerHTML='';
+  sc.opts.forEach(function(o){
+    const b=document.createElement('button');b.className='opt';
+    b.innerHTML=o.t+'<small>'+o.s+'</small>';
+    b.onclick=function(){choose(o);};
+    box.appendChild(b);
+  });
+  window.scrollTo(0,0);
+}
+function choose(o){
+  for(const k in o.fx)S[k]+=o.fx[k];
+  if(o.flag)flags[o.flag]=true;
+  clamp();renderStats();
+  const fb=document.getElementById('feedback');
+  fb.textContent=o.fb;fb.classList.remove('hidden');
+  const box=document.getElementById('opts');box.innerHTML='';
+  const next=document.createElement('button');next.className='btn';
+  next.textContent=idx<SCENES.length-1?'继续 →':'揭晓命运 ✨';
+  next.onclick=function(){idx++;idx<SCENES.length?renderScene():showEnding();};
+  box.appendChild(next);
+  window.scrollTo(0,0);
+}
+
+function pickEnding(){
+  const total=S.vocal+S.dance+S.visual+S.pop+S.mental;
+  if(flags.wantQuit&&S.mental<28)return ENDINGS.quit;
+  if(flags.scandal&&S.pop<45)return ENDINGS.scandal;
+  if(S.mental<25)return ENDINGS.burnout;
+  if(total>=380&&S.pop>=80)return ENDINGS.center;
+  if(S.vocal>=85&&flags.solo)return ENDINGS.soloist;
+  if(S.dance>=85&&flags.fancam)return ENDINGS.fancamQueen;
+  if(flags.actress&&S.visual>=80)return ENDINGS.actress;
+  if(flags.producer&&S.mental>=75)return ENDINGS.producer;
+  if(flags.artist&&S.vocal>=75)return ENDINGS.artist;
+  if(flags.variety&&S.pop>=85)return ENDINGS.variety;
+  if(flags.zen&&S.mental>=85)return ENDINGS.zen;
+  if(S.vocal>=80)return ENDINGS.mainVocal;
+  if(S.dance>=80)return ENDINGS.mainDancer;
+  if(S.visual>=80)return ENDINGS.visual;
+  if(total>=300)return ENDINGS.ace;
+  return ENDINGS.underrated;
+}
+
+const ENDINGS={
+ center:{emoji:"👑",name:"天选C位 · 顶流女王",tag:"出道即巅峰，巅峰很多年",bg:"linear-gradient(160deg,#f06292,#7b1fa2)",
+   desc:"你站在舞台正中央，五万人的应援棒为你亮起。从海选那天起，你的每一步都走对了——实力、人气、心态，样样拉满。直拍破亿，代言排队，你的名字成了这个时代的符号。",
+   future:"未来：个人品牌估值九位数，演唱会开到体育场。十年后，新人练习生在采访里说：「我的偶像是她。」",
+   quote:"「站在C位的人，要配得上C位。」",fans:"粉丝数 8,800万 · 大赏 ×7"},
+ soloist:{emoji:"🎙️",name:"solo歌姬 · 音源女王",tag:"一开口，全场安静",bg:"linear-gradient(160deg,#5c6bc0,#283593)",
+   desc:"你的solo专辑空降一位，主打歌在榜单上挂了三个月。人们说，听你唱歌像听故事——每个音符都有画面。从练习室的六小时练声，到万人合唱你的歌，你的声音就是你的王国。",
+   future:"未来：世界巡演，格莱美提名。你的歌成了KTV必点，也是无数人深夜的陪伴。",
+   quote:"「声音是不会说谎的。」",fans:"粉丝数 5,200万 · 音源一位 ×23"},
+ fancamQueen:{emoji:"📹",name:"直拍女王 · 逆袭神话",tag:"边缘位置，挡不住发光",bg:"linear-gradient(160deg,#ec407a,#ad1457)",
+   desc:"你从最边缘的站位，一路杀到镜头中央。你的直拍播放量全团最高，舞蹈线条被逐帧分析，模仿挑战刷爆全网。所有人都说：她不是被选中的，她是自己抢来的。",
+   future:"未来：舞蹈节目导师，个人舞蹈品牌。你的逆袭故事被写进了练习生教材。",
+   quote:"「位置是别人给的，光是自己发的。」",fans:"粉丝数 4,600万 · 直拍破亿 ×3"},
+ actress:{emoji:"🎬",name:"国民演员 · 双栖明星",tag:"舞台和荧幕，都是你的",bg:"linear-gradient(160deg,#ab47bc,#6a1b9a)",
+   desc:"电视剧大爆，你的脸成了国民记忆。导演说你有天赋，观众说你有灵气。舞台上是偶像，荧幕上是演员，两个身份你都做到了顶级。",
+   future:"未来：影后提名，国际电影节红毯。你的名字出现在两种完全不同的颁奖礼上。",
+   quote:"「人生是舞台，我演好每一场。」",fans:"粉丝数 6,100万 · 收视冠军 ×2"},
+ producer:{emoji:"🎧",name:"造星制作人 · 幕后女王",tag:"你捧红了下一个时代",bg:"linear-gradient(160deg,#26a69a,#00695c)",
+   desc:"你从台前走到幕后，眼光毒辣得可怕。你制作的后辈团出道即爆，你写的歌首首是热门。业内说：她不是明星，她是造星的人。",
+   future:"未来：成立自己的厂牌，签下的新人横扫新人奖。你成了练习生们口中的传说。",
+   quote:"「最好的舞台，是让别人发光。」",fans:"粉丝数 2,900万 · 制作热门曲 ×17"},
+ artist:{emoji:"🎨",name:"音乐艺术家 · 乐评宠儿",tag:"不迎合市场，市场来迎合你",bg:"linear-gradient(160deg,#7e57c2,#4527a0)",
+   desc:"你的音乐不走寻常路，音源成绩起起伏伏，但乐评人把你捧上了天。十年后回头看，你的专辑被列入「改变K-pop的十张专辑」。小众，但永恒。",
+   future:"未来：独立厂牌，实验专辑，音乐节压轴。你的粉丝不多，但每一个都死忠。",
+   quote:"「做自己想听的音乐，总有人和你同频。」",fans:"粉丝数 1,800万 · 年度专辑 ×2"},
+ variety:{emoji:"😂",name:"综艺女王 · 国民好感度第一",tag:"有你在，收视率就有保障",bg:"linear-gradient(160deg,#ffa726,#ef6c00)",
+   desc:"你成了综艺界的宠儿，国民好感度调查年年第一。路人说起你都带着笑。舞台实力在线，综艺感拉满，你是那种「谁都讨厌不起来」的人。",
+   future:"未来：国民MC，自己的谈话节目。你的笑声成了国民记忆的一部分。",
+   quote:"「快乐是可以传染的，我负责传染。」",fans:"粉丝数 5,500万 · 综艺大赏 ×3"},
+ zen:{emoji:"🌙",name:"逍遥偶像 · 游戏人间",tag:"认真玩，轻轻放",bg:"linear-gradient(160deg,#78909c,#37474f)",
+   desc:"你红过，拿过奖，站在过巅峰——但你从不被这些困住。合约到期，你潇洒转身，去旅行、去生活，偶尔发一首歌，粉丝说：她活成了我们想活的样子。",
+   future:"未来：环游世界，偶尔营业。你的状态比任何奖杯都更让人羡慕。",
+   quote:"「心不受力，谁能奈我何。」",fans:"粉丝数 3,300万 · 自由 ×∞"},
+ mainVocal:{emoji:"🎵",name:"实力主唱 · 团队的灵魂",tag:"高音一出，全团安心",bg:"linear-gradient(160deg,#42a5f5,#1565c0)",
+   desc:"你是团队的定海神针。任何舞台事故，你都能用声音稳住全场。粉丝说：听她唱歌，是一种享受。实力派的路不好走，但你走得最远。",
+   future:"未来：OST女王，音乐剧主演。你的声音会陪伴一代人的青春。",
+   quote:"「唱好每一句，就是我的野心。」",fans:"粉丝数 3,800万 · OST ×12"},
+ mainDancer:{emoji:"💃",name:"舞蹈机器 · 舞台教科书",tag:"你的动作，是标准答案",bg:"linear-gradient(160deg,#ef5350,#b71c1c)",
+   desc:"你的舞蹈被逐帧拆解，成了练习生们的教材。每一个动作都干净利落，每一次转身都卡在节拍上。舞台上的你，像一台精密又性感的机器。",
+   future:"未来：编舞大师，舞蹈工作室遍布亚洲。你的编舞被全世界翻跳。",
+   quote:"「身体不会说谎，练过就是练过。」",fans:"粉丝数 3,500万 · 编舞作品 ×28"},
+ visual:{emoji:"✨",name:"门面担当 · 美貌封神",tag:"脸在江山在",bg:"linear-gradient(160deg,#f48fb1,#c2185b)",
+   desc:"你的脸是团队的名片，机场图、红毯图次次出圈。奢侈品牌排队找你，杂志封面拿到手软。有人质疑你的实力，但你用一次次舞台证明：门面只是你的起点。",
+   future:"未来：全球代言人，时尚icon。你的美貌成了时代的审美标杆。",
+   quote:"「好看是天赋，好看得久是自律。」",fans:"粉丝数 5,900万 · 杂志封面 ×40"},
+ ace:{emoji:"⭐",name:"全能ACE · 无短板选手",tag:"唱跳颜值，样样能打",bg:"linear-gradient(160deg,#66bb6a,#2e7d32)",
+   desc:"你没有短板。唱歌能打，舞蹈能打，颜值能打，综艺也能打。团队缺什么，你补什么。粉丝说：她是那种「放在任何团里都是王牌」的人。",
+   future:"未来：solo、演戏、综艺全面开花。你的职业生涯长得让人羡慕。",
+   quote:"「没有短板，就是最大的长板。」",fans:"粉丝数 4,200万 · 全能认证"},
+ quit:{emoji:"🏠",name:"回归平凡 · 幸福结局",tag:"不做偶像，做自己",bg:"linear-gradient(160deg,#a1887f,#5d4037)",
+   desc:"你离开了练习室，回到普通人的生活。开了一家小店，或者考上了大学，过着安稳的日子。偶尔在电视上看到前队友，你会笑着说：那也是我的人生。",
+   future:"未来：平凡而幸福。你证明了：退出不是失败，是另一种选择。",
+   quote:"「快乐有很多种，我选了最适合我的。」",fans:"粉丝数 12万 · 幸福指数 100"},
+ scandal:{emoji:"🌧️",name:"风波之后 · 重新出发",tag:"跌倒过，但没趴下",bg:"linear-gradient(160deg,#546e7a,#263238)",
+   desc:"风波让你跌入谷底，活动停滞，粉丝流失。但你没有消失——你沉下心来磨练实力，一年后带着作品回归。舆论说：她变了，变得更稳了。",
+   future:"未来：口碑逆转，实力翻红。你的故事成了「偶像危机公关」的正面案例。",
+   quote:"「低谷不是终点，是蓄力。」",fans:"粉丝数 2,100万 · 逆转口碑"},
+ burnout:{emoji:"🕯️",name:"燃尽的星星 · 暂停键",tag:"先休息，再出发",bg:"linear-gradient(160deg,#8d6e63,#4e342e)",
+   desc:"长期的高压让你身心俱疲，你宣布暂停活动。粉丝心疼地留言：好好休息，我们等你。这不是结束，是你终于学会了照顾自己。",
+   future:"未来：休整归来，状态回春。你公开谈心理健康，帮助了很多同行。",
+   quote:"「星星也要休息，才不会熄灭。」",fans:"粉丝数 2,700万 · 等你回来"},
+ underrated:{emoji:"🌱",name:"沧海遗珠 · 大器晚成",tag:"你的时代，还没到",bg:"linear-gradient(160deg,#9ccc65,#558b2f)",
+   desc:"你不是最耀眼的那个，成绩不温不火。但你一直在进步，从没放弃。圈内人说：这孩子是慢热型，越往后越厉害。有些花，开得晚，但开得久。",
+   future:"未来：三十岁迎来事业第二春，实力被重新发现。大器晚成，也是成。",
+   quote:"「慢慢来，比较快。」",fans:"粉丝数 980万 · 潜力无限"}
+};
+
+function showEnding(){
+  const e=pickEnding();
+  document.getElementById('game').classList.add('hidden');
+  document.getElementById('ending').classList.remove('hidden');
+  document.getElementById('ecard').style.background=e.bg;
+  document.getElementById('eemoji').textContent=e.emoji;
+  document.getElementById('ename').textContent=e.name;
+  document.getElementById('etag').textContent=e.tag;
+  document.getElementById('edesc').textContent=e.desc;
+  document.getElementById('estats').innerHTML='<b>最终属性：</b>'+STATMETA.map(function(m){return m[1]+' '+S[m[0]];}).join(' · ');
+  document.getElementById('efuture').textContent=e.future;
+  document.getElementById('equote').textContent=e.quote;
+  document.getElementById('efans').textContent=e.fans;
+  window.scrollTo(0,0);
+}
+// 星空背景
+for(let i=0;i<60;i++){
+  const s=document.createElement('div');s.className='sparkle';
+  const sz=1+Math.random()*2.4;
+  s.style.cssText='left:'+(Math.random()*100)+'%;top:'+(Math.random()*100)+'%;width:'+sz+'px;height:'+sz+'px;animation-delay:'+(Math.random()*2.4)+'s';
+  document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
