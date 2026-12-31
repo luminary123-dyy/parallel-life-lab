@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fffaf0">
+<title>MBTI 测谎版 · 反向生活 7 天｜平行人生研究所</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="平行人生研究所">
+<meta property="og:title" content="MBTI 测谎版｜按相反的 MBTI 生活 7 天，会怎样？">
+<meta property="og:description" content="96 道题，对照你印象中的自己和最近 30 天的选择，生成个人报告和七天反向生活挑战。">
+<meta property="og:image" content="https://luminary123-dyy.github.io/parallel-life-lab/mbti-cats.png">
+<meta property="og:url" content="https://luminary123-dyy.github.io/parallel-life-lab/mbti.html">
+<meta name="description" content="你说你是 I 人，可你上次有好消息，第一个动作是什么？96 道题，对照自我印象和近期选择，解锁反向生活七日挑战。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23ff4025'/%3E%3Cpath d='M50 5Q50 50 6 50Q50 50 50 95Q50 50 94 50Q50 50 50 5'/%3E%3C/svg%3E">
+<style>:root{--bg:#fffbf2;--ink:#141310;--red:#ff4025;--dark:#c82c14;--light:#f7f1e5;--gray:#68645b;--line:#d7d0c3;--bold:"Arial Black","Arial","PingFang SC","Microsoft YaHei",sans-serif;font-family:Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+body,h1,h2,h3,h4,p{margin:0}
+body{min-height:100svh;display:flex;flex-direction:column;font-size:1rem}
+main{flex:1;outline:0}button,a,input,textarea{font:inherit;color:inherit}button,a.primary{background:transparent;cursor:pointer;padding:0;border:0;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:.5em;font-weight:700;transition:transform .14s,background .15s,color .15s,box-shadow .15s;touch-action:manipulation}
+button:disabled{opacity:.36;cursor:default}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #196cd3;outline-offset:4px}
+p{line-height:1.85;text-wrap:pretty;overflow-wrap:anywhere}
+small,.hint,.keys{color:var(--gray);font-size:.875rem;line-height:1.75}
+h2{font-size:clamp(1.6rem,2.45vw,2.3rem);line-height:1.35;letter-spacing:-.04em;font-weight:900}
+h3{font-size:1.3rem;line-height:1.5}h4{font-size:1.06rem;margin:1em 0 .3em}
+svg{flex-shrink:0}.ico{height:1.18em;width:1.18em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.paw{height:1.17em;width:1.3em;transform:rotate(-16deg)}
+.wrap{width:min(88%,1220px);margin-inline:auto}
+.nav,.between,.row,.qinfo,.qfoot,footer .wrap,.modalbar{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.nav{height:94px;border-bottom:2px solid var(--ink)}.brand{text-align:left;gap:.58rem}.brand svg{width:52px}.brand span{font-size:1.24rem;line-height:1.28;font-weight:1000;letter-spacing:.035em}.brand small{font-size:.76rem;line-height:1;display:block;margin-top:5px;letter-spacing:.117em;font-weight:900;color:var(--ink);font-family:var(--bold)}
+nav{display:flex;align-items:center;gap:2.1rem}
+nav button{font-size:.965rem}
+.border,.primary,a.primary{border:2px solid var(--ink);border-radius:99px;padding:.74em 1.36em;line-height:1.25;font-weight:800;white-space:nowrap}
+.nav .border{padding:.67em 1.18em}
+.primary,a.primary{background:var(--red);color:#111009;box-shadow:3px 4px 0 var(--ink);padding:.89em 1.75em}
+.row{justify-content:flex-start;flex-wrap:wrap;gap:1rem}
+.link{color:var(--dark);text-decoration:underline;text-underline-offset:.32em;padding:.4rem 0}
+@media(hover:hover){.border:hover:not(:disabled),.tile:hover,.qgrid button:hover{background:var(--ink);color:var(--bg)}.primary:hover{transform:translate(-2px,-2px);box-shadow:5px 6px 0 var(--ink)}.link:hover,nav .navhelp:hover,.jump button:hover,summary:hover,footer button:hover{color:var(--dark)}}
+.primary:active,.tile:active{box-shadow:none!important;transform:translate(3px,3px)!important}
+.hero{display:grid;grid-template-columns:51% 49%;grid-template-rows:auto auto;align-content:center;position:relative;padding-block:clamp(3.75rem,6.1vw,6.2rem);min-height:clamp(560px,calc(93svh - 166px),790px)}
+.headcopy{grid-area:1/1;z-index:1;align-self:end}.art{grid-area:1/2/3/3;display:flex;align-items:center;justify-content:center;pointer-events:none}.art img{width:104%;height:auto;display:block;mix-blend-mode:multiply;transform:rotate(-2deg)}.start{grid-area:2/1;align-self:start;margin-top:2.15rem;z-index:1}
+.kicker{display:flex;align-items:center;gap:13px;letter-spacing:.17em;font-size:1.02rem;font-weight:800}.kicker svg{color:var(--red);width:67px}
+.headcopy h1{display:flex;align-items:center;gap:.17em;font-size:clamp(5.2rem,10.1vw,9rem);margin:.17em 0 .24em;line-height:.97;white-space:nowrap}
+.mbti{display:inline-block;font-family:var(--bold);font-weight:1000;letter-spacing:-.076em;margin-left:-.035em;transform:scaleY(1.1);-webkit-text-stroke:.027em}
+.stamp{position:relative;color:var(--red);font-size:.33em;font-weight:1000;letter-spacing:.025em;line-height:1.25;transform:rotate(-9deg);padding:.12em .19em .17em;display:inline-block;border:.095em solid;border-radius:.19em;-webkit-text-stroke:.028em;margin-left:.16em}
+.stamp:after{content:"";position:absolute;inset:.055em;border:.028em solid;border-radius:.08em;pointer-events:none}
+.headcopy h2{font-size:clamp(1.52rem,2.41vw,2.18rem);letter-spacing:-.042em;line-height:1.48;-webkit-text-stroke:.015em}
+.under{position:relative;white-space:nowrap;display:inline-block;margin-right:.12em}.under svg{position:absolute;bottom:-.09em;left:-2%;width:104%;height:.33em;z-index:-1}
+.headcopy p{margin-top:1.28rem;font-size:clamp(1rem,1.23vw,1.135rem);color:#4e4941;font-weight:500;line-height:1.88}
+.metadata{display:flex;align-items:center;flex-wrap:wrap;gap:0;font-size:.95rem;font-weight:600}
+.metadata span{display:inline-flex;align-items:center;gap:.5em;white-space:nowrap}.metadata span+span:before{content:"";display:block;height:1em;width:1px;background:#ada79c;margin:0 .56em 0 1.06em}
+.start .row{margin-top:1.85rem;gap:1.9rem}.start small{display:block;margin-top:1rem}
+.primary.begin{font-size:1.32rem;font-weight:900;min-width:264px;letter-spacing:.05em;box-shadow:4px 5px 0 var(--ink);border-width:2.5px;min-height:66px}
+.band{overflow:hidden;border-block:2.5px solid var(--ink);background:var(--red);display:flex;justify-content:center;user-select:none}
+.band>div{display:flex;align-items:center;justify-content:center;gap:.65em;white-space:nowrap;flex:none;font-size:clamp(1rem,1.55vw,1.5rem);height:3.15em;font-family:var(--bold);font-weight:1000;letter-spacing:-.04em}
+.band i{font:900 1.45em/1 Arial;margin:0 .65em}.band .ico{height:1.05em;stroke-width:2.45}
+.teaser{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;padding:6.2rem 0 4rem}
+.teaser h2{margin:.58em 0 .33em}.teaser .kicker{color:var(--dark);font-size:.96rem}
+#flip{margin-top:1.65rem;display:flex;align-items:center;gap:.25em;font-size:clamp(1.6rem,2.8vw,2.55rem);font-family:var(--bold);font-weight:900}
+.tile{width:1.5em;height:1.76em;box-shadow:2px 3px 0 var(--ink);background:white;border:2px solid var(--ink);border-radius:.2em}
+#flip .ico{margin:0 .35em}#flip b{color:var(--dark);letter-spacing:.02em}
+#taste,.box,.axis,.question{border:2px solid var(--ink);border-radius:22px;padding:clamp(1.4rem,3vw,2.5rem);background:#fffefa}
+#taste{box-shadow:5px 6px 0 var(--ink)}.label{font-weight:850;font-size:.94rem;color:var(--dark)}#taste h3{margin:.6rem 0;font-size:1.42rem}#taste .hint{margin-top:.6rem}
+.footnote{font-size:.89rem;color:var(--gray);margin-bottom:2.5rem;line-height:1.7}
+footer .wrap{border-top:1px solid var(--line);padding:1.75rem 0;color:var(--gray);font-size:.88rem}footer button{white-space:nowrap}
+.measure,.report{width:min(90%,800px);margin:0 auto;padding:3.2rem 0 5rem}
+.measure{width:min(90%,745px)}
+.qinfo strong{font:900 1.45rem var(--bold)}
+.progress{display:flex;gap:5px;margin:1.05rem 0 1.4rem}.progress i,.progress b{display:block;height:7px;background:#e6dfd3;border-radius:10px;flex:1}.progress b{background:var(--red)}
+.cue{color:var(--gray);font-size:.96rem;line-height:1.6}
+.question{margin-top:1.1rem;box-shadow:5px 6px var(--ink);padding-bottom:1.55rem}
+.qno{display:flex;justify-content:space-between;align-items:center;font:900 1.26rem var(--bold);color:var(--dark)}.qno span{font-size:.91rem;color:var(--gray);font-weight:500}
+.question h1{font-size:clamp(1.35rem,2.35vw,1.9rem);line-height:1.54;margin:.69em 0 1.2em;min-height:3.08em;letter-spacing:-.025em}
+.answers,.egrid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.answers button{border:1.5px solid var(--ink);border-radius:14px;text-align:left;line-height:1.58;font-size:1.055rem;padding:1.05rem;justify-content:flex-start;gap:.85rem;font-weight:600}
+.answers b{background:var(--ink);color:white;border-radius:50%;width:2em;height:2em;display:grid;place-items:center;flex-shrink:0;font-size:.95rem}
+.answers button:last-child b{background:var(--red);color:var(--ink)}
+.answers button.chosen{background:var(--light);box-shadow:inset 0 0 0 1px}
+.likert{display:grid;grid-template-columns:repeat(5,1fr);margin:1.9rem 0 .7rem;gap:.2rem}
+.likert button{flex-direction:column;justify-content:flex-end;gap:.85rem;position:relative;font-size:.97rem;font-weight:600;padding:.2rem 0}
+.likert button i{border:2px solid var(--ink);width:2.33em;height:2.33em;border-radius:50%;display:grid;place-items:center;margin-bottom:.32em;transition:transform .14s}
+.likert button:first-child i,.likert button:last-child i{width:2.94em;height:2.94em;margin-bottom:0}
+.likert button:nth-child(3) i{width:1.84em;height:1.84em;margin-bottom:.57em;border-color:#928e88}
+.likert button:nth-child(n+4) i{border-color:var(--red)}
+.likert .sel i{background:var(--ink);color:white}.likert .sel:nth-child(n+4) i{background:var(--red);color:var(--ink)}
+.skip{color:var(--gray);font-weight:500;display:flex;font-size:.91rem;margin:1.25rem auto 0;padding:.58em 1em;border-radius:40px}
+.skip.sel{background:var(--light);color:var(--dark)}
+@media(hover:hover){.skip:hover,.answers button:hover{background:var(--light)}.likert button:hover i{transform:scale(1.1);box-shadow:0 0 0 4px var(--light)}}
+.qfoot{margin-top:2rem}.qfoot button{font-size:.94rem}.qfoot span,.keys{font-size:.875rem;color:var(--gray)}
+.keys{display:block;text-align:center;margin-top:2rem}
+dialog{width:min(92%,620px);border-radius:22px;max-height:88svh;padding:0;background:var(--bg);border:2px solid var(--ink);color:var(--ink);overscroll-behavior:contain;box-shadow:5px 6px 0 var(--ink)}
+dialog::backdrop{background:#17140f86}body:has(dialog[open]){overflow:hidden}
+.modalbar{position:sticky;top:0;background:var(--bg);padding:1.25rem 1.6rem .85rem;border-bottom:1px solid var(--line);z-index:1}
+.modalbar h2{font-size:1.38rem}.x{width:36px;height:36px;font-size:1.13rem;border-radius:50%;background:var(--light)}
+.modalbody{padding:1.3rem 1.6rem 1.8rem}
+.modalbody p,.methods p{margin:.45rem 0 1.1rem}.modalbody h3,.methods h3{font-size:1.12rem;margin-top:1.4em}
+.modalbody>:first-child,.methods>:first-child{margin-top:0}
+.qgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:.38rem;margin-top:.65rem}.qgrid button{border:1px solid var(--ink);border-radius:7px;min-height:40px;font-size:.92rem}
+.qgrid .done{background:var(--ink);color:white}.qgrid .miss{border-style:dashed}.qgrid .at{outline:3px solid var(--red);outline-offset:0}
+.qgrid+.row{margin-top:1.6rem}
+#say{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);padding:.8rem 1.2rem;border-radius:24px;background:var(--ink);color:white;z-index:10;opacity:0;pointer-events:none;transition:opacity .2s;width:max-content;max-width:90%}#say.on{opacity:1}
+.topline{margin-bottom:1rem}.cover{position:relative;border-block:2px solid var(--ink);padding:2rem 0}
+.cover img{position:absolute;width:27%;top:2.65rem;right:0;mix-blend-mode:multiply}
+.codes{display:flex;gap:1.65rem}.codes>div{display:grid;gap:.17rem}
+.codes b{font:1000 clamp(2rem,4.15vw,3rem)/1.2 var(--bold);letter-spacing:-.065em}.codes>div:last-child b{color:var(--dark)}
+.cover>small{display:block;margin-top:.45rem;max-width:70%}
+.cover h1{margin:1.2rem 0 .6rem;font-size:clamp(1.6rem,3vw,2.05rem);letter-spacing:-.04em;max-width:69%}.cover p{max-width:70%}.cover .row{margin-top:1.6rem}
+.facts{margin:1.5rem 0;padding:1.4rem 1.6rem;background:#ffe4d8;border-radius:15px}.facts b{font-size:1.18rem}.facts p{margin:.38rem 0}
+.jump{display:flex;gap:.5rem;justify-content:space-around;padding-bottom:1.5rem;border-bottom:1px solid var(--line)}.jump button{font-size:.94rem}
+.chunk{margin-top:3.5rem;scroll-margin-top:1.5rem}.chunk>h2{margin-bottom:.58rem}.axis,.box{margin-top:1.2rem;padding:clamp(1.3rem,3.35vw,2rem)}.axis>p,.day p{margin-top:.7rem}.axis h3{font-size:1.48rem}
+.poles{display:flex;justify-content:space-between;font-size:.88rem;margin:1.2rem 0 .85rem}
+.bar{display:grid;grid-template-columns:6rem 1fr 5.5rem;gap:.8rem;align-items:center;margin:.7rem 0;font-weight:700}
+.bar small{display:block;font-weight:400}.bar strong{text-align:right}.rail{display:flex;align-items:center;gap:1rem}
+.rail>div{flex:1;height:9px;border-radius:10px;position:relative;background:#e6dfd5}.rail i,.rail em{display:block;position:absolute;top:50%;transform:translate(-50%,-50%)}
+.rail i{width:19px;height:19px;border:2px solid var(--ink);background:var(--red);border-radius:50%}
+.poles+.bar .rail i{background:#fff}.rail em{background:#988f80;left:50%;width:2px;height:20px}
+details{border-top:1px solid var(--line);margin-top:1.1rem}summary{cursor:pointer;list-style:none;padding:1.05rem 0 .12rem;font-size:1rem;font-weight:bold;line-height:1.6;display:flex;align-items:center;gap:.5em}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";margin-left:auto;font:600 1.35rem/1 Arial}details[open]>summary:after{content:"−"}details[open]>summary{margin-bottom:.8rem}
+.ctx,.numbers{display:grid;grid-template-columns:repeat(4,1fr);margin:.6rem 0 1rem;gap:5px;text-align:center}
+.ctx>div,.numbers>div{padding:.9rem .2rem;background:var(--light);border-radius:9px;font-size:.875rem;display:flex;flex-direction:column;gap:.35rem;justify-content:center;align-items:center}
+.ctx strong{font-size:1.05rem}.numbers b{font-size:clamp(1.3rem,4vw,2.1rem);font-weight:900;font-family:var(--bold)}
+.egrid{margin-top:1rem}.evidence{border-radius:12px;padding:1rem;background:var(--light);font-size:.96rem;line-height:1.7}
+.evidence p{margin:.45rem 0}.evidence span,.evidence small{display:block;font-size:.875rem;color:var(--gray)}
+.evidence strong,.methods a,.modalbody a:not(.primary),.day summary span{color:var(--dark)}
+.numbers{margin-top:0}.box>p.hint{margin:.75rem 0}
+#stats{font-weight:700;line-height:1.7}.day summary span{white-space:nowrap;font-size:.875rem;margin-right:.36rem}
+.day summary i{font-size:.85rem;font-weight:400;white-space:nowrap;font-style:normal}
+.rates{display:flex;gap:1.25rem;flex-wrap:wrap;margin:1.3rem 0}fieldset{padding:0;border:0;margin:0}legend{padding:0;font-size:.9rem;font-weight:700;margin-bottom:.65rem}
+.scales{display:flex;gap:.55rem}.scales input{position:absolute;opacity:0}.scales label span{cursor:pointer;display:grid;place-items:center;border:1px solid var(--ink);width:38px;height:38px;border-radius:50%}
+.scales input:checked+span{color:white;background:var(--ink)}.scales input:focus-visible+span{outline:3px solid #196cd3}
+textarea{display:block;width:100%;resize:vertical;padding:.85rem;border:1px solid #8a8379;border-radius:10px;background:var(--bg);line-height:1.6}
+.donebox{display:inline-flex;align-items:center;gap:.52rem;cursor:pointer;margin-top:1rem}.donebox input{height:20px;width:20px;accent-color:var(--ink)}
+.printnote{display:none;white-space:pre-wrap}
+.bottom{margin-top:2rem}.alert{background:#ffe3cf;padding:1rem 1.22rem;line-height:1.75;margin-bottom:1.5rem;border-radius:14px}
+.poster{display:grid;place-items:center}.poster img{width:100%;max-width:355px;border:1px solid var(--ink);border-radius:8px}
+@media(max-width:1000px){
+.wrap{width:90%}.hero{grid-template-columns:54% 46%;padding-block:4.5rem;min-height:auto}
+.headcopy h1{font-size:10.4vw}.headcopy h2{font-size:2.6vw}.headcopy p{font-size:1rem}
+.art img{width:102%}.metadata{font-size:.865rem}.teaser{gap:2rem}.headcopy p br{display:none}
+.headcopy p{width:96%}.nav{height:82px}.primary.begin{min-width:225px;min-height:59px;font-size:1.2rem}
+}
+@media(max-width:760px){
+.nav{height:72px}.brand svg{width:40px}.brand span{font-size:1rem}.brand small{font-size:.62rem;letter-spacing:.105em;margin-top:4px}nav{gap:1.1rem}
+.nav button:not(.brand){font-size:.88rem}.nav .border{padding:.6em 1em}
+.nav .ico{display:none}.hero{display:flex;align-items:center;flex-direction:column;text-align:center;padding:2.4rem 0 2.95rem}
+.headcopy{align-self:stretch}.headcopy h1,.kicker,.metadata,.start .row{justify-content:center}.headcopy h1{font-size:clamp(4.9rem,17.7vw,7rem);margin:.18em 0 .24em}.headcopy h2{font-size:clamp(1.24rem,5vw,1.7rem)}
+.headcopy p{margin:1rem auto 0;font-size:.965rem;max-width:29rem;line-height:1.75;width:100%}.headcopy p br{display:block}
+.art{width:min(75%,340px);margin:1.5rem auto 0}.art img{width:100%}
+.start{align-self:center;margin-top:1.6rem;width:100%}.start .row{margin-top:1.25rem;gap:1.05rem}
+.kicker{font-size:.875rem;gap:9px}.kicker svg{height:20px;width:49px}
+.primary.begin{min-width:min(78vw,310px)}.metadata{font-size:.875rem}.teaser{grid-template-columns:1fr;padding:3.8rem 0 2.5rem}
+.teaser .kicker{justify-content:flex-start}.wrap{width:89.5%}
+#flip{font-size:clamp(1.68rem,6.8vw,2.25rem)}#taste{padding:1.5rem}
+.measure,.report{padding:1.8rem 0 3.65rem}.answer{font-size:1rem}.cover img{display:none}.cover p,.cover h1,.cover>small{max-width:none}.codes{justify-content:space-between;gap:.6rem}
+.codes b{font-size:clamp(1.85rem,7.95vw,2.6rem)}
+.report .row{gap:.7rem}.report .border,.report .primary{font-size:.93rem;padding:.8rem 1.12rem}
+.chunk{margin-top:2.7rem}.keys{display:none}.answers button{font-size:1rem}
+}
+@media(max-width:560px){
+.nav{height:67px}.nav .border{border-width:1.5px}.brand{gap:.37rem}.brand svg{width:35px}.brand span{font-size:.925rem}.brand small{font-size:.565rem;letter-spacing:.12em}
+nav{gap:.8rem}.hero{padding:2.2rem 0 2.45rem}.headcopy h1{font-size:18.4vw;margin-top:.23em;margin-bottom:.29em}
+.headcopy h2{font-size:5.3vw}.headcopy p{font-size:clamp(.88rem,3.82vw,1rem);margin-top:.9rem}
+.art{width:min(73vw,308px);margin-top:1.33rem}.start{margin-top:1.4rem}.primary.begin{min-height:55px;font-size:1.13rem;padding:.76em 1.15em}
+.metadata span{gap:.32em}.metadata span+span:before{margin:0 .4em 0 .72em}
+footer .wrap{font-size:.8rem}.qinfo{font-size:.95rem}.qinfo strong{font-size:1.19rem}.cue{font-size:.88rem}.progress{margin:.85rem 0 1.08rem}
+.question{padding:1.2rem 1.05rem 1.1rem;border-radius:17px;box-shadow:3px 4px 0}
+.question h1{font-size:1.315rem;min-height:3em;line-height:1.5;margin:.65em 0 1em}.qno{font-size:1.08rem}
+.answers{grid-template-columns:1fr;gap:.68rem}.answers button{padding:.82rem .85rem;min-height:3.96rem;border-radius:11px}.answers b{font-size:.86rem}
+.likert{margin:1.5rem 0 .6rem}.likert button{font-size:.89rem}
+.skip{margin-top:.85rem}.qfoot{gap:.35rem;margin-top:1.6rem}.qfoot button{font-size:.87rem;padding:.72em 1.12em}
+.qfoot span{font-size:.82rem}.modalbar,.modalbody{padding:1.2rem}.modalbar{padding-block:.85rem}
+.qgrid button{min-height:35px;font-size:.84rem}.qgrid{gap:.26rem}dialog{border-radius:17px}
+.cover{padding:1.45rem 0}.cover .row .primary{width:100%}.cover .row .border{flex:auto}.cover .row{row-gap:.96rem}.jump button{font-size:.88rem}
+.facts{padding:1.13rem}.axis,.box{border-radius:15px;padding:1.14rem}.axis .between h3{font-size:1.3rem}
+.bar{grid-template-columns:4.4rem 1fr 3.7rem;font-size:.885rem;gap:.45rem}.rail{gap:.66rem}.rail i{width:16px;height:16px}.poles{font-size:.84rem}
+.egrid{grid-template-columns:1fr;gap:.63rem}.numbers>div{font-size:.84rem;padding:.7rem .1rem}.ctx{grid-template-columns:1fr 1fr}.numbers{grid-template-columns:1.25fr .8fr 1.12fr 1.12fr;gap:3px}
+.day summary{font-size:.97rem;gap:.3rem}.day summary span{font-size:.83rem}.day summary i:empty{display:none}
+}
+@media(max-width:380px){
+.wrap{width:92%}.brand svg{width:29px}.nav button:not(.brand){font-size:.81rem}.nav .border{padding:.56em .73em}.metadata{font-size:.81rem}
+.likert button{font-size:.81rem}.qfoot span{font-size:.75rem}.question{padding-inline:.81rem}.numbers{grid-template-columns:1fr 1fr}.bar{gap:.2rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+@page{margin:14mm 14mm}
+body{display:block;background:#fff;color:#111;font-size:10pt}header,footer,.jump,.row,.cover img,.printnone,textarea,#say,summary:after,.scales label:has(input:not(:checked)),.donebox input{display:none!important}
+.report{padding:0;width:100%}.cover p,.cover h1{max-width:100%}.cover{padding:1rem 0}.codes b{font-size:24pt}.cover h1,h2{font-size:17pt}
+h3,h4,h2,summary,.between{break-after:avoid}.axis,.box{padding:.8rem;border:1px solid #aaa}.chunk{margin-top:1.6rem}.egrid,.ctx,.evidence,.bar,.day,.codes,p,.numbers,.facts{break-inside:avoid}
+p{line-height:1.55}.printnote{display:block}.rail>div{border:1px solid #bbb}.rail i,.facts,.scales input:checked+span{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+details::details-content{content-visibility:visible!important;display:block!important}summary{padding-top:.55rem}
+.methods a:after{content:" (" attr(href) ")";font-size:9pt;word-break:break-all}
+}</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<button data-do="home" class="brand" aria-label="平行人生研究所首页"><svg viewBox="0 0 60 50" aria-hidden="true"><g transform="rotate(-27,30,25)" stroke="currentColor" stroke-width="3"><circle cx="30" cy="25" r="18" fill="#ff4025"/><ellipse cx="30" cy="25" rx="31" ry="8.5" fill="none"/></g><path fill="currentColor" d="M29 11Q30 24 43 24Q30 25 29 38Q28 25 15 24Q28 24 29 11M48 0Q49 7 55 7Q49 8 48 14Q47 8 41 7Q47 7 48 0"/></svg><span>平行人生研究所<small>PARALLEL LIFE LAB</small></span></button>
+<nav id="nav"></nav></div></header>
+<main id="app" tabindex="-1"><noscript>MBTI 测谎版 · 请在浏览器中启用 JavaScript 后开始这份 96 题的测试。</noscript></main>
+<footer><div class="wrap"><span>平行人生研究所　/　娱乐与自我探索</span><button data-do="privacy">隐私与数据</button></div></footer>
+<dialog id="box" aria-labelledby="boxtitle"></dialog><div id="say" role="status"></div>
+<img id="art" alt="" hidden src="mbti-cats.png">
+<script>
+// Each line contains the situation, first pole and second pole. Columns follow EI/SN/TF/JP.
+const sections=['自我印象','日常小事','学习与工作','和人相处','计划外的事','换个场景'];
+const cues=['不考虑别人对你的期待，按你平时对自己的印象选。','回想最近 30 天的生活，选最接近实际做法的一项。','回想最近 30 天做任务、学习或工作的经历。','回想最近 30 天你与朋友、同伴相处的时刻。','回想最近 30 天遇到变动、时间紧张或意见不同时的做法。','仍按最近 30 天的实际经历回答，想不起可以跳过。'];
+const bank=[
+`你通常怎么让一个模糊的想法变清楚？|找个人边说边理|自己安静地想一遍
+你觉得哪种讲解最容易听进去？|先看一个具体例子|先懂背后的原理
+要给出一个让人信服的决定，你更看重什么？|标准能不能一视同仁|有没有照顾到各人的处境
+安排一段完全自由的时间，你喜欢什么状态？|提前知道要做什么|到时候再看想做什么
+什么样的休息更容易让你恢复精神？|和喜欢的人待在一起|留一段没人打扰的时间
+你自认为更容易记住一场对话的什么？|原话和当时的细节|话里没明说的含义
+有人问你一件事值不值得做，你习惯先想什么？|收益、代价和替代方案|对他来说有什么意义
+遇到几个都不错的选项，你通常更希望怎样？|早点定下一个，心里踏实|多留一阵，看看还有什么
+在一个刚认识的群体里，你更习惯怎么参与？|主动开启交流|先听一会儿，想好再说
+你会怎样描述自己的观察习惯？|先注意眼前有什么变化|先联想到变化背后的趋势
+你希望别人怎样评价你处理分歧的方式？|讲得清道理，经得起推敲|听得见感受，顾得到关系
+你喜欢怎样把大事做完？|按事先分好的阶段推进|做着看，再决定下一步
+在喜欢的活动结束后，你更期待哪个环节？|留下来和人交换感受|自己回味刚才的体验
+你最享受哪一种学习过程？|反复试做，把细节练熟|把不同知识串成一张网
+做两难选择时，哪种遗憾对你更难接受？|没有遵守自己认可的原则和标准|忽视了在乎的人真正需要什么
+做事时，哪种状态让你更自在？|知道事情什么时候算完成|随时可以改方向和做法`,
+`最近碰到一件特别好笑的事，你当时怎么做？|马上找人分享，一起笑|自己先乐一阵，留着慢慢回味
+最近向人安利一部作品，你先提到了什么？|印象最深的一幕|整部作品想讲什么
+最近和朋友商量去哪儿吃饭，你先比较了什么？|距离、价格和等位时间|大家各自的口味和心情
+最近一次有半天空闲，你是怎么过的？|事先想好了大概要做的事|当下想做什么就去做
+最近有个晚上难得不用忙，你做了什么来放松？|约人见面或聊了一会儿|独处，做点自己的事
+最近到一家没去过的店，你先注意到了什么？|陈设、灯光或气味|它让你想起的地方或故事
+上一次挑礼物，最后让你拍板的理由是什么？|它能解决对方一个实际问题|它能表达你对对方的心意
+最近一次出门办几件事，路线是怎么定的？|出发前排好顺序|先去一处，下一站临时看
+最近有个念头挥之不去，你是怎么梳理的？|说给熟人听，聊着聊着就清楚了|在脑子里过一遍或写下来
+最近看到一个新点子，什么让你多停留了一会儿？|有成品或实际使用的展示|它能衍生出许多新玩法
+最近朋友问你一件东西该不该买，你先问了什么？|使用频率和预算是多少|为什么喜欢它，买到会多开心
+最近选一件不急用的日用品，你怎么做的？|符合要求就下单，结束挑选|把几款放进收藏，过些天再决定
+最近参加一次很尽兴的活动，散场后你怎么做？|继续找同伴聊刚才的事|找点自己的空间，回味一下
+最近学一道菜或一项生活技巧，你怎么动手的？|对着示范，一步步试|弄懂关键原理，自己推演做法
+最近和熟人分摊一笔费用时，你先提出了什么做法？|按用量或约好的比例算|先问大家怎样分摊才舒服
+最近睡前想到明天有几件杂事，你怎么处理？|定好明天先做哪一件|先记着，明天看情况选`,
+`上次接到一个开放式任务，你怎么找切入点？|先和同伴碰一碰想法|先自己理出一个思路
+最近上手一款新工具时，你从哪里开始？|找个能照着做的案例|先看它的功能结构和工作原理
+上次比较两份方案，哪一点先影响了你的判断？|哪份更符合预先定的指标|哪份更贴近使用者的感受
+最近一次有好几天来完成任务，你怎样安排？|一开始就划好几个时间节点|先做一块，随进度安排其余部分
+上次开完一场信息量很大的会，你怎样消化内容？|跟别人聊各自听到了什么|独自翻记录，在心里重新整理
+最近做笔记时，纸上或屏幕上留下更多的是什么？|例子、原句和操作步骤|关键词之间的联系和自己的推论
+上次给同伴的成果提意见，你先说了什么？|对照目标，指出关键差距|从对方最在乎的部分谈起
+最近手头有几件同样重要的事，你怎么推进？|先排好先后顺序再开工|几个都开个头，跟着状态切换
+上次卡在一个问题上，最先帮你往前走的是什么？|把卡点讲给人听的过程|一个人反复琢磨的时间
+上次看一份数据或调查结果，你先做了什么？|看具体数值和典型样本|找整体走势，设想可能的解释
+最近决定接不接一项额外任务，你首先权衡了什么？|现有资源和预期回报|自己对这件事的认同和牵挂
+最近有份内容做到差不多能交，你接着怎么做？|对照要求检查，尽早定稿|先放着，给新点子再留点时间
+上次团队征集新点子，你如何拿出自己的想法？|边跟大家交流边成形|单独想好一个版本再拿出来
+上次给别人讲一个新概念，你用了什么开头？|举了一件真实发生过的事|概括它和其他概念的关系
+最近和同伴商量怎么分配任务，你先考虑什么？|按能力和效率来匹配|按各个人的意愿和发展需要匹配
+最近一次自己安排学习进度，你是怎么做的？|开始前就定下今天的终点|边学边看，按兴趣决定学到哪里`,
+`最近参加有陌生人的小聚，你是怎么加入的？|主动找话题，跟几个人聊起来|听大家说，等熟悉一些再加入
+上次朋友讲了一段新近的经历，你接着问什么？|然后呢，当时具体发生了什么|这件事会让你以后有不同打算吗
+最近朋友和人起了争执，找你评理，你先做什么？|厘清事情经过和各自的责任|了解双方各自觉得委屈的地方
+上次约朋友周末见面，你什么时候确定细节？|约的时候就敲定时间和地点|先约个大概，临近再商量
+最近想和一个新认识的人熟络起来，你怎么做？|先发消息或约对方一起活动|在自然碰面的机会里慢慢多聊几句
+最近有人让你转述一场聊天，你主要讲了什么？|谁先说了什么，对方怎么回|几个人的立场和话外之意
+上次需要拒绝熟人的请求，你先琢磨的是什么？|怎样说清理由和自己的边界|怎样让对方不觉得被冷落
+上次和朋友一起准备活动，你希望先做什么？|把分工和流程写下来|凑在一起试几种好玩的办法
+最近跟亲近的人有点误会，你怎么想清自己的感受？|见面或通话，在对话中弄明白|给自己一段时间，想清楚再谈
+最近聊起共同认识的某个人，你拿什么来描述他？|举他做过的几件事|讲你从这些事里看出的性格模式
+最近朋友在两个机会之间纠结，你怎么帮他想？|一起列出利弊，逐项比较|问他哪种生活更接近内心所想
+最近群里说要一起出去玩，你怎么参与讨论？|提议先定下一个大家都行的日期|提议多收集几个玩法，再看时间
+最近一次和好友见面聊得投机，告别时你更想怎样？|再一起逛一段，接着聊|回到自己的节奏，让这次见面慢慢沉淀
+有人最近向你推荐一座城市，你更想听哪部分？|他亲自去过的街区和小店|那座城市能让人过上怎样的生活
+上次几个人都想要同一个名额，你倾向怎么分？|商量一个对所有人通用的规则|了解谁眼下更需要这个机会
+最近和人商量共同做一件小事，你怎么收尾？|把下一步和碰头时间说定|留几个可能性，等有新情况再联系`,
+`最近碰到一个拿不准的变化，你先怎么处理思绪？|找信任的人聊聊，边讲边想|先不被打扰地想一轮
+最近发现事情和预想不一样，你先查什么？|眼前哪些条件和之前不同|原来的想法里哪条假设有偏差
+最近两件答应过的事撞了时间，你先按什么来取舍？|先后顺序、紧急程度和后果|谁更需要你，谁更难接受变动
+最近原定的安排突然取消，你接着怎么做？|很快重新安排这段时间|让时间先空着，待会儿再看
+最近在忙碌的一天中挤出十分钟，你怎样喘口气？|和身边人聊点别的|一个人待一会儿
+最近一个常用的东西出了小毛病，你先试了什么？|回想上一次正常使用时的具体操作|推测可能的原因，想想彼此的联系
+上次和人意见相左，时间又紧，你试着怎么说服对方？|拿出可以一起核对的依据|从双方都在意的需要说起
+上次有人临时提议换个做法，你怎样接招？|先确认新方案怎么落地，再切换|先试试新做法，随时调整
+上一次遇到出乎意料的好消息，你第一反应是什么？|马上联系一个想告诉的人|先自己消化这份惊喜
+最近听到一个出人意料的消息，你先追问了什么？|消息是从哪里来的，原话是什么|如果这是真的，接下来会怎样
+最近有人没能兑现约定，你先关心什么？|原来约好了什么，该怎么补救|对方遇到了什么困难，彼此感受如何
+上一次出门遇到排队太久，你怎么安排接下来的时间？|定个最晚等到几点的界限|边等边看，随时换个去处
+最近突然被问到一个没准备的问题，你怎么组织答案？|先开口，在回应中把意思讲完整|停一停，想好关键点再答
+最近得在短时间内弄懂一件新事物，你怎么做？|先找一个做过的人看他怎么操作|先套用熟悉的模型，看看哪里相通
+最近一条规则让身边的人很为难，你先想到什么？|类似情况能不能统一处理|这一次有哪些特别的难处
+最近要在信息不全的情况下做个小决定，你怎么办？|定好最低条件，满足就拍板|把选择留到需要决定的那一刻`,
+`碰上一个特别想吐槽的小插曲，你当下做了什么？|立刻讲给别人听|先在心里回放一下
+最近说起一部看过的剧或一本书，你从哪儿讲起？|角色的某个动作或一句话|你觉得它在探讨的主题
+和人挑一处见面地点时，你先筛掉哪类地方？|来回费时或花销超预算的|有人可能待着不自在的
+上次有一段可以自己支配的休息日，你怎么安排？|休息日前就有了大致安排|起床后才开始决定做什么
+上次听完一场分享或一节课，你怎么理顺思路？|找人交流各自的收获|自己静一会儿，重新过一遍
+最近为一段有用的内容留记录，你偏向留下什么？|具体做法和原文摘录|自己的理解和相关联的想法
+最近有人请你帮忙看一份初稿，你先回应什么？|离要求还有多远，怎么改|对方想表达的东西有没有传达到
+手头有两三项都可以马上做的任务时，你怎么行动？|定好次序，按顺序做|从最想动手的一项做起，随时换
+最近和在乎的人闹了点别扭，你如何弄清自己在意什么？|在和对方的谈话中逐渐理清|先在心里整理，再开口
+上次你向人介绍一位朋友，你是怎么说的？|讲一两件他的具体小事|概括他一贯的处事风格
+朋友在两个方向中犹豫，问你怎么选，你先帮他做什么？|逐条比一比两边的条件|想象哪个未来更让他动心
+最近大家提议结伴出行，你最先想推进什么？|先圈定一个出发时间|先看看能去哪儿、玩什么
+临时需要表态时，你更常怎么开口？|把还没成形的想法说出来，一起讨论|先在心里组织好一句话
+上次临时要学会一种做法，你用了什么捷径？|模仿一个成功的例子|从类似事物的原理推过来
+有人想为一次特殊情况破例，你的第一反应是什么？|想想这条理由放在别人身上是否也适用|问问照原规定做会给他带来什么困难
+最近做一个不急着敲定的小选择，你通常什么时候拍板？|关键条件清楚了就定下来|等到最后需要确认时再定`];
+const axes=['EI','SN','TF','JP'], names=['精力与表达','获取信息','做出判断','安排生活'];
+const words={E:'向外交流',I:'向内整理',S:'具体经验',N:'关联与可能',T:'原则与分析',F:'价值与感受',J:'提早确定',P:'保留弹性'};
+const qs=[];
+const key=(s,n)=>s*16+n;
+const alt=[0,5,10,15,3,6,9,12,1,4,11,14,2,7,8,13];
+const anchors=[0,5,10,15];
+sections.forEach((title,s)=>{
+ const raw=bank[s].split('\n');
+ // Interleave topics and balance A/B order within each dimension.
+ alt.forEach((n,i)=>{
+  const ix=(n+4*s)%16,d=ix%4,group=ix>>2, ref=16*(group+1)+4*group+d;
+  const reverse=s===5?!qs.find(q=>q.k===ref).reverse:[0,1].includes((group+2*s+d+(s%3)*(d%2))%4);
+  let [t,l,r]=raw[ix].split('|');
+  qs.push({s,i,k:key(s,ix),d,t,l,r,reverse,ref:s===5?ref:null,a:reverse?r:l,b:reverse?l:r,id:qs.length});
+ });
+});
+</script>
+<script>
+const profiles={
+ISTJ:['把承诺写进日程的人','你可能记得谁答应过什么，也知道一件事卡在哪一步。碰到“先试试再说”的邀约，你更想先弄清楚要交付什么。','给一个还说不清用途的新点子留二十分钟。先和朋友把它聊大一点，晚些时候再问可不可行。'],
+ISFJ:['记得每个人习惯的人','你对一个人的用心，可能藏在点单时绕开他不吃的东西，也藏在提前确认他能赶上的车次里。','下次接手安排之前，先问一句“这件事必须由我来做吗？”试着让别人提出一个你没想过的办法。'],
+INFJ:['替一句话想过下文的人','聊天结束许久，你可能还在琢磨对方为什么偏偏提到了那件事。你习惯把零散的线索连起来，想好怎样开口。','把一个猜想变成一句能直接回答的问题。允许对方给出一个和你推想完全不同的答案。'],
+INTJ:['在心里先走完全程的人','别人还在聊一个想法好不好玩，你脑中可能已经出现了半年后的样子，连哪一步最容易出错都预演过。','下次有了设想，先找一个可能用它的人看粗稿。给反馈一次改变你路线的机会。'],
+ISTP:['喜欢亲手找出原因的人','东西不好用时，你可能更愿意自己试两下。能不能把问题单独拎出来，动一个地方看一眼结果，对你很重要。','修好一件事之前，先问使用它的人“最让你头疼的那一步是什么？”听完再挑想改的地方。'],
+ISFP:['用细节表达喜欢的人','一首歌、一种光线、一次待在一起很自在的傍晚，可能比一句笼统的评价更能帮你判断自己喜欢什么。','为一个喜欢很久的念头定一个小期限。找个人约好，到时给他看一样摸得着的东西。'],
+INFP:['给可能性留位置的人','做一个选择时，你可能会想象很久以后怎样讲起今天。只要还有一个更贴近心意的版本，你就愿意再想一会儿。','把想了很久的事压缩成一个别人能回应的请求。给它一个时间，发出去，看看现实怎么接话。'],
+INTP:['喜欢把问题想透的人','别人要一个简短结论时，你脑中可能弹出了三个前提和两个反例。你愿意保留改口的空间。','先说一个当前可用的答案，再问对方最需要哪一部分。把剩下的推演留给真正会影响决定的地方。'],
+ESTP:['到现场找答案的人','你可能习惯把问题带到人群和现场，问两句、试一下，根据刚出现的变化决定下一步。','行动之前花几分钟独处，写下一个长期后果和一个可能受影响的人。看看它们会不会改变你的选择。'],
+ESFP:['把此刻变得有趣的人','你可能很快就能注意到谁还没加入，哪句话能让气氛松下来。一起经历一件新鲜事，是你和人靠近的方式。','为一件还没发生的事独自留出十分钟。定下你自己的取舍标准，再看看大家怎么选。'],
+ENFP:['把“万一呢”说出口的人','别人随口说了句“有空去玩”，你可能已经想到三种玩法，还能立刻想到该把谁拉进来。','从最近打开的几个新计划里只选一个。给它定一个小到今天就能完成的交付物，其他想法先记下来。'],
+ENTP:['乐于把问题翻个面的人','讨论里有了共识，你可能恰好想到一个例外。对你来说，把相反的假设也讲一遍，往往能打开新的路。','试一次不追加新设想。先复述对方已经说清的需求，把一个具体的小承诺做完。'],
+ESTJ:['让讨论落到下一步的人','聊到最后，你可能是那个确认“谁来做、何时交”的人。大家都知道下一步怎么走，你才容易放下心来。','把一次决定推迟十分钟。让一位还没表态的同伴先说，他真正想从这件事里得到什么。'],
+ESFJ:['让每个人都有着落的人','聚会之前，你可能已经问好了谁几点到、谁有忌口。你会用一件件落实的小事，减少别人开口麻烦你的次数。','在答应一件事之前独自想五分钟。假设没人会失望，你会用什么标准选择？'],
+ENFJ:['替共同愿望牵线的人','你可能很快能听出大家想去的方向，接着就想给它一个日期，让那些“改天”有机会真的发生。','下一次想替大家往前推时，先检查一个事实。对方究竟请你帮忙了，还是只想把事情讲完？'],
+ENTJ:['让想法有截止日的人','一个值得做的新方向出现时，你可能已经开始找人、拆目标，思考哪件事今天就能推进。','让一个还很稚嫩的想法先保留一天。单独去体验使用者的一个日常片段，再回来修改目标。']
+};
+// Directional interpretations, counter-moves and observable checks.
+const lens={
+E:['交流帮你把念头变清楚','把刚成形的想法说出口，能让别人及时补上你没想到的信息。','讨论很热烈时，别人的反应也可能盖过你的第一判断。','开会前先独自写下结论，散会后看看是哪一句反馈让你改了主意。','观点改变是因为多了证据，还是因为某个人说得很肯定？'],
+I:['独处给了思考成形的时间','先在心里打好底稿，能让你在开口时更清楚自己想表达什么。','你还在斟酌时，别人可能已经把沉默理解成了同意。','还没完全想好时，先说“我有一个初步想法，想听听你怎么看”。','提早开口后，有没有获得独自想不到的信息？'],
+S:['你习惯把话落到具体经历上','你容易发现例子与结论对不上的地方，也能把抽象要求翻译成可以照着做的步骤。','旧例子很有说服力，遇到新局面时却可能挡住其他解释。','找两件表面不同的小事，给它们起一个共同的标题，再找一个反例。','这个新联系能不能解释下一件事？'],
+N:['你常从眼前的事想到别处','从零散片段里找到联系，能帮你在事情还没有明确方向时提出设想。','故事一旦讲得通，就容易把尚未核对的推测当成事实。','把最近一个判断分成两栏，左边写亲眼所见，右边写由此推断的内容。','去掉右边那一栏后，你还会做同样的决定吗？'],
+T:['较量选项时，你先找一把通用的尺','你能把取舍依据讲清楚，让类似的事情有比较一致的处理方式。','同一条标准落在不同人身上，付出的代价可能很不一样。','说完理由之前先问一句“这个方案对你最难的地方是什么？”再讨论取舍。','听到具体处境后，原来的标准还公平吗？'],
+F:['你习惯把当事人的在意放进决定里','你会留意一种做法对人的意义，也更容易发现有人还没有说出的顾虑。','为了让每个人都能接受，你自己的底线可能最后才被提起。','在听大家的意见前，写下一条对谁都适用的最低条件，包括你自己。','如果换成一个不熟的人，你还会答应同样的事吗？'],
+J:['确定下来，你才能把注意力留给下一件事','尽早敲定节点，能让合作的人安排各自的时间，也减少反复选择的消耗。','有时方案已经不合适，改动计划本身却让人比继续投入更难受。','给低风险决定设一个复议点，提前写下哪种新信息值得你改主意。','多保留一个选项，带来了有用信息还是额外牵挂？'],
+P:['你更愿意让选择跟着新情况走','你会给突发的灵感留余地，事情变了也愿意重新安排路径。','选项一直开着，可能让同伴不知道何时能开始，也让你反复回到同一个决定。','给一件小事设定最晚拍板时间和两个必要条件，到点就选一个够用的。','提早结束一次选择后，你省下了时间，还是错过了关键变化？']
+};
+const tasks={
+E:['把半成品说出来','选一个还没想透的小问题，找一位愿意聊的熟人，说出初步想法，再请对方补一条。','记下对话里唯一一个新信息。','主动约一位熟人一起散步十分钟，带上一个想请教的问题。'],
+I:['让第一判断独处十分钟','在问别人意见前，关掉消息提醒，写下自己的选择和一个理由。十分钟后再去听建议。','对照交流前后的判断，记下改动的原因。','结束一场交流后，单独散步十分钟，再决定要不要接下新邀约。'],
+S:['给猜想找一条证据','挑一个“我觉得他可能……”的念头。写出三件亲眼见过的事，删掉无法从这些事推出的那一句。','还剩几条可核实的事实？','给一个想学的技能找个成品，照着完成最小的一步。'],
+N:['给熟悉的事换个解释','挑一件最近反复发生的小事。除了最先想到的原因，再列两种可能，选一种明天可以检验的。','写下哪种迹象会改变你的判断。','把两个最近收藏的内容摆在一起，写出它们能组合成的一项新尝试。'],
+T:['暂时把名字遮住','想一次不太好拒绝的请求。先不写人名，列出能给的时间和愿意承担的成本，然后再决定。','换一个人提出请求，你会改答案吗？','做一个小选择，先写下两条标准，再给每个选项各找一条证据。'],
+F:['先问对方最在意什么','下次朋友找你商量事情，先问“你现在最希望我帮你想办法，还是听你说完？”按对方的答案做。','你原本准备说的话有没有变？','做决定前，分别替自己和另一位受影响的人写一句最在意的事。'],
+J:['给待定的事一个句号','找一件反复犹豫的小事，定两条够用的标准，开十分钟计时。时间到了，完成一个可撤回的选择。','记下拍板之后又回去检查了几次。','把一项任务拆成两步，约定今天几点前完成第一步，到点只检查这一件。'],
+P:['把二十分钟还给临时起意','在不影响任何承诺的空档里，先不排任务。等时间到了，再按当下的兴趣决定去做什么。','有没有一种原计划里不会出现的感受？','留一顿饭或一段散步时间，到出发时再从两种安全可行的方案里选。']
+};
+const contrasts=[
+['想清楚再说','说出来再想','表达的时机和恢复精力的方式可以分开。试着在一次讨论后留意，你是想继续聊，还是想自己静一会儿？'],
+['先找联系','先看例子','你可能喜欢理解原理，赶时间时却更愿意照着示范做。下一次学东西时，记下先打开的是概览还是案例。'],
+['先看人的处境','先看统一标准','对人的在意和做决定的依据可以同时存在。下次取舍时，分别记下你最先想到的因素和最后拍板的理由。'],
+['保留选项','尽快敲定','独自安排时间和向别人作出承诺，带来的约束不同。比较一次独处的周末和一次集体出行，看你在哪个场合更早定计划。']
+];
+</script>
+<script>
+const $=id=>document.getElementById(id), app=$('app'),box=$('box'),K='pll.mirror.v1',art=$('art');
+const paths={book:'M12 6C10 4 5 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-3 0-8 0-10 2v15',page:'M5 2h10l4 4v16H5zM14 2v5h5M8 11h8m-8 4h8m-8 4h4',clock:'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M12 6v6l4 2',lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3',deck:'M9 3h12v14H9zM5 7H3v14h12v-1M12 7h6m-6 4h4',close:'M5 5l14 14M19 5L5 19',print:'M6 8V2h12v6M6 17H2V8h20v9h-4M6 14h12v8H6zM17 11h2',image:'M2 4h20v16H2zM2 17l6-6 5 5 3-3 6 6M16 8a1 1 0 1 0 2 0 1 1 0 1 0-2 0',save:'M4 3h13l4 4v14H3V3zM8 3v6h8V3M7 21v-7h10v7',check:'M4 13l5 5L20 6',swap:'M2 8h18l-5-5M22 16H4l5 5',spark:'M12 1Q12 12 1 12Q12 12 12 23Q12 12 23 12Q12 12 12 1Z',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'};
+const icon=(id)=>`<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="${paths[id]}"/></svg>`;
+const paw=`<svg class="paw" viewBox="0 0 40 36" aria-hidden="true" fill="currentColor"><ellipse cx="14" cy="7" rx="4.6" ry="6.5"/><ellipse cx="26" cy="7" rx="4.6" ry="6.5"/><ellipse cx="5.5" cy="15" rx="4.5" ry="6" transform="rotate(-22 5.5 15)"/><ellipse cx="34.5" cy="15" rx="4.5" ry="6" transform="rotate(22 34.5 15)"/><path d="M8 25Q19 5 32 25Q39 38 23 34Q20 33 17 34Q1 38 8 25"/></svg>`;
+const btn=(act,label,cls='',attrs='')=>`<button class="${cls}" data-do="${act}" ${attrs}>${label}</button>`;
+const now=()=>new Date().toLocaleDateString('zh-CN');
+const clean=()=>({a:Array(96).fill(null),p:0,logs:{},finished:false,date:''});
+let st=clean(),local=true,view='',demo=false,busy=false,delay,msgTimeout,exampleLogs={},quick='INFP',form;
+try{const tmp=JSON.parse(localStorage.getItem(K));if(tmp&&Array.isArray(tmp.a)&&tmp.a.length===96&&tmp.a.every(v=>[null,-2,-1,0,1,2,9].includes(v))&&Number.isInteger(tmp.p)&&tmp.p>=0&&tmp.p<96)st=tmp;localStorage.setItem(K,JSON.stringify(st))}catch{local=false}
+function save(){if(local)try{localStorage.setItem(K,JSON.stringify(st))}catch{local=false;toast('无法保存进度，请在关闭页面前保存报告。')}}
+function toast(t){$('say').textContent=t;$('say').classList.add('on');clearTimeout(msgTimeout);msgTimeout=setTimeout(()=>$('say').classList.remove('on'),2800)}
+function modal(title,body){
+ box.innerHTML=`<div class="modalbar"><h2 id="boxtitle">${title}</h2>${btn('close',icon('close'),'x','aria-label="关闭"')}</div><div class="modalbody">${body}</div>`;if(!box.open)box.showModal();box.scrollTop=0
+}
+function resetPage(v,links,html){
+ clearTimeout(delay);busy=false;view=v;document.body.dataset.view=v;$('nav').innerHTML=links;app.innerHTML=html;
+ app.focus({preventScroll:true});window.scrollTo(0,0)
+}
+const navHelp=btn('help',icon('book')+'测试说明','navhelp');
+const count=()=>st.a.filter(x=>x!==null).length;
+const skipCount=()=>st.a.filter(x=>x===9).length;
+const flip=m=>[...m].map((c,i)=>axes[i].includes(c)?axes[i][1-axes[i].indexOf(c)]:c).join('');
+const band=()=>`<div class="band" aria-hidden="true"><div>${['INFP','ENTP','INFJ','ENFP','INTJ','ESTP','ENTJ','ISTP','INFP','ENTP','INFJ','ENFP'].map(m=>`<i>✳</i> ${m} ${icon('swap')} ${flip(m)}`).join('')}</div></div>`;
+function home(){
+ demo=false;
+ resetPage('home',navHelp+btn('sample',icon('page')+'示例报告','border'),
+ `<section class="wrap hero"><div class="headcopy">
+ <div class="kicker"><svg width="82" height="24" viewBox="0 0 82 24" aria-hidden="true"><path d="M0 13H21L26 7L31 19L37 2L44 22L50 9L55 13H82" stroke="currentColor" stroke-width="3" fill="none"/></svg>人格反转实验</div>
+ <h1><span class="mbti">MBTI</span><span class="stamp">测谎版</span></h1>
+ <h2>试试按<span class="under">相反的 MBTI<svg viewBox="0 0 194 13" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10Q80 -2 192 6Q116 3 22 12" fill="none" stroke="#ff4025" stroke-linecap="round" stroke-width="3"/></svg></span>生活 7 天。</h2>
+ <p>你以为的自己，和最近的你，有几个字母不一样？<br>用真实生活里的小选择，拆穿你的「人设」。</p></div>
+ <div class="art"><img src="${art.getAttribute('src')}" alt="一只黑猫正和镜中的白猫击掌"></div>
+ <div class="start"><div class="metadata"><span>${icon('deck')}96 道题</span><span>${icon('clock')}约 12–18 分钟</span><span>${icon('lock')}本地计算</span></div>
+ <div class="row">${btn('start',paw+(st.finished?'查看我的报告':count()?'继续测试 · '+count()+'/96':'开始测试'),'primary begin')}${count()?btn('reset','重新测试','link'):''}</div>
+ ${!local?'<small>浏览器未开放存储，进度仅在本次打开时保留。</small>':''}</div></section>
+ ${band()}
+ <section class="wrap teaser"><div><div class="kicker">七天挑战 · 试玩</div><h2>翻转你的四个字母</h2><p>点字母，看看另一种活法。这里的选择不影响答题。</p><div id="flip"></div></div><div id="taste"></div></section>
+ <section class="wrap footnote">本测试为独立创作的自我探索问卷，未经信效度验证。“测谎”指比较两组自述，无法判断说谎，也不属于官方 MBTI® 测评。</section>`);
+ flipUI();
+}
+function flipUI(){
+ $('flip').innerHTML=[...quick].map((c,i)=>btn('letter-'+i,c,'tile',`aria-label="切换 ${axes[i].split('').join(' 或 ')}"`)).join('')+icon('swap')+`<b>${flip(quick)}</b>`;
+ const to=flip(quick);$('taste').innerHTML=`<span class="label">从 ${quick} 到 ${to}</span><h3>${tasks[to[0]][0]}</h3><p>${tasks[to[0]][1]}</p><p class="hint">再试一步　${profiles[quick][2]}</p>`;
+}
+function help(){
+ modal('测试说明',`<h3>两组自述，分开计算</h3><p>先用 16 道题描述你印象中的自己，再回忆最近 30 天的 64 个日常场景。最后 16 题会换个说法，看看相似场合下的回答是否接近。</p>
+ <h3>怎么选更贴近你？</h3><p>先想起一件具体的事。如果两种做法都用过，就选你更常先做的那种。两边一样多选「差不多」，没有经历或记不清则选跳过。请把“希望自己做到的”留给最后的挑战。</p>
+ <h3>结果怎么看？</h3><p>你会看到两组偏好、对应的原题、不同场景里的变化和一份七天行动计划。两组回答都来自你自己，差异可能与场景、记忆和角色有关，不能证明说谎。</p>
+ <p>独立原创，未经标准化或信效度验证，不能替代官方 MBTI® 测评或用于选拔和诊断。</p>
+ ${btn('methods','查看计分规则与研究依据','link')}`)
+}
+function privacy(){modal('隐私与数据',`<p>你的答题、报告和挑战记录都在浏览器内处理，页面不会把它们上传。${local?'进度保存在这台设备当前浏览器的本地存储中。换设备或清除浏览数据后无法恢复。':'当前浏览器未开放本地存储，关闭后进度会丢失。'}</p><p>共用设备请在结束后清除记录。海报只展示摘要，打印报告则会包含回答示例和挑战记录。</p>${btn('reset','清除我的本地记录','border')}`)}
+function quiz(p){
+ st.p=Math.max(0,Math.min(95,p));save();const q=qs[st.p],v=st.a[q.id],n=count();
+ const opt=['很像 A','偏向 A','差不多','偏向 B','很像 B'];
+ resetPage('quiz',btn('grid',icon('grid')+'答题卡','border')+btn('home',local?'保存退出':'回首页','navhelp'),`<section class="measure">
+ <div class="qinfo"><span>第 ${q.s+1} / 6 组　<b>${sections[q.s]}</b></span><strong>${n} <small>/ 96</small></strong></div>
+ <div class="progress" role="progressbar" aria-valuenow="${n}" aria-valuemin="0" aria-valuemax="96" aria-label="已处理题数">${sections.map((t,i)=>`<i><b style="width:${100*st.a.slice(i*16,i*16+16).filter(v=>v!==null).length/16}%"></b></i>`).join('')}</div>
+ <div class="cue">${cues[q.s]}</div>
+ <div class="question"><div class="qno">Q${String(q.id+1).padStart(2,'0')}<span>${q.i+1} / 16</span></div>
+ <h1>${q.t}</h1>
+ <div class="answers">${btn('pick0',`<b>A</b><span>${q.a}</span>`,v===2?'chosen':'')}${btn('pick4',`<b>B</b><span>${q.b}</span>`,v===-2?'chosen':'')}</div>
+ <div class="likert" role="group" aria-label="哪边更像你">${opt.map((t,j)=>btn('pick'+j,`<i>${v===2-j?icon('check'):''}</i><span>${t}</span>`,v===2-j?'sel':'',`aria-pressed="${v===2-j}"`)).join('')}</div>
+ ${btn('pick9',q.s?'没遇过或想不起，跳过':'暂时说不清，跳过',v===9?'skip sel':'skip')}
+ </div>
+ <div class="qfoot">${btn('prev','上一题','border',q.id?'':'disabled')}<span>${n===96?'可随时生成报告':local?'已自动保存':'仅本次有效'}</span>${btn(n===96?'review':'next',n===96?'核对并提交':'下一题','border',v===null?'disabled':'')}</div>
+ <small class="keys">键盘 1–5 选择　·　按 0 跳过　·　点 A 或 B 表示很像这一边</small></section>`)
+}
+function choose(v){
+ if(busy)return;busy=true;
+ st.a[st.p]=v;st.finished=false;st.logs={};st.date='';
+ const i=v===9?9:2-v,el=app.querySelector('.likert [data-do="pick'+i+'"]')||app.querySelector('.skip');
+ app.querySelectorAll('.likert button,.skip').forEach(b=>{b.classList.remove('sel');if(b.querySelector('i'))b.querySelector('i').innerHTML=''});
+ el.classList.add('sel');if(el.querySelector('i'))el.querySelector('i').innerHTML=icon('check');
+ const p=st.p;
+ st.p=p<95?p+1:count()===96?p:st.a.indexOf(null);save();
+ delay=setTimeout(()=>{if(p===95&&count()===96){quiz(95);review()}else quiz(st.p)},185)
+}
+function grid(){modal('答题卡',`<p>已选 ${count()-skipCount()} 题　跳过 ${skipCount()} 题　未答 ${96-count()} 题</p><p class="hint">深色已选，虚线跳过，空白未答。点题号可修改。</p>`+sections.map((t,s)=>`<h3>${t}</h3><div class="qgrid">${qs.filter(q=>q.s===s).map(q=>btn('jump'+q.id,q.id+1,`${q.id===st.p?'at ':''}${st.a[q.id]===null?'':st.a[q.id]===9?'miss':'done'}`)).join('')}</div>`).join('')+`<div class="row">${count()===96?btn('review','核对并提交','primary'):btn('jump'+st.a.indexOf(null),'去第一道未答题','primary')}</div>`)}
+function review(){if(count()<96)return grid();const res=analyze(st.a);modal('完成，最后核对一下',`<p>已选 ${96-skipCount()} 题，跳过 ${skipCount()} 题。${res.ds.some(d=>!d.b.ok||!d.a.ok)?'部分维度的可用回答较少，报告会标出资料不足。':'接下来会把自我印象和近期选择分开对照。'}</p><div class="row">${btn('finish','生成我的报告','primary')}${btn('grid','检查答案','border')}</div>`)}
+const mean=vs=>vs.length?vs.reduce((a,b)=>a+b,0)*50/vs.length:null;
+const sign=(d,v)=>v===null?'?':Math.abs(v)<12.5?'X':axes[d][v>0?0:1];
+const valid=c=>!!words[c];
+function summarize(d,rs,min){
+ const vs=rs.map(r=>r.v), n=vs.length,x=mean(vs), ok=n>=min,c=ok?sign(d,x):'?';
+ const fragile=ok&&valid(c)&&vs.some((_,i)=>sign(d,mean(vs.filter((_,j)=>i!==j)))!==c);
+ return {rs,n,x,ok,c,fragile};
+}
+function analyze(a){
+ const rows=qs.filter(q=>Number.isInteger(a[q.id])&&Math.abs(a[q.id])<=2).map(q=>({...q,v:a[q.id]*(q.reverse?-1:1),raw:a[q.id]}));
+ const ds=axes.map((ax,d)=>{
+  const sub=rows.filter(q=>q.d===d), pre=summarize(d,sub.filter(q=>!q.s),3),rec=summarize(d,sub.filter(q=>q.s>0&&q.s<5),12);
+  const contexts=sections.slice(1,5).map((title,i)=>({...summarize(d,sub.filter(q=>q.s===i+1),3),title}));
+  const gap=pre.ok&&rec.ok?Math.abs(pre.x-rec.x):null, cross=valid(pre.c)&&valid(rec.c)&&pre.c!==rec.c;
+  return {d,ax,a:pre,b:rec,ctx:contexts,gap,cross};
+ });
+ const pairs=rows.filter(q=>q.s===5).map(q=>[rows.find(r=>r.k===q.ref),q]).filter(p=>p[0]).map(([a,b])=>({a,b,dist:Math.abs(a.v-b.v)})).sort((a,b)=>b.dist-a.dist);
+ const byGap=ds.filter(d=>d.gap!==null).sort((a,b)=>b.gap-a.gap);
+ return {ds,pairs,pre:ds.map(x=>x.a.c).join(''),recent:ds.map(x=>x.b.c).join(''),byGap,usable:rows.length,straight:rows.length>0&&rows.every(q=>q.raw===rows[0].raw)};
+}
+const sampleA=qs.map(q=>{
+ const dir=q.s?[-1,-1,1,1][q.d]:[-1,-1,-1,-1][q.d];
+ let v=dir*(q.i%3===0?2:1);
+ if(q.s&&((q.d===0&&q.s===3)||(q.d===2&&q.s===3)||(q.d===1&&q.s===2&&q.i<8)||(q.d===3&&q.s===1&&q.i<11)))v=-v;
+ if(q.s===5&&q.i===8)return 9;
+ return v*(q.reverse?-1:1);
+});
+const pretty=n=>n==null?'—':String(+n.toFixed(1));
+const loc=(d,n)=>n==null?'—':n===0?'中点':axes[d][n>0?0:1]+' '+pretty(Math.abs(n));
+const legend=m=>m.includes('?')||m.includes('X')?'<small class="hint">X 表示接近中点，? 表示资料不足。相应位置不指定反向字母。</small>':'';
+const outcome=r=>r.ok?(r.c==='X'?'两边接近':words[r.c]):'资料不足';
+function bar(d,r,lab){
+ return `<div class="bar"><div>${lab}<small>${r.n} 题</small></div><div class="rail"><b>${axes[d][0]}</b><div><em></em>${r.ok?`<i style="left:${50-r.x/2}%"></i>`:''}</div><b>${axes[d][1]}</b></div><strong>${r.ok?loc(d,r.x):'不足'}</strong></div>`
+}
+function evidence(q){
+ if(!q)return '';
+ return `<div class="evidence"><span>第 ${q.id+1} 题 · ${sections[q.s]}</span><p>${q.t}</p><strong>${q.raw===0?'A、B 差不多':(Math.abs(q.v)===2?'很像':'偏向')+'「'+(q.v>0?q.l:q.r)+'」'}</strong>${q.raw===0?`<small>${q.a} / ${q.b}</small>`:''}</div>`
+}
+function strongest(r,dir){return r.rs.slice().sort((a,b)=>(b.v-a.v)*dir)[0]}
+function compare(x){
+ const {a,b,d,ax}=x;
+ if(!a.ok||!b.ok)return `这组的自我印象答了 ${a.n}/4 题，近期情境答了 ${b.n}/16 题。至少分别答满 3 和 12 题才能比较。`;
+ if(x.cross)return `你描述自己的时候更像 ${a.c}，偏好${words[a.c]}。回到过去一个月，你选得更多的却是 ${b.c} 一侧的做法。${contrasts[d][2]}`;
+ if(a.c==='X'||b.c==='X')return `${a.c==='X'&&b.c==='X'?'两次都靠近中点':a.c==='X'?'自我印象接近中点，近期选择偏向'+b.c:'自我印象偏向'+a.c+'，近期选择落在中点附近'}。两种做法轮流出现和每次都觉得差不多，都可能得到这个结果。${contrasts[d][2]}`;
+ return `两组问法都偏向 ${b.c}。${x.gap<12.5?'两次的位置也比较接近。':`在${Math.abs(a.x)>Math.abs(b.x)?'自我描述':'具体情境'}里，你的回答更集中在这一侧。`}${contrasts[d][2]}`;
+}
+function axisReport(x){
+ const {a,b,d,ax,ctx}=x,ln=lens[b.c],left=strongest(a,Math.sign(a.x)||1),right=strongest(b,Math.sign(b.x)||-1);
+ const other=b.rs.find(q=>Math.sign(q.v)===-Math.sign(b.x)&&q.v);
+ const ranked=ctx.filter(c=>c.ok).sort((u,v)=>v.x-u.x);
+ let shift='可比较的场景较少。';
+ if(ranked.length>=2){
+  const l=ranked[0],r=ranked[ranked.length-1];
+  shift=l.x>=12.5&&r.x<=-12.5?`「${l.title}」里偏 ${ax[0]}，「${r.title}」里偏 ${ax[1]}。场景一变，你的做法也有变化。`:
+  l.x===r.x?'有足够回答的各组位置相同。':`「${l.title}」和「${r.title}」之间相距 ${pretty(l.x-r.x)} 分，暂时没有看到两端清楚对调。`;
+ }
+ return `<article class="axis">
+ <div class="between"><h3>${names[d]}</h3><span class="label">${ax[0]} / ${ax[1]}</span></div>
+ <div class="poles"><span>${ax[0]} · ${words[ax[0]]}</span><span>${ax[1]} · ${words[ax[1]]}</span></div>
+ ${bar(d,a,'自我印象')}${bar(d,b,'近期选择')}
+ <p>${compare(x)}</p>
+ ${b.fragile||a.fragile?`<p class="hint">敏感性提示　${[a.fragile?'自我印象':'',b.fragile?'近期选择':''].filter(Boolean).join('和')}中，去掉某一道题，方向判读就会改变。先保留两种可能。</p>`:''}
+ ${ln?`<h4>${ln[0]}</h4><p>${ln[1]}${ln[2]}</p><p><b>可以试试　</b>${ln[3]}</p>`:`<p><b>下次观察　</b>${b.ok?`16 个场景里有 ${b.rs.filter(q=>q.v===0).length} 次选择了「差不多」。`:'可以补答有经历的题目，或先做几天记录。'}用同一件小事，分别试一次${words[ax[0]]}和${words[ax[1]]}，看看哪一步更费力。</p>`}
+ <details><summary>展开原题和四种场景的对照</summary>
+ <div class="ctx">${ctx.map(c=>`<div>${c.title}<strong>${c.ok?loc(d,c.x):'样本不足'}</strong><small>${c.n} / 4 题</small></div>`).join('')}</div>
+ <p class="hint">${shift}每组最多只有 4 题，题目内容也会影响差异。</p>
+ <div class="egrid">${evidence(left)}${evidence(right)}</div>
+ ${other&&other!==right?`<h4>还有一次，你选了另一边</h4>${evidence(other)}`:''}
+ <p class="hint">以上优先列出两组中最靠近各自得分方向的回答，另列一次反向选择（如有）。</p>
+ </details></article>`
+}
+function highlight(r){
+ const top=r.byGap[0],num=r.ds.filter(x=>x.cross).length,comp=r.ds.filter(x=>valid(x.a.c)&&valid(x.b.c)).length;
+ if(!top)return ['还不能比较两组回答','可以先从最熟悉的场景补答。未作答的经历不会被当作中立。'];
+ let sub=`${comp} 个维度两次都有明确方向，其中 ${num} 个方向相反。`;
+ if(!comp)sub='暂时没有一个维度在两次回答中都呈现明确方向。';
+ if(!top.gap)return ['两组位置恰好重合',sub+' 两组均分一样，仍然可能由不同的选择组成。'];
+ const tied=r.byGap.filter(x=>x.gap===top.gap),where=tied.map(x=>names[x.d]).join('、');
+ return [where+(tied.length>1?'的差距并列最大':'的反差最明显'),`${sub} ${names[top.d]}从${loc(top.d,top.a.x)}到${loc(top.d,top.b.x)}，相距 ${pretty(top.gap)} 分（全轴 200 分）。${top.gap<12.5?'数值差距很小，不必过度解读。':top.cross?'这组回答跨过了中间区域。':'分数有差距，未必意味着偏好反转。'}`];
+}
+function verify(r){
+ const pairs=r.pairs,n=pairs.length,c=pairs.filter(p=>p.dist<=1).length,h=pairs.filter(p=>p.dist>=3).length;
+ return `<section id="checks" class="chunk"><h2>换个问法，你还会这样选吗？</h2>
+ <div class="box"><div class="numbers"><div><b>${n}/16</b>可对照题组</div><div><b>${c}</b>接近</div><div><b>${n-c-h}</b>相差两档</div><div><b>${h}</b>相差较大</div></div>
+ <p>${!n?'没有成对的有效回答，暂时不能核对。':n<8?'可核对的题组不到一半，先看具体例子。':h?'有些相似问题得到了不同回答。想想当时面对的人、时间压力，或者两道题的措辞有什么区别。':'在可对照的题组中，没有发现相差三档及以上的回答。'} 这里比较的是回答距离，无法判断诚实程度。</p>
+ ${r.straight?'<p class="alert">所有有效题都点了同一档。选项次序会变化，建议检查是否看清两边内容。</p>':''}
+ ${n?`<p class="hint">按差距从大到小排列。相差 0–1 档为接近，3–4 档为相差较大。</p>${pairs.map((p,i)=>`<details ${!i?'open':''}><summary>第 ${p.a.id+1} 和 ${p.b.id+1} 题 · 相差 ${p.dist} 档</summary><div class="egrid">${evidence(p.a)}${evidence(p.b)}</div></details>`).join('')}`:''}</div></section>`
+}
+const methodText=`<h3>两套分数，互不覆盖</h3><p>自我印象每维 4 题，近期选择每维 16 题。选项左右会变换，按文字对应的方向计分。以 E/I 为例，很像 E、偏 E、差不多、偏 I、很像 I 分别为 +2、+1、0、−1、−2。其余三轴的正端分别是 S、T、J。跳过不计入分母。</p>
+<p>各组独立取平均再乘 50，范围为 −100 到 +100。比如 4 题合计 +3，位置为 E 37.5。两组的有符号分数相减后取绝对值，是 0 至 200 的差距。它不表示百分比、能力或可信概率。</p>
+<h3>什么时候不写死四个字母？</h3><p>每组至少有四分之三有效才显示位置。资料不足写 ?，绝对值小于 12.5 写 X，其他按所在一侧显示字母。12.5 对应平均偏离中点四分之一档。敏感性检查每次去掉一题，只看均分所在区间会不会变，不重新判定题量。每个场景单独计算时至少需要 3 题。</p>
+<p>最后 16 题分别与前面 16 道情境题配对，统一方向后计算两个原始分的绝对差，范围 0–4，不重复计入类型。所有分界都是本产品的展示规则，未经常模校准。近义题仍有语境差异，既不是严格的重测信度，也不能测谎。</p>
+<h3>研究支持到哪一步？</h3>
+<p>这份原创中文问卷没有完成信度、效度或人群常模研究。自我印象和回忆都可能受选择性记忆影响。反向字母只规定尝试方向，七天挑战用于个人观察，无法据此判断因果。</p>
+<p><a href="https://www.myersbriggs.org/my-mbti-personality-type/the-16-mbti-personality-types/" target="_blank" rel="noopener noreferrer">Myers &amp; Briggs Foundation · 四组偏好</a>　这里借用字母框架，题目和算法由本项目独立设计。</p>
+<p><a href="https://pubmed.ncbi.nlm.nih.gov/2709300/" target="_blank" rel="noopener noreferrer">McCrae 与 Costa，1989</a>　该研究未支持将人划分为截然不同的两类。本报告保留连续位置。</p>
+<p><a href="https://pubmed.ncbi.nlm.nih.gov/30489119/" target="_blank" rel="noopener noreferrer">Jacques-Hamilton 等，2019</a>　一周外向行为实验发现，部分更内向的参与者更累，积极情绪获益也较小。研究没有检验四个字母全部反转的效果。</p>
+<p><a href="https://pubmed.ncbi.nlm.nih.gov/25822032/" target="_blank" rel="noopener noreferrer">Hudson 与 Fraley，2015</a>　两项为期 16 周的研究涉及大五人格和行动计划，不能据此推断七天内可以改变 MBTI。</p>`;
+function plan(r){
+ const by=r.ds.slice().sort((a,b)=>(b.b.ok?Math.abs(b.b.x):-1)-(a.b.ok?Math.abs(a.b.x):-1)),lead=by.find(x=>valid(x.b.c)),f=flip(r.recent);
+ const days=by.map(x=>{let c=f[x.d];return valid(c)?[c+' · '+tasks[c][0],tasks[c][1],tasks[c][2]]:[x.ax+' · 两边都试一点',`这条轴没有确定方向。选一件小事，分别试试${words[x.ax[0]]}和${words[x.ax[1]]}。`,contrasts[x.d][2]]});
+ return [['先过一天平常的生活','选一件这周能重复的小事，按平常的方式做。记住耗时和当时的感受，作为第六天的比较起点。','这件事给我多少收获，又有多费力？'],...days,
+ ['在熟悉的地方再试一次',lead?`回到第一天的场景，换一种做法。可以参考这个例子。${tasks[f[lead.d]][3]}`:'回到第一天的场景，挑前四次尝试里最感兴趣的一种做法，替换原先的一步。',lead?lens[lead.b.c][4]:'和第一天相比，收获和费力程度变了吗？'],
+ ['只留下一件值得重复的事','回看这周的记录，挑一次有收获、消耗又能接受的尝试。写下“下次遇到……，我就先……”。没有合适的也可以停在这里。','你愿意把哪一次例外变成自己的新选项？']]
+}
+const logs=()=>demo?exampleLogs:st.logs;
+const esc=t=>String(t??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
+function entries(){
+ return plan(form).map(([t,desc,ask],i)=>{
+ const v=logs()[i]||{};
+ const input=(label,k)=>`<fieldset><legend>${label}</legend><div class="scales">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="${k}${i}" value="${n}" ${v[k]===n?'checked':''} data-day="${i}" data-k="${k}"><span>${n}</span></label>`).join('')}</div></fieldset>`;
+ return `<details class="day" ${i===0?'open':''}><summary><span>DAY ${i+1}</span>${t}<i id="tick${i}">${v.done?'已完成':''}</i></summary><p>${desc}</p><p class="hint">${ask}</p>
+ <div class="rates">${input('收获 · 少到多','gain')}${input('消耗 · 低到高','cost')}</div>
+ <textarea data-day="${i}" data-k="note" aria-label="第${i+1}天的记录" maxlength="300" rows="2" placeholder="记下发生了什么，下次还想不想这样做…">${esc(v.note)}</textarea><p class="printnote" id="pn${i}">${esc(v.note)}</p>
+ <label class="donebox"><input type="checkbox" data-day="${i}" data-k="done" ${v.done?'checked':''}>完成今天的尝试</label></details>`}).join('')
+}
+function logStats(){
+ const d=Object.entries(logs()).filter(([k,v])=>v.done),rated=d.filter(([k,v])=>v.gain&&v.cost&&k>0&&k<6);
+ let t=`完成 ${d.length} / 7 天`;if(rated.length){const best=rated.slice().sort((a,b)=>b[1].gain-a[1].gain||a[1].cost-b[1].cost)[0];t+=`　·　已评分的尝试里，第 ${+best[0]+1} 天收获最高${rated.filter(x=>x[1].gain===best[1].gain).length>1?'（并列时优先列消耗较低的一天）':''}，收获 ${best[1].gain}/5，消耗 ${best[1].cost}/5。`}
+ $('stats').textContent=t
+}
+document.addEventListener('input',e=>{
+ const el=e.target;if(el.dataset.day===undefined)return;const i=el.dataset.day,k=el.dataset.k,v=logs()[i]||{};
+ v[k]=k==='done'?el.checked:k==='note'?el.value:Number(el.value);logs()[i]=v;if(!demo)save();$('tick'+i).textContent=v.done?'已完成':'';$('pn'+i).textContent=v.note||'';logStats()
+});
+function report(mock){
+ demo=mock;const r=form=analyze(mock?sampleA:st.a),m=r.recent,f=flip(m),p=profiles[m],hi=highlight(r);
+ const lead=r.ds.filter(x=>valid(x.b.c)).sort((a,b)=>Math.abs(b.b.x)-Math.abs(a.b.x))[0];
+ resetPage('report',btn('home','回到首页','navhelp')+btn(mock?'start':'poster',mock?(st.finished?'我的报告':'开始测试'):icon('image')+'分享海报','border'),`
+ <section class="report">${mock?'<div class="alert">示例报告 · 模拟作答，体验记录不会写入你的结果。</div>':''}
+ <div class="between topline"><b>${mock?'示例':'我的'}人格反转报告</b><small>${mock?'PARALLEL LIFE LAB':esc(st.date)}</small></div>
+ <div class="cover"><div class="codes"><div><small>自我印象</small><b>${r.pre}</b></div><div><small>近期选择</small><b>${m}</b></div><div><small>反向挑战</small><b>${f}</b></div></div>
+ ${legend(r.pre+m)}<h1>${p?p[0]:m.includes('?')?'先把看得清的部分说清楚':'你有些选择落在中间'}</h1>
+ <p>${p?p[1]:'四个字母里暂时空出来的位置，可以留给接下来几天的具体经历。你依然能看每一项选择，也可以两种方向都试试。'}</p>
+ <img src="${art.getAttribute('src')}" alt="">
+ <div class="row">${btn('day','查看七天挑战','primary')}${btn('poster',icon('image')+'保存海报','border')}${btn('print',icon('print')+'打印 / PDF','border')}</div></div>
+ <div class="facts"><b>${hi[0]}</b><p>${hi[1]}</p><small>有效作答 ${r.usable}/96　·　跳过 ${96-r.usable} 题　·　自述对照无法判断说谎</small></div>
+ <div class="jump">${btn('parts','四维细读')}${btn('checks','交叉复核')}${btn('day','七天挑战')}${btn('basis','计分与研究')}</div>
+ <section id="parts" class="chunk"><h2>你的四组选择</h2><p>从中点往任一端最远 100 分。比如 E 25 表示均分落在 E 侧 25 分处。数值描述本次回答的位置，不是人群百分位。</p>
+ ${r.ds.map(axisReport).join('')}</section>
+ ${verify(r)}
+ <section id="day" class="chunk"><h2>按 ${f.includes('?')||f.includes('X')?'另一个方向':f} 生活 7 天</h2><p>${p?p[2]:''}${lead?`从回答最集中的维度开始，先借用 ${f[lead.d]} 的做法。`:''}每天一次小尝试就够了。感到勉强时可以减量或停止。</p>
+ <div class="box"><div id="stats"></div>${entries()}</div><p class="hint">${mock?'示例里的记录只在本页体验时保留。':local?'进度随改随存。用同一浏览器打开首页，选择「查看我的报告」即可继续。':'关闭页面会丢失进度，请及时打印保存。'}</p></section>
+ <section id="basis" class="chunk"><h2>计分与研究依据</h2><div class="box methods">${methodText}</div></section>
+ <div class="row bottom">${btn('print','保存完整报告 / PDF','primary')}${btn('poster','生成分享海报','border')}${mock?btn('start',st.finished?'查看我的报告':'我也要测','border'):btn('reset','重新测试','link')}</div>
+ </section>`);logStats()
+}
+function decision(){modal('清除这次记录？','<p>将清除当前浏览器里的答题、个人报告和七天挑战记录。清除后无法恢复。</p><div class="row">'+btn('close','保留记录','border')+btn('clear','确认清除','primary')+'</div>')}
+async function poster(){
+ const r=form,opp=flip(r.recent),p=profiles[r.recent],canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1440;
+ const g=canvas.getContext('2d'),ink='#12110e',red='#f53c20',paper='#fffaf0';const rect=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+ function write(t,x,y,size,color=ink,weight=800,center=false){g.fillStyle=color;g.font=weight+' '+size+'px "Arial Black","PingFang SC","Microsoft YaHei",sans-serif';g.textAlign=center?'center':'left';g.fillText(t,x,y,center?325:960)}
+ rect(0,0,1080,1440,paper);write('平行人生研究所   /   PARALLEL LIFE LAB',60,80,31);
+ rect(60,114,960,4,ink);write('MBTI 测谎版',55,254,119);write(demo?'模拟报告  /  七天反向生活挑战':'如果按相反的 MBTI 生活 7 天？',60,341,51,red);
+ try{await art.decode();g.globalCompositeOperation='multiply';g.drawImage(art,205,380,670,560);g.globalCompositeOperation='source-over'}catch{}
+ rect(56,974,968,4,ink);[r.pre,r.recent,opp].forEach((m,i)=>{write(['自我印象','近期选择','反向挑战'][i],213+i*327,1046,36,ink,600,true);write(m,213+i*327,1140,85,i===2?red:ink,900,true)});
+ rect(56,1184,968,4,ink);write(p?p[0]:'给另一种做法一次机会',60,1286,56);
+ write(p?'96 道题   /   我想试试 '+opp+' 的生活方式。':'X 接近中点，? 资料不足。未定维度两边都试试。',60,1355,33,ink,500);
+ write('原创自我探索问卷 · 非官方测评 · 不判断说谎',60,1406,25,ink,400);
+ const href=canvas.toDataURL('image/png');
+ modal('我的反向生活海报',`<div class="poster"><img alt="人格反转海报" src="${href}"></div><p class="hint">长按图片保存，或点击下方按钮。海报不包含逐题答案和日记。</p><div class="row"><a class="primary" download="反向生活-${r.recent.replaceAll('?','_')}.png" href="${href}">下载海报</a>${btn('copy','复制配文','border')}</div>`)
+}
+async function copy(){
+ const r=form,opp=flip(r.recent);
+ const msg=(demo?'示例｜':'')+`如果按相反的 MBTI 生活 7 天，会发生什么？\n我印象里的自己是 ${r.pre}，最近 30 天的选择是 ${r.recent}。`+(profiles[opp]?`接下来我要试试 ${opp} 的活法。\n第一步，${tasks[opp[0]][1]}`:'有些字母还不确定，正好两边都试试。')+'\n#反向MBTI挑战 #MBTI测谎版 #平行人生研究所';
+ try{await navigator.clipboard.writeText(msg);const el=box.querySelector('[data-do=copy]');if(el)el.textContent='已复制'}catch{modal('复制以下配文',`<textarea rows="7" readonly>${esc(msg)}</textarea>`);box.querySelector('textarea').select()}
+}
+function printAll(){const els=Array.from(document.querySelectorAll('details:not([open])'));els.forEach(x=>x.open=true);window.addEventListener('afterprint',()=>els.forEach(x=>x.open=false),{once:true});window.print()}
+const actions={home,help,sample:()=>report(true),privacy,grid,review,reset:decision,clear:()=>{st=clean();save();home();toast('记录已清除')},start:()=>st.finished?report(false):quiz(st.p),prev:()=>quiz(st.p-1),next:()=>quiz(st.p===95?st.a.indexOf(null):st.p+1),finish:()=>{st.finished=true;st.date=now();save();report(false)},close:()=>box.close(),methods:()=>modal('计分与研究依据',methodText),poster,copy,print:printAll};
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-do]');if(!el||busy)return;
+ const k=el.dataset.do;
+ if(k==='copy'){copy();return}
+ if(box.open)box.close();
+ if(k.startsWith('letter-')){const i=+k.slice(7);quick=quick.slice(0,i)+flip(quick)[i]+quick.slice(i+1);flipUI();return}
+ if(k.startsWith('jump'))return quiz(+k.slice(4));
+ if(k.startsWith('pick'))return choose(k==='pick9'?9:2-Number(k.slice(4)));
+ if(['parts','day','basis','checks'].includes(k))return $(k).scrollIntoView();
+ if(actions[k])actions[k]()
+});
+document.addEventListener('keydown',e=>{
+ if(busy||box.open||view!=='quiz'||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
+ if(/^[0-5]$/.test(e.key))choose(e.key==='0'?9:3-Number(e.key))
+});
+home();
+</script>
+</body></html>
