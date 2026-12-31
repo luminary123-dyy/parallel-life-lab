@@ -96,6 +96,10 @@ summary::-webkit-details-marker{display:none}summary:after{content:"+";margin-le
 .advice details{margin-top:1rem;border-top:0}.advice summary{padding:.56rem 0;color:var(--accent);font-size:.95rem}
 textarea{display:block;border:1px solid #bdccdf;padding:1rem;border-radius:6px;width:100%;line-height:1.7;resize:vertical}.onlyprint,.paper .onlyprint{display:none;white-space:pre-wrap}
 @media(hover:hover){.primary:hover{background:#103b9c}.secondary:hover,.matrix button:hover,.choices label:hover span{border-color:#91afe7;background:#eef4ff}.plain:hover,.textbutton:hover,summary:hover,.studies a:hover,aside a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:5px}}
+.case{background:#f5f8fd;padding:.25rem clamp(1rem,2.4vw,1.6rem) 1rem;border-radius:9px;margin-top:1.35rem}
+.case h3{margin-top:1rem;font-size:1.12rem}.evid{border-top:1px solid var(--rule);padding:.9rem 0 .6rem;break-inside:avoid}
+.evid>b{font-size:.92rem;color:var(--accent)}.evid div{display:grid;grid-template-columns:1fr auto;gap:.75rem;line-height:1.72;margin:.48rem 0;font-size:.955rem}.evid strong{color:#3a577d;font-weight:600}
+
 @media(max-width:1020px){
 .shell{width:91%}.reportGrid{display:block}aside{display:flex;position:relative;top:auto;margin:0 0 1rem;padding:.5rem 0 1rem;overflow:auto;white-space:nowrap;gap:1.45rem;border:0}.hero{grid-template-columns:56% 44%;padding-block:4.2rem}.hero h1{font-size:5.65vw}.art{width:111%;margin-left:-7%}.intro>p{font-size:1rem}.columns>div{padding-left:2vw}.columns p{font-size:.875rem}.primary,.secondary{padding-inline:1.28rem}.meta{gap:1rem}.intro .primary{min-width:142px}}
 @media(max-width:760px){
@@ -165,7 +169,7 @@ const rows=`精力恢复|互动恢复|独处恢复|忙完一周，有人一起�
 进度管理|预设节点|弹性节奏|做一件需要好几天的个人项目时，我喜欢给每天定一个小终点。|投入一项个人兴趣时，我喜欢让当天的兴致决定这一阶段做到哪里。|在最终期限以前，我倾向于安排几次固定的进度检查。|只要最终节点明确，我喜欢自己按工作的实际进展决定何时检查。|多人合作时，我希望事先约定交换进展的时间。|协作中我喜欢在出现值得讨论的进展时再约大家碰头。`.split('\n').map(x=>x.split('|'));
 const notes=`和人接触后较容易重新投入。安排密集讨论时，仍要留意连续交流是否挤掉专注时间。|安静独处有助于恢复。连续会谈之间如果没有间隔，后半段的疲惫可能影响你对议题的评价。
 交谈使思路逐渐清晰。讨论对象如果把试探性的发言当成承诺，双方会对结论产生不同预期。|你习惯先把观点推敲到可以表达。独立构思有利于形成判断，也可能推迟发现双方对问题的不同理解。
-你愿意承担第一次发言的成本，常能让交流尽早开始。若开场很快给出答案，其他人可能围绕你的看法调整表达。|你倾向先弄清场合和关系再发言。遇到议程紧凑的讨论，应留意自己的意见是否还来得及进入决策。
+你愿意在场面还不熟悉时先开口，往往能让大家尽早进入讨论。若开场很快给出答案，其他人可能围绕你的看法调整表达。|你倾向先弄清场合和关系再发言。遇到议程紧凑的讨论，应留意自己的意见是否还来得及进入决策。
 广泛接触有利于收集不同线索。深入了解一个人的限制条件，可能仍需要后续的一对一沟通。|少数稳定关系让背景信息得以积累。遇到新问题时，可以留意熟悉的几个人是否恰好拥有相似经验。
 你倾向于及时分享进展，便于别人接续。对外发布之前，需要把初步判断和已经确认的事实分开。|你偏好在表达前整理感受。别人未必知道这段安静意味着你还在考虑，尤其是需要即时回应的时候。
 具体记录是你理解问题的入口，适合找出执行细节的偏差。信息很多时，可能需要额外决定哪些事实会改变结论。|你容易先看到各部分如何联系，适合搭建解释框架。一套连贯的解释有时会让不吻合的细节显得不重要。
@@ -189,7 +193,7 @@ I:['完整的意见形成时，讨论已经进入表决','如果即将确定方�
 S:['例题能复现，条件一变就很难决定从哪里开始','如果我做完一个有示范的任务，就换掉其中一个条件，写下哪些步骤仍成立，再独立做一遍。','“这个案例成立依赖哪两个条件？如果其中一个改变，我会从哪一步开始改？”','隔一段时间用一个没见过的例子复现，记录不看示范能完成的步骤。合规流程需要遵守既定要求时，只在练习中改变条件。'],
 N:['能讲清思路，却还没有材料支持其中最关键的判断','如果我想据此推进下一步，就先写下已知事实、由此得出的推断，以及一条能推翻推断的观察。','“目前能确认的是提交人数下降。操作变复杂只是一个解释，先看流失集中在哪一步。”','下次复核时，检查关键推断有几条找得到原始证据。处在早期构思阶段时，可以先收集可能性，再集中核对。'],
 T:['各方同意评价标准，但有人难以接受执行结果','如果一项决定会改变他人的工作量，就在定案前与实际承担者核对一次，记录新增成本由谁承担。','“按目前的标准方案甲最合适。执行时，哪一步会让你的负担增加最多？”','跟进一次落实情况，比较预估工时和实际工时，记录有无未提前说明的代价。遇到硬性规则，说明可调整与不可调整的部分。'],
-F:['对方的困难很具体，自己的容量却没有算进去','如果收到额外请求，就先确认对方真正需要的结果，再核对自己可用的时间，明确能承诺的范围。','“我知道你想今晚定稿。我能在八点前帮你看结构，逐字修改要留到明天。”','记录下次三项承诺的预计时间、实际用时和是否需要临时改口。对方只想倾诉时，可以先确认是否需要建议。'],
+F:['对方的困难很具体，却忘了考虑自己还有多少时间','如果收到额外请求，就先确认对方真正需要的结果，再核对自己可用的时间，明确能承诺的范围。','“我知道你想今晚定稿。我能在八点前帮你看结构，逐字修改要留到明天。”','记录下次三项承诺的预计时间、实际用时和是否需要临时改口。对方只想倾诉时，可以先确认是否需要建议。'],
 J:['计划一经确定，就容易在条件已经变化时继续沿用','如果我准备锁定一项还有未知条件的安排，就同时写下一个重新评估的条件和负责确认的人。','“先按周四交付。如果周二还没收到原始数据，我们就缩小首版范围，并在当天同步。”','出现变动时检查能否及时调整，记录因沿用旧安排而返工的次数。已具备充分信息的常规事务无需增加额外审批。'],
 P:['自己还在等更好的方案，合作方已经需要安排资源','如果我还不能作最终选择，就先给出最晚确认时间、暂定选项和需要等待的那条新信息。','“先预留周五下午。我会在周三中午前确认场地，届时还没回复就改用线上。”','记录三次需要配合的安排，有几次同伴在等待期间仍能推进。完全独立且易于撤回的事项可以保留更大弹性。'],
 EI:['不同场合的表达需求可能不同','如果要参加讨论，就先写下一个初步观点，再记录哪条信息是在交流中才形成的。','“我先把已知部分说一下，其他部分想听完大家再补充。”','分别记录一次单独准备和一次共同讨论的收获。比较哪一阶段带来了关键进展。'],
@@ -305,8 +309,23 @@ function pattern(t){
  }
  const best=support[0],ex=exception[0];
  return `在可用的 ${used.length} 个观察面中，有 ${support.length} 个偏向 ${c}，${exception.length} 个偏向 ${arr[0][x>0?1:0]}，${used.length-near.length} 个接近中点。`+
- (best?`其中「${rows[best.f][0]}」最能体现${rows[best.f][best.x>0?1:2]}的偏好。`:'')+
- (ex?`同时，「${rows[ex.f][0]}」更接近${rows[ex.f][ex.x>0?1:2]}。总分会掩盖这部分差别。`:`总体来看，你较常以${arr[x>0?4:5]}的方式处理这一类事情。`)
+ (best?`其中「${rows[best.f][0]}」一项对「${rows[best.f][best.x>0?1:2]}」的倾向最明显。`:'')+
+ (ex?`同时，「${rows[ex.f][0]}」一项却偏向「${rows[ex.f][ex.x>0?1:2]}」。`:`总体来看，回答集中在「${arr[x>0?4:5]}」一侧。`)
+}
+function exampleContext(a){
+ const t=a.filter(x=>x.sort.length>=2&&x.sort[0].x>=12.5&&x.sort.at(-1).x<=-12.5).sort((x,y)=>y.gap-x.gap)[0];
+ if(!t)return '';
+ const [left,right]=[t.sort[0],t.sort.at(-1)];
+ const sets=t.fs.map(h=>{
+ const lr=[left,right].map(c=>h.rs.filter(i=>i.s===c.s).sort((x,y)=>x.k-y.k));
+ if(lr.some(row=>row.length<2))return null;
+ const [a,b]=lr.map(([x,y])=>x.v-y.v);
+ return {h,lr,a,b,diff:a-b}
+ }).filter(p=>p&&p.a>0&&p.b<0).sort((x,y)=>y.diff-x.diff);
+ if(!sets.length)return '';
+ const pick=sets[0],f=pick.h.f;
+ const prompts=['在什么条件下，你更愿意先独立整理？有没有一次你很主动地发言，事后仍希望安静休息？','任务是否熟悉、手里有没有现成材料，会不会改变你查阅资料的顺序？','如果把同一件事分别交给一位同事和一位朋友，你会改变评价标准，还是只会改变表达方式？','假设有人在等你的决定，你会提前确定哪些安排？如果只有自己参与，你会把哪些选项留到最后？'];
+ return `<div class="case"><h3>从原始回答看「${rows[f][0]}」</h3><p>${left.name}中，你对「${rows[f][1]}」的认同更高。在${right.name}中，你对「${rows[f][2]}」的认同更高。</p>${pick.lr.map((list,i)=>`<div class="evid"><b>${[left,right][i].name}</b>${list.map(q=>`<div><span>第 ${q.id+1} 题　${q.t}</span><strong>${levels[q.v-1]}</strong></div>`).join('')}</div>`).join('')}<p><strong>可以再想一想　</strong>${prompts[t.d]}</p><p class="caption">这里选取情境分数跨越中间区间、差距最大的维度，再从中展示方向相异且差距最大的一组成对回答。它解释了部分分差，无法单独确定原因。</p></div>`;
 }
 function context(t){
  const {sort,gap,d}=t;
@@ -351,7 +370,7 @@ const heading=(s,t)=>`<div class="sectionhead"><span>${s}</span><h2>${t}</h2></d
 function summaryText(r){
  if(r.noinfo)return r.n?'所有有效回答都选了同一档，无法区分具体偏好。请检查是否按每句话的含义分别回答。':'缺少可用于计分的回答。可返回问卷补充有依据的判断。';
  const good=r.ds.filter(t=>t.x!==null),top=good.filter(t=>valid(t.c)).sort((a,b)=>Math.abs(b.x)-Math.abs(a.x))[0],widest=good.filter(t=>t.gap!==null).sort((a,b)=>b.gap-a.gap)[0];
- return (top?`可判读的维度中，「${top.arr[1]}」的两侧均值差距${good.filter(t=>Math.abs(Math.abs(t.x)-Math.abs(top.x))<.001).length>1?'并列':''}最大。你在这一维度偏向${top.arr[top.x>0?4:5]}。`:'本次尚未得到足以概括的明确方向。')+(widest&&widest.gap>=25?`「${widest.arr[1]}」在不同情境的最大差距为 ${fmt(widest.gap)} 分，建议结合场合阅读。`:'')+(good.filter(t=>t.changed.length>0).length?'部分判读受个别观察面影响，详见各维度下的敏感性说明。':'')
+ return (top?`可判读的维度中，「${top.arr[1]}」的两侧均值差距${good.filter(t=>Math.abs(Math.abs(t.x)-Math.abs(top.x))<.001).length>1?'并列':''}最大。在这些题目中，你更常选择「${top.arr[top.x>0?4:5]}」一侧的做法。`:'本次尚未得到足以概括的明确方向。')+(widest&&widest.gap>=25?`「${widest.arr[1]}」在${widest.sort[0].name}中为 ${side(widest.d,widest.sort[0].x)}，在${widest.sort.at(-1).name}中为 ${side(widest.d,widest.sort.at(-1).x)}。`:'')+(good.filter(t=>t.changed.length>0).length?'部分判读受个别观察面影响，详见各维度下的敏感性说明。':'')
 }
 function reportHTML(r,sample){
  const {noinfo,ds,type}=r,usable=ds.filter(t=>t.x!==null);
@@ -368,7 +387,7 @@ function reportHTML(r,sample){
  ${!sample?button('review','查看或修订作答','textbutton'):''}</section>
  ${show?`<section id="context">${heading('CONTEXT','不同情境下的偏好')}<p>分别看三类场合，同一维度也可能有不同的表现。每格使用该场合内成对回答的题目，至少需要 4 对。${cite(6)}</p>
  ${table(['维度',...scenes],ds.map(t=>[t.arr[1],...t.contexts.map(s=>`${side(t.d,s.x)}<small>${s.n} / 5 对</small>`)]),'contextTable')}
- ${usable.map(t=>`<p><b>${t.arr[1]}　</b>${context(t)}</p>`).join('')}<p class="caption">不同场合采用不同的陈述。题干、记忆和角色要求均可能影响结果。此处没有作显著性检验。</p></section>
+ ${usable.map(t=>`<p><b>${t.arr[1]}　</b>${context(t)}</p>`).join('')}<p class="caption">不同场合采用不同的陈述。题干、记忆和角色要求均可能影响结果。这些差异仅作描述。</p>${exampleContext(usable)}</section>
  <section id="readout">${heading('DIMENSIONS','四维偏好与二十个观察面')}<p>展开任一观察面，可以查看两侧均值、六道原题及对应回答。${cite(1,3,5)}</p>${ds.map(perAxis).join('')}</section>
  <section id="use">${heading('INTERPRETATION','结合多个维度理解工作方式')}<p class="caption">以下内容是基于维度组合的应用推断，需与你的具体经历核对。</p>${interactions(r)}</section>
  <section id="advice">${heading('APPLICATION','个人发展建议')}<p>先选择近期真正遇到的一种情况，再决定是否采用相应做法。建议中的条件与行动参考了实施意图研究。也可以请一位熟悉你的人回忆具体事件，核对自己的判断。${cite(7,8)}</p>${usable.map(advice).join('')}
@@ -428,7 +447,7 @@ function home(){
  ${!storage?'<p class="notice">当前浏览器没有开放存储，关闭后进度会丢失。</p>':''}</div>
  <div class="art"><canvas width="1500" height="1170" aria-hidden="true" id="formArt"></canvas></div></div>
  <section class="overview"><div class="shell"><div class="legendbar"><h2>评估维度</h2><span>4 个维度　/　20 个观察面</span></div>
- <div class="columns">${axes.map(([code,title,l,r,lt,rt],i)=>`<div><span>${code[0]} <i></i> ${code[1]}</span><h3>${title}</h3><p>${lt}与${rt}</p></div>`).join('')}</div></div></section>
+ <div class="columns">${axes.map(([code,title,l,r,lt,rt],i)=>`<div><span>${code[0]} <i></i> ${code[1]}</span><h3>${title}</h3><p>${lt} / ${rt}</p></div>`).join('')}</div></div></section>
  <section class="shell previewinfo"><div>${heading('ABOUT','怎样阅读这份报告')}<p>报告会列出四组偏好的连续位置，解释同一维度中不同做法何时并存。你可以回看每项解读对应的原始回答，再从学习、协作和决策建议中选择合适的做法。</p></div>
  <div><h3>研究依据与使用范围</h3><p>参考 MBTI® 偏好框架及人格测量研究独立编写。题目与计分规则未经独立信效度验证，不属于官方量表，适合个人自我了解。</p>${button('refs','查看 7 篇论文与框架资料','textbutton')}</div></section>`;
  drawForms();jump();
