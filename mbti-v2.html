@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8fafd">
+<title>MBTI 测谎版｜四维人格偏好评估</title>
+<meta name="description" content="120 道情境陈述，涵盖四个维度与二十个观察面。可查看计分依据、研究文献和完整示例报告。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23194cc3' d='M1 10L16 3V32L1 39ZM21 10L36 3V32L21 39Z'/%3E%3C/svg%3E">
+<style>:root{--ink:#11233f;--sub:#52647c;--accent:#194cc3;--blue:#123e99;--pale:#edf3ff;--rule:#dbe3ee;--bg:#f8fafd;--serif:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC","SimSun",serif;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;color:var(--ink);background:var(--bg);font-family:var(--sans);-webkit-font-smoothing:antialiased;font-size:100%;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,h1,h2,h3,h4,p,fieldset,legend{padding:0;margin:0}body{min-height:100svh;display:flex;flex-direction:column}
+main{flex:1;outline:0}.shell{width:min(87.5%,1190px);margin:auto}button,input,textarea{color:inherit;font:inherit}
+button,.primary,.secondary{display:inline-flex;gap:.55em;align-items:center;justify-content:center;background:none;border:0;cursor:pointer;padding:0;font-weight:550;text-decoration:none;transition:background .17s,color .17s,border-color .17s}
+button:disabled{opacity:.44;cursor:default}button:focus-visible,input:focus-visible+span,summary:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #457bee;outline-offset:4px}
+.icon{width:1.19em;height:1.19em;flex-shrink:0;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+a{color:var(--accent);text-underline-offset:4px;overflow-wrap:anywhere}
+.primary,.secondary{padding:0 1.8rem;min-height:52px;line-height:1.22;border-radius:7px;letter-spacing:.01em}
+.primary{background:var(--accent);color:white;border:1px solid var(--accent);box-shadow:0 3px 8px #163b9612}.secondary{border:1px solid #b4c2db;color:var(--ink);background:#ffffff85}
+.small{min-height:39px;padding:0 1rem;font-size:.92rem}.plain{font-size:.94rem;padding:.5rem 0}.textbutton{color:var(--accent);font-weight:600;font-size:.96rem;line-height:1.5}
+.actions,.meta,.spread,.tools,.legendbar,.dhead,.litTop,.dialogTitle,.header,.brand,nav,.foot{display:flex;align-items:center}
+.spread,.header,.foot,.legendbar,.tools,.dhead,.litTop,.dialogTitle{justify-content:space-between;gap:1rem}
+.actions{flex-wrap:wrap;margin-top:2rem;gap:1rem}
+header{background:#fff;border-bottom:1px solid var(--rule)}
+.header{min-height:80px}.brand{font-weight:690;gap:.68rem;font-size:1.14rem;letter-spacing:.06em}.brand svg{width:35px;color:var(--accent)}
+nav{gap:2.2rem;color:#334662}nav .privacy{border-left:1px solid var(--rule);padding:0 0 0 1.9rem}
+.hero{display:grid;grid-template-columns:52% 48%;align-items:center;padding-block:clamp(4.5rem,7vw,7.2rem)}
+.intro{z-index:1}.pre,.sectionhead span{display:flex;align-items:center;gap:13px;font-size:.795rem;letter-spacing:.18em;font-weight:650;color:var(--accent);font-family:Arial,sans-serif}
+.pre:before{content:"";display:block;height:2px;width:33px;background:var(--accent)}
+.hero h1{font-size:clamp(2.75rem,5.1vw,4.95rem);font-family:var(--serif);font-weight:600;line-height:1.16;letter-spacing:-.055em;margin:1.15rem 0 .72rem;white-space:nowrap}
+.hero h1 span{font-size:1.21em;font-weight:500;letter-spacing:-.06em}.hero h2{font-size:clamp(1.37rem,2vw,1.77rem);font-weight:550;line-height:1.5;letter-spacing:.065em}
+p{font-size:1rem;line-height:1.88;overflow-wrap:anywhere;color:#364a64;text-wrap:pretty}
+.intro>p{max-width:28em;font-size:1.105rem;color:var(--sub);margin:1.2rem 0 1.7rem;line-height:1.93}
+.meta{gap:1.64rem;font-size:.94rem;color:#394e6b}.meta span{display:flex;align-items:center;gap:.48em}.meta svg{color:#49658c}
+.intro .actions{margin-top:2.2rem}.intro .primary{min-width:161px}
+.art{width:109%;margin-left:-5%;pointer-events:none}.art canvas{width:100%;height:auto;display:block}
+.overview{border-block:1px solid var(--rule);background:white;padding:2.25rem 0 2.75rem}.legendbar{margin-bottom:1.8rem}.legendbar h2{font-size:1.25rem;font-weight:650}.legendbar>span{font-size:.91rem;color:var(--sub)}
+.columns{display:grid;grid-template-columns:repeat(4,1fr)}.columns>div{border-right:1px solid var(--rule);padding-left:3vw}
+.columns>div:first-child{padding-left:0}.columns>div:last-child{border:0}
+.columns span{font:normal 1.76rem/1 var(--serif);color:var(--accent);display:flex;gap:11px;align-items:center}
+.columns i{width:29px;height:1px;background:#94aee6}.columns h3{font-size:1.08rem;margin:.95rem 0 .27rem}.columns p{color:var(--sub);font-size:.945rem}
+.previewinfo{display:grid;grid-template-columns:1.08fr 1fr;gap:8vw;padding:4.5rem 0}.previewinfo h3{margin:0 0 .85rem}.previewinfo .textbutton{margin-top:1rem}
+h2{font-weight:660;letter-spacing:-.025em}h3{font-size:1.22rem;line-height:1.55;font-weight:650}
+footer{border-top:1px solid var(--rule)}.foot{padding-block:1.9rem;font-size:.85rem;color:var(--sub)}
+.caption,.tiny,.leadSmall{font-size:.93rem;line-height:1.78;color:var(--sub)}.tiny{font-size:.85rem;overflow-wrap:anywhere}
+body:has(dialog[open]){overflow:hidden}
+dialog{background:white;color:var(--ink);width:min(92%,740px);padding:0;max-height:85svh;overscroll-behavior:contain;border:1px solid var(--rule);border-radius:13px;box-shadow:0 14px 80px #071b4328}
+dialog::backdrop{background:#07173265}.dialogTitle{position:sticky;top:0;z-index:2;border-bottom:1px solid var(--rule);background:white;padding:1rem 2rem}.dialogTitle h2{font-size:1.34rem}.dialogTitle button{padding:.52rem}.dialogText{padding:1.6rem 2rem 2rem}.dialogText p,.paper p{margin:.66rem 0}.dialogText h3,.paper h3{margin-top:1.6rem}.dialogText>:first-child,.paper .dimension h3{margin-top:0}
+.studies article{border-top:1px solid var(--rule);padding:1.45rem 0 .86rem}.studies{margin-top:1.35rem}
+.litTop{font-size:.92rem;color:var(--sub);flex-wrap:wrap;gap:.5rem}.litTop b{color:var(--blue)}
+.studies a{display:block;font:500 1.12rem/1.48 var(--serif);text-decoration:none;color:var(--ink);margin:.6rem 0 .42rem}
+.citation{font:500 .8rem/1 var(--sans);text-decoration:none;vertical-align:super;padding-inline:.16rem}
+.survey{width:min(91%,820px);padding:1.2rem 0 4rem;margin:auto}
+.formhead{position:sticky;top:0;z-index:5;background:var(--bg);padding:1.4rem 0 1rem;box-shadow:0 7px 12px #f8fafd8a}
+.formhead .spread{font-weight:650}.formhead #total{font-size:.91rem;color:var(--accent)}
+.progress{width:100%;height:5px;border-radius:3px;background:#dfe7f6;margin:14px 0 11px}.progress div{height:100%;border-radius:3px;background:var(--accent);transition:width .18s}
+.formhead p{font-size:.92rem;color:var(--sub)}.qs{background:white;border-radius:12px;padding:0 clamp(1rem,3.5vw,2.35rem);border:1px solid var(--rule)}
+.item{border:0;min-width:0;width:100%;padding:1.8rem 0;scroll-margin-top:150px;outline-offset:5px}
+.item+.item{border-top:1px solid var(--rule)}.item legend{float:left;display:flex;gap:1.1rem;font-weight:580;font-size:1.095rem;line-height:1.68;width:100%;margin-bottom:1.2rem}
+.item legend i{font-style:normal;color:var(--accent);font-size:.9em;line-height:1.9;font-weight:600;min-width:1.7rem}
+.choices{display:grid;grid-template-columns:repeat(5,1fr) 1.07fr;gap:7px;clear:both}
+.choices label{cursor:pointer;position:relative}.choices input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
+.choices span{display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:.92rem;min-height:69px;border:1px solid #cdd8e8;border-radius:7px;gap:4px;color:#374d6a;transition:background .16s}
+.choices b{font-size:1.03rem;font-weight:580}.choices label:last-child span{color:var(--sub);border-style:dashed}
+.choices input:checked+span{background:var(--pale);box-shadow:inset 0 0 0 .7px var(--accent);border-color:var(--accent);color:var(--accent);font-weight:650}
+.qctrl{margin:1.7rem 0 1.2rem}.qctrl span{font-size:.92rem;color:var(--sub)}#err{color:#9a4416;padding-top:.7rem}#status{text-align:center}
+.matrix{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:1.2rem}.matrix button{height:40px;border:1px solid var(--rule);border-radius:4px;font-size:.94rem}.matrix .unsure{border:1px dashed #72839f}.matrix .filled{color:var(--accent);background:var(--pale);border-color:#d9e4ff}
+.reports{padding:2.2rem 0 4rem;max-width:1140px}.tools{margin-bottom:1rem;color:var(--sub);font-size:.94rem}.badge{color:var(--accent);font-weight:590}
+.reportGrid{display:grid;grid-template-columns:165px 1fr;gap:2.5rem;align-items:start}
+aside{position:sticky;top:2rem;display:grid;gap:1.6rem;margin-top:1.75rem;padding-left:1.2rem;border-left:2px solid #d6e2f6}
+aside a{color:#3b516f;text-decoration:none;font-size:1rem}
+.paper{background:#fff;border:1px solid var(--rule);border-radius:12px;min-width:0;padding:clamp(1.8rem,4.6vw,4.4rem)}
+.paper section,.paper article{scroll-margin-top:1.8rem}.paper section+section{border-top:1px solid #bdcce2;margin-top:2.95rem;padding-top:2.55rem}
+.paper h1{font-size:clamp(1.75rem,3.1vw,2.35rem);margin:1.05rem 0 .7rem;letter-spacing:.015em}
+.sectionhead{margin-bottom:1.1rem}.sectionhead span{font-size:.76rem;margin-bottom:.58rem}.sectionhead h2{font-size:clamp(1.45rem,2.22vw,1.9rem)}
+.sumline{margin-top:1.55rem}.sumline>div{display:flex;align-items:baseline;gap:1.55rem;flex-wrap:wrap}.code{font:normal 3.8rem/1.06 var(--serif);letter-spacing:.03em;color:var(--accent)}.codedesc{color:var(--sub);font-weight:540;line-height:1.6}.summary{font-size:1.08rem}
+.bars{margin:2rem 0 1.1rem}.line{display:grid;grid-template-columns:4.3rem 1fr 4.3rem 4.5rem;align-items:center;gap:17px;font-size:.965rem;margin:1.25em 0}
+.line span:nth-of-type(2){text-align:right}.line strong{text-align:right;color:var(--accent);font-size:.96rem;font-weight:620;white-space:nowrap}
+.track{height:6px;border-radius:6px;background:#e3eaf5;position:relative}
+.track i,.track em,.track b{position:absolute;display:block;top:50%;transform:translateY(-50%)}
+.track i{left:43.75%;width:12.5%;height:16px;border-radius:2px;background:#dce5f4}
+.track i:after{content:'';display:block;height:100%;margin-left:50%;width:1px;background:#879fc6}
+.track em{height:6px;background:#658ae2}.track b{width:16px;height:16px;background:var(--accent);border:2px solid white;box-shadow:0 0 0 1px var(--accent);border-radius:50%;transform:translate(-50%,-50%)}
+.quality{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:1.2rem;background:#f2f6fc;border-radius:8px;margin:1.6rem 0 1rem;text-align:center}
+.quality>div{font-size:.88rem;color:var(--sub)}.quality b{display:block;margin-bottom:.38em;font-size:1.32rem;font-weight:610;color:var(--ink)}
+.tabwrap{margin:1.4rem 0;overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:left}th,td{border-bottom:1px solid var(--rule);padding:.9rem .75rem;font-weight:450}thead th{white-space:nowrap;background:#f1f5fb;font-weight:600}tbody th{font-weight:600}td small{display:block;color:var(--sub);font-size:.83rem;margin-top:.35em}
+.dhead{margin:2rem 0 .74rem;flex-wrap:wrap}.dhead i{font:normal 1em var(--serif);margin-left:.44rem;color:var(--blue)}.dhead b{color:var(--accent);font-size:1rem;font-weight:600}
+.subnote,.notice{border-left:3px solid #6d92d7;font-size:.95rem;line-height:1.85;padding:.8rem 1rem;background:#f5f8ff;color:#40577a;margin:1.2rem 0}.notice{background:#fff7ec;color:#754318;border-color:#d29f6b}
+.facets{border-bottom:1px solid var(--rule);margin:1rem 0 2.2rem}
+details{border-top:1px solid var(--rule)}summary{display:flex;list-style:none;align-items:center;padding:.95rem .22rem;gap:1rem;cursor:pointer;line-height:1.5;color:var(--blue);font-weight:550}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";margin-left:auto;font:400 1.35rem/1 Arial}details[open]>summary:after{content:"−"}
+.frow summary:after{margin-left:.55rem}.frow summary span{color:var(--ink);flex:1}.frow summary b{font-weight:600}
+.frow summary small{margin-left:1.45rem;font-size:.9rem;color:var(--sub);font-weight:400}
+.explain{background:#f7f9fd;border-radius:8px;padding:.52rem 1.2rem 1.2rem;margin-bottom:1rem}.qproof{border-top:1px solid var(--rule);font-size:.95rem;line-height:1.65;padding:.68rem 0;display:grid;grid-template-columns:1fr auto;gap:.26rem .9rem}
+.qproof span{grid-column:1/-1;font-size:.84rem;color:var(--sub)}.qproof b{font-weight:540;color:var(--blue)}
+.advice{border-bottom:1px solid var(--rule);padding-bottom:1rem}.adline{display:grid;grid-template-columns:5.3rem 1fr;gap:.6rem;margin:.82rem 0}.adline b{padding-top:.16rem;font-size:.93rem;color:var(--blue);line-height:1.65}.adline p{margin:0}
+.advice details{margin-top:1rem;border-top:0}.advice summary{padding:.56rem 0;color:var(--accent);font-size:.95rem}
+textarea{display:block;border:1px solid #bdccdf;padding:1rem;border-radius:6px;width:100%;line-height:1.7;resize:vertical}.onlyprint,.paper .onlyprint{display:none;white-space:pre-wrap}
+@media(hover:hover){.primary:hover{background:#103b9c}.secondary:hover,.matrix button:hover,.choices label:hover span{border-color:#91afe7;background:#eef4ff}.plain:hover,.textbutton:hover,summary:hover,.studies a:hover,aside a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:5px}}
+@media(max-width:1020px){
+.shell{width:91%}.reportGrid{display:block}aside{display:flex;position:relative;top:auto;margin:0 0 1rem;padding:.5rem 0 1rem;overflow:auto;white-space:nowrap;gap:1.45rem;border:0}.hero{grid-template-columns:56% 44%;padding-block:4.2rem}.hero h1{font-size:5.65vw}.art{width:111%;margin-left:-7%}.intro>p{font-size:1rem}.columns>div{padding-left:2vw}.columns p{font-size:.875rem}.primary,.secondary{padding-inline:1.28rem}.meta{gap:1rem}.intro .primary{min-width:142px}}
+@media(max-width:760px){
+.shell{width:90%}.header{min-height:68px;gap:.4rem}.brand{font-size:1rem;gap:.4rem}.brand svg{width:29px}nav{gap:1rem}nav .privacy{display:none}.plain,.small{font-size:.89rem}.small{min-height:36px;padding-inline:.85rem}
+.hero{display:flex;flex-direction:column;align-items:stretch;text-align:center;padding:3rem 0 .7rem}.hero h1{font-size:clamp(2.8rem,10.5vw,4.1rem);margin:1rem 0 .55rem}.hero h2{font-size:1.35rem}.hero .pre,.hero .meta,.hero .actions{justify-content:center}.hero .pre:before{display:none}.intro>p{margin:.97rem auto 1.32rem;font-size:1rem;max-width:26em}.meta{font-size:.875rem}.intro .actions{margin-top:1.65rem;gap:.75rem}.art{margin:.65rem auto 0;width:min(90%,395px)}.intro .primary,.intro .secondary{min-width:0;padding:0 1.38rem}
+.columns{grid-template-columns:1fr 1fr;row-gap:1.8rem}.columns>div:nth-child(odd){padding:0;border-right:1px solid var(--rule)}.columns>div:nth-child(even){padding-left:5vw;border:0}.columns h3{margin:.6rem 0 .27rem}.legendbar>span{font-size:.81rem}
+.previewinfo{display:block;padding:2.5rem 0}.previewinfo>div+div{margin-top:1.5rem}.foot{font-size:.8rem}.foot button{white-space:nowrap}.foot span{line-height:1.85}
+.survey{padding-top:0}.formhead{padding-top:1rem}.item{padding:1.5rem 0}.item legend{font-size:1.06rem;gap:.6rem}.choices{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.choices span{font-size:.86rem;text-align:center;padding:.35rem .12rem;min-height:65px}.choices label:last-child{grid-column:1/-1;margin-top:.2rem}.choices label:last-child span{min-height:38px}.formhead p{font-size:.88rem}.qs{padding-inline:.87rem}
+.dialogTitle{padding:.8rem 1.2rem}.dialogText{padding:1.15rem 1.24rem 1.55rem}.dialogTitle h2{font-size:1.22rem}.matrix{gap:4px;grid-template-columns:repeat(8,1fr)}.matrix button{font-size:.85rem}
+.reports{padding-top:1.1rem}.reports.shell{width:100%}.tools,.reportGrid aside{width:91%;margin-inline:auto}.tools{margin-bottom:.4rem}.reportGrid aside{gap:1.2rem;margin-bottom:.3rem}aside a{font-size:.9rem}.paper{padding:2rem 5%;border-radius:0;border-inline:0}
+.sumline>div{gap:.55rem;flex-direction:column}.code{font-size:3rem}.line{grid-template-columns:3.5rem 1fr 3.5rem 3.7rem;gap:.55rem;font-size:.895rem}.line strong{font-size:.89rem}.track b{width:13px;height:13px}.quality{gap:.35rem;padding:1.1rem .45rem}.quality>div{font-size:.79rem}.quality b{font-size:1.06rem}.contextTable th,.contextTable td{padding:.82rem .35rem;font-size:.88rem}.contextTable thead th{white-space:normal}.contextTable td small{font-size:.79rem}
+.frow summary small{display:block;margin:.2rem 0 0}.qproof{column-gap:.5rem}.explain{padding:.48rem .82rem 1rem}.adline{display:block}.adline b{display:block;margin-bottom:.25rem}.advice summary{font-size:.93rem}.sectionhead h2{font-size:1.4rem}.paper section+section{margin-top:2.1rem;padding-top:2rem}
+}
+@media(max-width:460px){
+.header{min-height:63px}.brand{font-size:.92rem;letter-spacing:.02em}.brand svg{width:25px}.header nav{gap:.85rem}.header .plain,.small{font-size:.86rem}.hero{padding-top:2.6rem}.intro .actions>*:not(.textbutton){padding-inline:.45rem;flex:1;min-height:49px;font-size:.96rem}.intro .textbutton{width:100%}
+.meta{font-size:.85rem;gap:.85rem}.meta span{gap:.27rem}.meta .icon{width:1.05rem}
+.art{width:min(100%,342px);margin-top:.75rem}.legendbar h2{font-size:1.13rem}.caption{font-size:.89rem}
+.choices label:not(:last-child) span{font-size:.82rem;padding-inline:0}.choices label:first-child span,.choices label:nth-child(5) span{font-size:.8rem}
+.item legend i{min-width:1.38rem}.qctrl .primary,.qctrl .secondary{padding:0 .9rem;min-height:46px}.qctrl span{font-size:.86rem}.qctrl{gap:.3rem}
+}
+@media(max-width:370px){
+.shell{width:93%}.brand{font-size:.84rem}.brand svg{width:22px}.header nav{gap:.55rem}.header .plain,.small{font-size:.81rem}.hero h1{font-size:2.45rem}.intro>p{font-size:.94rem}.meta{gap:.46rem;font-size:.82rem}.columns p{font-size:.81rem}.choices{gap:3px}.qs{padding-inline:.6rem}.choices label:not(:last-child) span{font-size:.75rem}.quality{grid-template-columns:1fr 1fr;gap:.9rem}.matrix{grid-template-columns:repeat(6,1fr)}.line{gap:.38rem}.line,.line strong{font-size:.79rem}.contextTable th,.contextTable td{font-size:.82rem;padding:.7rem .23rem}}
+@media print{
+@page{size:A4;margin:16mm 16mm 17mm}
+header,footer,aside,.tools,button,.actions,textarea,.citation:after,summary:after,.reportGrid aside,dialog{display:none!important}
+body,main,.reportGrid,.reports.shell,.paper{display:block;width:100%;max-width:none;padding:0;border:0;background:white}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}.paper p,.paper .caption,.frow summary,.paper .tiny,table,.qproof,.paper .subnote,.paper .line,summary small{font-size:10pt!important;line-height:1.56}.paper .onlyprint{display:block}
+.paper h1{font-size:22pt}.sectionhead h2{font-size:17pt}.paper h3{font-size:13pt}.paper section+section{padding-top:1rem;margin-top:1rem}
+h1,h2,h3,.sectionhead,.dhead,summary,.litTop{break-after:avoid}p,.subnote,.bars,.qproof,table,.adline,.quality,.reading,.studies article,.advice{break-inside:avoid}
+details::details-content{content-visibility:visible!important;display:block!important}details summary{padding:.45rem 0}.explain{padding:.1rem .7rem .45rem}.qproof{padding:.28rem 0}.qproof span{font-size:9pt}.proof{break-before:auto}.tabwrap{overflow:visible}.studies article{padding:.6rem 0}.code{font-size:32pt}
+}</style></head>
+<body>
+<header><div class="shell header"><button class="brand" data-act="home" aria-label="平行人生研究所首页"><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M1 11L9 7V33L1 37Z"/><path d="M11 6L19 2V28L11 32Z" opacity=".65"/><path d="M21 12L29 8V34L21 38Z"/><path d="M31 7L39 3V29L31 33Z" opacity=".65"/></svg>平行人生研究所</button><nav id="links"></nav></div></header>
+<main id="view" tabindex="-1"><noscript>请在浏览器中启用 JavaScript 后查看人格偏好评估。</noscript></main>
+<footer><div class="shell foot"><span>平行人生研究所　 ·　独立中文自评问卷　 v2.0</span><button data-act="privacy">隐私与记录</button></div></footer>
+<dialog id="modal" aria-labelledby="topic"></dialog>
+<script>
+'use strict';
+(()=>{
+const axes=[
+['EI','精力与注意','外向','内向','与外界互动','向内思考','在有选择的情况下，什么方式更能让你调动精力、组织思路？这一维度不评价社交能力。'],
+['SN','信息获取','感觉','直觉','具体事实','模式与可能','接触新信息时，你习惯先获取具体经验，还是先寻找关系和可能性？两者都能支持准确判断。'],
+['TF','判断依据','思维','情感','原则与逻辑','价值与影响','取舍时，你更常从一致的判断标准入手，还是从价值和人的处境入手？这一维度不评价智力或同理心。'],
+['JP','生活安排','判断','知觉','确定与结构','开放与调整','面对外部事务时，你更希望尽早形成安排，还是保留调整空间？这和能否按时完成是不同的问题。']
+];
+const scenes=['个人生活','学习与工作','人际协作'];
+const levels=['很不符合','较不符合','中间程度','较符合','很符合'];
+const rows=`精力恢复|互动恢复|独处恢复|忙完一周，有人一起做点轻松的事最能让我恢复精神。|我会特意留一段不和人交谈的时间，让自己恢复精力。|连续专注一段时间后，和人短暂交流能让我重新进入状态。|完成高强度任务后，我在安静的环境里更容易缓过来。|一场气氛融洽的聚会结束时，我通常还有兴致和几个人接着聊。|即使和朋友相处得很愉快，散场后我也需要自己待一会儿。
+思路形成|交谈中形成|独自推敲|遇到一件想不清楚的私事，我常常在讲给别人听的过程中找到头绪。|面临个人选择时，我习惯先把自己的看法写下或在心里理顺。|刚接触一个开放问题，我喜欢先找人碰一碰想法。|我习惯先独立构思一个版本，再请别人提供意见。|在集体讨论中，接住别人的一句话常常能帮我形成新的观点。|讨论里出现新问题时，我倾向于先想好关键点再表达。
+互动发起|主动开启|观察后加入|参加感兴趣的线下活动时，我常主动找身边的人聊两句。|到了一个新环境，我通常愿意先观察一段时间，再决定怎样参与。|在一场刚开始、还没有人回应的交流中，我经常先提出自己的问题。|第一次参加某个讨论小组时，我会先听几轮再选择发言时机。|一群人刚认识时，我通常乐于引出一个大家能谈的话题。|加入陌生的社交圈时，我更习惯从回应他人的话题开始。
+交往范围|拓宽接触|持续深入|有一段自由时间时，我愿意参加能接触不同人的活动。|我喜欢把休闲时间留给少数已经很熟悉的人。|学习一项新技能时，我喜欢和不同背景的学习者交换经验。|在可以自由选择时，我倾向于和一两位熟悉的同伴持续交流学习进展。|多人聚会时，我会在几个小群体之间走动，听听不同的谈话。|活动中遇到谈得来的人，我更愿意和对方把一个话题聊透。
+表达节奏|即时分享|保留沉淀|生活里有了新发现，我经常当下就想找人分享。|一件事刚发生时，我会给自己留一段消化感受的时间。|产生新思路时，即使还没成形，我也愿意先说给同事或同学听。|我通常等到自己能把思路说完整了，才会拿出来讨论。|和熟人聊天时，我的想法常常随着对话直接说出来。|涉及个人感受时，我倾向于先确认自己想说什么，再告诉朋友。
+注意焦点|具体特征|整体关系|第一次到一个地方，我很快会注意到材质、陈列或声音之类的细节。|走进一个陌生街区，我常先琢磨不同空间之间有什么联系。|接手一份新材料时，我通常先看里面有哪些具体事实和数据。|接触一份新材料时，我会先找能把各部分串起来的主线。|听朋友讲一段经历，我最先想了解当时具体发生了什么。|听到几个人描述各自的经历时，我会自然地去找共同的模式。
+学习入口|实例示范|原理框架|学一种新的生活技能，我喜欢先照着完整示范做一遍。|尝试一种陌生的做法之前，我想先弄懂它为什么有效。|学习一个概念时，具体案例通常是我进入这个主题的起点。|开始学习新领域时，我喜欢先建立一张概念之间的关系图。|别人向我解释陌生规则时，我常请对方先举一次实际使用的例子。|和人讨论新方法时，我最先关心它背后的假设是什么。
+经验迁移|可复用经验|跨领域类推|处理家里的新问题时，我习惯回想上一次类似问题是怎样解决的。|生活中遇到难题时，我常从看起来并不相关的爱好中借用思路。|开始一项不熟悉的工作时，我会先找之前做成过的相似项目。|遇到陌生任务时，我常会把另一个领域的方法迁移过来。|给朋友出主意时，我会先讲一段自己有把握的相似经历。|解释一个困难时，我喜欢借用别的事物作类比，让人换个角度理解。
+信息留存|保留细节|提炼含义|回想一次出行，我脑海里常先浮现具体的画面和声音。|回想一段经历，我常先想到它和自己其他经历之间的联系。|整理笔记时，我会优先保留原句、数字或操作步骤。|读完一篇材料后，我喜欢用自己的话概括它能说明什么。|转述一场讨论时，我通常会按先后顺序说出几个人各自说了什么。|回想一次对话时，我印象最深的往往是话语背后的主题。
+未来推演|从现况延伸|探索可能|考虑一项新爱好时，我先看手头有哪些资源可以直接拿来用。|接触一项新爱好时，我常想象它将来还可能发展成什么。|判断下一阶段会怎样发展时，我先查看已有记录中可以延续的变化。|看到一个初步结果时，我会自然地想到几条尚未出现的发展路径。|讨论共同出行的方案时，我常从已经了解的交通和场地条件说起。|讨论共同活动时，我喜欢先想几种大家以前没做过的玩法。
+取舍基准|比较标准|个人价值|挑选一件重要物品时，我习惯用同一组条件逐项比较不同选项。|几件物品都能满足需要时，我很在意哪件更能体现自己珍视的东西。|考虑两个发展机会时，我倾向于先把成本和预期收益列在一起。|面对工作或学习上的选择，我首先考虑哪个方向更符合自己认同的生活。|讨论集体方案时，我主张先商定一套可用于所有候选方案的判断标准。|集体作决定时，我希望先搞清楚每个人最不愿牺牲的是什么。
+公平判断|规则一致|具体处境|面对两项相互冲突的个人承诺，我倾向于按事先约定的优先顺序处理。|两项承诺发生冲突时，我会优先考虑哪一方眼下更需要支持。|评估两份水平相近的成果时，我希望全程使用同一套评价规则。|评价一项成果时，我会把完成者面临的特殊困难纳入考虑。|分配稀缺机会时，我优先考虑一条下次也可以照用的规则。|大家对资源的需要程度不同时，我倾向于根据各人的处境调整分配。
+反馈重点|定位偏差|回应体验|回看一件没做好的私事，我首先分析是哪一步判断出了问题。|回看一件没有达到预期的私事，我先梳理这件事触动了自己什么感受。|给别人看过的初稿写评语时，我首先关注成果与要求之间的差距。|给初稿提意见前，我会先了解作者最在意表达出来的东西。|朋友问我哪里可以改进时，我会先指出最影响结果的那个环节。|朋友请我评价一件事时，我会先考虑怎样让对方感到被理解。
+分歧处理|核对论据|澄清关切|当一种观点让我不舒服时，我常先检查它的推理能否成立。|当一种观点让我不舒服时，我会先辨认它和自己的哪些价值发生了冲突。|讨论陷入争论时，我倾向于找出双方可以共同检验的事实。|讨论出现僵局时，我通常会先弄清各方担心失去什么。|与亲近的人有分歧时，我习惯先澄清我们在哪件事实的理解上不同。|与亲近的人有分歧时，我常先核对自己有没有听懂对方的感受。
+后果权衡|效率与可行性|人的感受与影响|决定是否接受额外请求时，我会先估算它对时间安排的影响。|决定是否答应一项额外请求时，我会先想这件事对对方意味着什么。|评估一项改动时，我通常先衡量它能节省多少时间或资源。|衡量一项改动是否值得时，我会优先考虑直接使用者的体验。|讨论如何分工时，我首先考虑哪种分法能利用好每个人已有的专长。|讨论如何分工时，我会先了解每个人想借这次机会获得什么。
+安排时点|事先规划|当下选择|完全由我支配的休息日，我也喜欢提前想好大致安排。|有大块空闲时，我喜欢等到当天再决定怎么度过。|开始一周的学习或工作前，我愿意先排出主要任务的顺序。|面对几项同样重要的任务，我喜欢按当天状态决定先做哪项。|约人见面时，我倾向于在第一次商量时就定下具体时间和地点。|和熟人相约时，我喜欢先留出一个时间范围，临近再定细节。
+决定收束|尽早定案|延后定案|有一件符合要求的日用品可选时，我通常愿意就此结束比较。|面对几件都合用的东西，我喜欢先保留备选，到需要时再挑。|项目方向达到基本要求后，我希望尽快确定一个版本来执行。|即使已有可行方案，只要时间允许，我还想让其他选项保留一段时间。|和人商量活动时，一旦有了可接受的共识，我倾向于把决定确认下来。|讨论共同安排时，我愿意等更多人表达意见后再作最后确认。
+过程组织|分步推进|探索推进|办几件互不相关的杂事之前，我通常会先安排好路线和顺序。|处理个人事务时，我喜欢先动手做一件，再根据进展安排其余的事。|面对复杂任务，我倾向于先拆出阶段和每一阶段的完成条件。|遇到开放任务，我更愿意先做一个小样，再决定剩余步骤。|一起筹备活动时，我会主动提议先把流程和分工列清楚。|和别人合作时，我喜欢根据各自试做的结果逐渐形成分工。
+变化应对|重建秩序|顺势调整|原有日程被取消后，我倾向于尽快为这段时间找一个新安排。|原定安排取消后，我乐于先把时间空下来，看看会有什么新选择。|任务要求变化时，我首先会更新原有计划，明确新的完成节点。|任务中途变动时，我习惯先试一试新的方向，再逐步调整其他环节。|一场共同活动临时改期，我通常会马上提议另一个确定的时间。|临时换了活动地点时，我喜欢到现场再根据条件决定接下来做什么。
+进度管理|预设节点|弹性节奏|做一件需要好几天的个人项目时，我喜欢给每天定一个小终点。|投入一项个人兴趣时，我喜欢让当天的兴致决定这一阶段做到哪里。|在最终期限以前，我倾向于安排几次固定的进度检查。|只要最终节点明确，我喜欢自己按工作的实际进展决定何时检查。|多人合作时，我希望事先约定交换进展的时间。|协作中我喜欢在出现值得讨论的进展时再约大家碰头。`.split('\n').map(x=>x.split('|'));
+const notes=`和人接触后较容易重新投入。安排密集讨论时，仍要留意连续交流是否挤掉专注时间。|安静独处有助于恢复。连续会谈之间如果没有间隔，后半段的疲惫可能影响你对议题的评价。
+交谈使思路逐渐清晰。讨论对象如果把试探性的发言当成承诺，双方会对结论产生不同预期。|你习惯先把观点推敲到可以表达。独立构思有利于形成判断，也可能推迟发现双方对问题的不同理解。
+你愿意承担第一次发言的成本，常能让交流尽早开始。若开场很快给出答案，其他人可能围绕你的看法调整表达。|你倾向先弄清场合和关系再发言。遇到议程紧凑的讨论，应留意自己的意见是否还来得及进入决策。
+广泛接触有利于收集不同线索。深入了解一个人的限制条件，可能仍需要后续的一对一沟通。|少数稳定关系让背景信息得以积累。遇到新问题时，可以留意熟悉的几个人是否恰好拥有相似经验。
+你倾向于及时分享进展，便于别人接续。对外发布之前，需要把初步判断和已经确认的事实分开。|你偏好在表达前整理感受。别人未必知道这段安静意味着你还在考虑，尤其是需要即时回应的时候。
+具体记录是你理解问题的入口，适合找出执行细节的偏差。信息很多时，可能需要额外决定哪些事实会改变结论。|你容易先看到各部分如何联系，适合搭建解释框架。一套连贯的解释有时会让不吻合的细节显得不重要。
+示范为你提供了可参照的起点。例题条件一旦改变，检查哪些步骤有前提，比照搬顺序更重要。|你倾向于先弄懂原理再开始练习。能解释规则之后，还需要一次无提示操作，才能发现实际应用卡在哪里。
+从成功先例中选取做法，可以减少重复摸索。迁移到新情境时，最需要核实的是原来起作用的条件是否还在。|你善于借用其他情境的结构形成假设。两个问题表面相似时，仍需确认是否由同一个原因造成。
+你偏向保留事件顺序与细节，方便日后回查。转交材料时，接收者可能更先需要知道哪一条信息影响了结论。|你倾向把资料压缩成主题和含义。日后引用时，原话、推断和个人评价容易混在一起，值得分栏保留。
+你从现有条件估计下一步，有利于判断可行性。遇到环境快速变化时，应检查历史记录是否仍然适用。|你较常考虑尚未发生的可能性，适合准备备选路径。要决定现在投入多少资源，需要再找一个可观察的信号。
+你倾向让不同方案接受同一套比较。容易量化的指标不一定最重要，需要说清楚为何选择这些指标。|你优先辨认一项选择对自己的意义。多个选项都符合核心价值时，可以进一步列出能承担的成本上限。
+一致的规则能让决定有据可查。如果参与者承担成本的能力不同，即便程序相同，结果仍可能差异很大。|你会考虑个体处境是否需要例外。把例外条件讲清楚，可以让未获得同等待遇的人知道依据。
+你倾向定位成果和目标之间最关键的差距。首次反馈如果同时指出过多问题，对方可能不清楚先改哪一个。|你会先看见反馈可能带来的体验。对方明确希望获得改进意见时，应再给出可以直接处理的一处事实。
+你较常通过核对论据解决分歧。即使事实已经澄清，双方也可能仍然重视不同结果。|你倾向先确认双方真正关心的事。理解彼此立场后，还需要区分哪些信息可以通过证据解决。
+时间、资源和实际效果在你的判断中占有较大分量。比较总体收益时，可以单独检查成本主要落在谁身上。|你关注决定落到具体的人身上会怎样。若默认由自己吸收额外成本，长期承诺可能超出可用时间。
+较早安排能减少临近执行时的协调。对变化幅度很大的事，过早敲定细节可能增加重复修改的成本。|你喜欢根据当天状态做选择。如果别人需要提前准备，明确最晚确认时间能让双方各自保留余地。
+有了可接受的方案后，你更愿意结束比较。遇到撤回成本高的决定，最好先检查是否还有一项关键信息未到。|你看重等待新信息的价值。若接下来得到的资料已经不可能改变选择，继续比较就有明确的时间成本。
+把任务划成阶段有助于同步进度。目标还不清楚时，过细的流程可能让后续修订变得昂贵。|你愿意通过试做澄清下一步。与他人交接之前，需要说明试做想验证的具体问题，以及什么结果算完成。
+变动发生后，你希望尽早恢复明确安排。最需要核实的是，原有的目标和完成条件是否也发生了变化。|你更愿意在新的限制下边做边调。即使最终方案还没有成形，也要让依赖你的人知道旧计划哪些部分已经失效。
+预设检查时间便于提前发现偏差。任务推进顺利时，可以评估固定汇报是否实质改变了下一步决策。|按实际进展调整节奏可以保护连续工作的时间。若合作方很久看不到中间成果，可能误判项目仍处于停滞状态。`.split('\n').map(x=>x.split('|'));
+const recommendations={
+E:['讨论刚开始就容易围绕第一个意见形成共识','如果我需要主持一次意见征集，就先请每个人独立写一句判断，再逐一汇总，最后才表达我的倾向。','“先各写一个方案，暂时不用互相说服。我最后再讲我的理由。”','记录独立提出的不同方案数，以及讨论后是否出现原先没想到的限制。若只是同步已确认的信息，可以直接说明结论。'],
+I:['完整的意见形成时，讨论已经进入表决','如果即将确定方案而我还需要时间，就先说清一个疑问，并约定我补充书面判断的具体时刻。','“我想再核实成本这一项。先保留这个问题，我会在今天四点前把数字和判断发出来。”','连续观察三次讨论，有几次关键问题能够在决定之前被考虑。若议题必须当场解决，先给出有条件的判断。'],
+S:['例题能复现，条件一变就很难决定从哪里开始','如果我做完一个有示范的任务，就换掉其中一个条件，写下哪些步骤仍成立，再独立做一遍。','“这个案例成立依赖哪两个条件？如果其中一个改变，我会从哪一步开始改？”','隔一段时间用一个没见过的例子复现，记录不看示范能完成的步骤。合规流程需要遵守既定要求时，只在练习中改变条件。'],
+N:['能讲清思路，却还没有材料支持其中最关键的判断','如果我想据此推进下一步，就先写下已知事实、由此得出的推断，以及一条能推翻推断的观察。','“目前能确认的是提交人数下降。操作变复杂只是一个解释，先看流失集中在哪一步。”','下次复核时，检查关键推断有几条找得到原始证据。处在早期构思阶段时，可以先收集可能性，再集中核对。'],
+T:['各方同意评价标准，但有人难以接受执行结果','如果一项决定会改变他人的工作量，就在定案前与实际承担者核对一次，记录新增成本由谁承担。','“按目前的标准方案甲最合适。执行时，哪一步会让你的负担增加最多？”','跟进一次落实情况，比较预估工时和实际工时，记录有无未提前说明的代价。遇到硬性规则，说明可调整与不可调整的部分。'],
+F:['对方的困难很具体，自己的容量却没有算进去','如果收到额外请求，就先确认对方真正需要的结果，再核对自己可用的时间，明确能承诺的范围。','“我知道你想今晚定稿。我能在八点前帮你看结构，逐字修改要留到明天。”','记录下次三项承诺的预计时间、实际用时和是否需要临时改口。对方只想倾诉时，可以先确认是否需要建议。'],
+J:['计划一经确定，就容易在条件已经变化时继续沿用','如果我准备锁定一项还有未知条件的安排，就同时写下一个重新评估的条件和负责确认的人。','“先按周四交付。如果周二还没收到原始数据，我们就缩小首版范围，并在当天同步。”','出现变动时检查能否及时调整，记录因沿用旧安排而返工的次数。已具备充分信息的常规事务无需增加额外审批。'],
+P:['自己还在等更好的方案，合作方已经需要安排资源','如果我还不能作最终选择，就先给出最晚确认时间、暂定选项和需要等待的那条新信息。','“先预留周五下午。我会在周三中午前确认场地，届时还没回复就改用线上。”','记录三次需要配合的安排，有几次同伴在等待期间仍能推进。完全独立且易于撤回的事项可以保留更大弹性。'],
+EI:['不同场合的表达需求可能不同','如果要参加讨论，就先写下一个初步观点，再记录哪条信息是在交流中才形成的。','“我先把已知部分说一下，其他部分想听完大家再补充。”','分别记录一次单独准备和一次共同讨论的收获。比较哪一阶段带来了关键进展。'],
+SN:['举例和抽象之间的先后次序尚不明确','如果需要掌握一个新概念，就用一段话写出规则，再独立举一个符合和一个不符合的例子。','“我能否用这条规则区分这两个例子？”','用一道新题检查理解，记录失误来自遗漏细节还是误解原理。'],
+TF:['在标准和具体影响之间取舍时，依据容易混在一起','如果遇到分歧，就分别写出各方认可的判断标准和实际承担的代价。','“我们对标准有不同理解，还是对谁来承担成本没有共识？”','记录分歧在哪一步化解。若仍未解决，注明还缺一项事实还是有价值冲突。'],
+JP:['安排的确定程度可能取决于谁需要提前配合','如果开始一项任务，就标明哪些部分现在确定，哪些可以留待后续决定。','“今天先确认交付物和日期，具体顺序留到试做后决定。”','观察两次任务启动，记录等待和返工各出现在什么阶段。']
+};
+const synth={
+ES:'你倾向于借助现场交流取得具体信息。处理陌生任务时，可以先请实际操作的人演示一遍，再把看到的步骤复述给对方。检查复述里有没有混入自己补上的细节。',
+EN:'你倾向于在讨论中形成新的联系。一次顺畅的交流可能同时带来几个解释。结束前先请参与者各说一句自己认为已经确定的部分，避免把共同兴趣误作共同结论。',
+IS:'你可能更愿意在独立核对材料之后再参与讨论。提前获得原始材料会给你更多发挥空间。可以在核对过程中先发出一条最可能影响别人进度的发现。',
+IN:'你倾向于先在内部建立一个解释，再决定如何表达。遇到复杂问题，可以先画出关系，再把最不确定的一条联系拿给熟悉现场的人核实，避免把大量时间花在尚未验证的前提上。',
+TJ:'你较常依据明确标准尽早作出安排。这个组合有利于交接，但也容易在标准仍有争议时先进入执行。建议把“同意怎么比较”和“同意选哪一个”分成两个决定。',
+TP:'你会比较不同方案，同时愿意继续接收信息。如果比较持续很久，可以提前约定一条停止条件。只有新信息足以改变排序时，才重开已经完成的比较。',
+FJ:'你可能在了解各方需要后尽快落实承诺。注意分清“知道对方希望怎样”和“自己已经答应怎样”。答应前先复述实际的分工、期限和自己可承担的范围。',
+FP:'你会留意选择是否符合个人价值，也愿意为后续变化保留空间。几条路都很有吸引力时，可以先明确一项不可让步的条件，再用成本较低的试行收集信息。'
+};
+const joiner={
+IJ:'在需要独处和有序推进时，提前拿到议程可能很有用。若在临时讨论里沉默，别人不一定知道你是在整理观点，还是已经同意，可以提前说明何时反馈。',
+IP:'个人探索阶段可能很长，外界能看到的进度较少。选定一个只展示问题和初稿的中间节点，可以让合作者看见进度，又不必过早承诺最终版本。',
+EJ:'你可能在讨论中很快理清方向，并希望当场确定下一步。散会前可以让还没发言的人写下一条保留意见，给不同节奏的参与者留下表达机会。',
+EP:'交流和新信息都可能改变你的打算。每次讨论后把“新增的可能性”和“已经答应的事项”分列，可以减少同伴把构思想法当成正式承诺的情况。'
+};
+const seq=n=>Array.from({length:n},(_,i)=>i);
+const mean=v=>v.length?v.reduce((s,a)=>s+a,0)/v.length:null;
+const ok=v=>Number.isInteger(v)&&v>=1&&v<=5;
+const fmt=v=>v===null?'—':String(Math.round((v+1e-9)*10)/10);
+const letter=(d,x)=>x===null?'?':Math.abs(x)<12.5-1e-8?'X':axes[d][0][x>0?0:1];
+const side=(d,x)=>x===null?'资料不足':Math.abs(x)<1e-8?'中点':axes[d][0][x>0?0:1]+' '+fmt(Math.abs(x));
+const valid=c=>!!c&&!['X','?'].includes(c);
+const scale=(d,x)=>x===null?'暂不判读':letter(d,x)==='X'?'接近中点':axes[d][x>0?2:3]+'倾向';
+const group=q=>Math.floor(q.id/10);
+const items=[];
+let seed=261119;
+function shuffle(arr){for(let j=arr.length-1;j>0;j--){seed=(seed*16807)%2147483647;let i=seed%(j+1);[arr[j],arr[i]]=[arr[i],arr[j]]}return arr}
+const orders=rows.map((row,f)=>{const a=shuffle([0,1,2]),b=[a[1],a[2],a[0]];return [...a,...b].map((s,i)=>[s,(f+(i>=3?1:0))%2])});
+for(let round=0;round<6;round++){
+ const ids=shuffle(seq(20));if(round&&ids[0]===items.at(-1).f)ids.reverse();
+ ids.forEach(f=>{const [s,k]=orders[f][round];items.push({id:items.length,f,d:Math.floor(f/5),s,k,t:rows[f][3+2*s+k]})})
+}
+function facet(f,data){
+ const rs=data.filter(r=>r.f===f&&ok(r.v));
+ const left=rs.filter(q=>!q.k),right=rs.filter(q=>q.k);
+ const a=mean(left.map(q=>q.v)),b=mean(right.map(q=>q.v));
+ const x=Math.min(left.length,right.length)>=2?25*(a-b):null;
+ return {f,d:Math.floor(f/5),n:rs.length,a,b,x,rs,left,right}
+}
+function aggregate(facets){
+ const used=facets.filter(f=>f.x!==null),n=used.reduce((s,r)=>s+r.n,0);
+ return {x:used.length>=4&&n>=24?mean(used.map(r=>r.x)):null,n,used}
+}
+function calculate(ans){
+ const data=items.map(q=>({...q,v:ans[q.id]}));
+ const vs=ans.filter(ok),n=vs.length;
+ const ds=axes.map((arr,d)=>{
+ const rs=data.filter(q=>q.d===d),fs=seq(5).map(i=>facet(d*5+i,rs));
+ const {x,n:contributing,used}=aggregate(fs),c=letter(d,x);
+ const contexts=scenes.map((name,s)=>{
+   const sets=fs.map(h=>h.rs.filter(r=>r.s===s).sort((a,b)=>a.k-b.k)).filter(z=>z.length===2);
+   return {s,name,n:sets.length,x:sets.length>=4?mean(sets.map(([a,b])=>25*(a.v-b.v))):null}
+ });
+ const sort=contexts.filter(t=>t.x!==null).sort((a,b)=>b.x-a.x);
+ const gap=sort.length>1?sort[0].x-sort.at(-1).x:null;
+ const changed=x===null?[]:used.map(t=>{const score=mean(used.filter(h=>h!==t).map(h=>h.x));return {name:rows[t.f][0],score,c:letter(d,score)}}).filter(t=>t.c!==c);
+ const sorted=used.slice().sort((a,b)=>Math.abs(b.x)-Math.abs(a.x));
+ const near=sorted.filter(u=>Math.abs(u.x)>=12.5-1e-8);
+ const support=near.filter(u=>valid(c)&&u.x*x>0),exception=near.filter(u=>valid(c)&&u.x*x<0);
+ return {d,arr,fs,x,c,n:rs.filter(r=>ok(r.v)).length,contributing,used,contexts,sort,gap,changed,sorted,near,support,exception}
+ });
+ let longest=0,step=0,last=null;
+ ans.forEach(v=>{step=!ok(v)?0:v===last?step+1:1;last=v;longest=Math.max(longest,step)});
+ const uniform=n>0&&vs.every(v=>v===vs[0]);
+ const noinfo=uniform||n===0;
+ return {ans,ds,n,vs,uniform,noinfo,longest,type:ds.map(d=>d.c).join(''),mid:vs.filter(v=>v===3).length,missing:120-n,coverage:ds.reduce((n,d)=>n+d.used.length,0)}
+}
+const demoAnswers=items.map(q=>{
+ const v=[-1.7,-1.4,.75,-1.1,-.8, .8,-1.55,-1.5,-.8,-1.6,-.95,-.7,-1.1,.75,-.3,1.35,1.1,1.45,-.85,.9][q.f]+[[0,.25,-.1],[-.15,.2,0],[-.35,1.25,-1.25],[-.45,.3,0]][q.d][q.s];
+ return Math.min(5,Math.max(1,Math.round(3.18+v*(q.k?-1:1)+(((q.id*13)%7)-3)*.11)))
+});
+const studies=[
+['四维框架','Myers & Briggs Foundation','The MBTI® Preference Pairs','理论框架说明','https://www.myersbriggs.org/my-mbti-personality-type/the-mbti-preferences/','四组偏好分别涉及注意与精力、获取信息、作判断以及对外部事务的安排。','据此界定四条轴。中文题目、观察面和分数均由本项目独立设计。'],
+['测量证据','Erford, Zhang, Sweeting 等 · 2025','A 25-Year Review and Psychometric Synthesis of the Myers–Briggs Type Indicator (MBTI) – Form M','Journal of Counseling & Development, 103(4), 403–417','10.1002/jcad.70006','综述纳入 1999 至 2024 年的 193 项研究。M 版量表有内部一致性和聚合效度方面的支持，但纳入的文献未报告结构效度和重测研究。','将作答覆盖、方向敏感性和量表信效度分开说明。正式 M 版的研究数据不能用于给本问卷标注准确率。'],
+['连续解释','McCrae & Costa · 1989','Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality','Journal of Personality, 57(1), 17–40','10.1111/j.1467-6494.1989.tb00759.x','在该研究样本中，数据更支持连续维度，未支持将每个维度截成两类截然不同的人。作者也讨论了 J/P 的解释问题。','展示连续位置，保留中间区间，允许暂不定型。区间边界是本站的阅读规则。'],
+['中文测量','何汉、杜秋雪、蒙莎莎、孙沛 · 2024','MBTI简版量表的开发与修订','心理学进展，14(12)，504–512','10.12677/ap.2024.1412914','研究以大学生样本开展条目筛选、因素分析及后续检验。研究对象、样本和题本均有特定范围。','区分学习、工作与其他日常经验，不将这项研究的样本分布用作本站常模。中文题目仍需独立验证。'],
+['分层设计','Soto & John · 2017','The next Big Five Inventory (BFI-2): Developing and assessing a hierarchical model with 15 facets to enhance bandwidth, fidelity, and predictive power','Journal of Personality and Social Psychology, 113(1), 117–143','10.1037/pspp0000096','BFI-2 研究区分宽泛维度与更具体的侧面，并处理倾向于同意陈述的作答风格。','借鉴分层和两端平衡设题的思路。这里的 20 个观察面由本站提出，与 BFI-2 的 15 个侧面、官方 MBTI Step II 均不等同。'],
+['情境差异','Columbus & Strandsbjerg · 2025','Personality states','Current Opinion in Psychology, 65, 102099','10.1016/j.copsyc.2025.102099','关于大五和 HEXACO 的综述指出，具体时刻的人格表现与概括的特质评分既有关联，也存在差异。','分别呈现三类情境的自述。题目也随场景变化，分数差距不能单独归因于环境，也不能说明长期人格改变。'],
+['外部核对','Ashton & Lee · 2025','Self- and Observer Reports of Personality','Annual Review of Psychology, 76, 771–795','10.1146/annurev-psych-020124-115044','关于大五和 HEXACO 的研究回顾表明，自评与熟悉者的评价存在一致之处，一致程度随特质而变化。','将自述与他人可观察的行为分开。为各维度提供一个可请熟悉者核实的问题，外部反馈不计分。'],
+['行动建议','Sheeran, Listrom & Gollwitzer · 2025（2024 年在线发表）','The when and how of planning: Meta-analysis of the scope and components of implementation intentions in 642 tests','European Review of Social Psychology, 36(1)','10.1080/10463283.2024.2334563','这项元分析研究实施意图。将具体情境与行动相连的条件式计划，整体上有助于目标执行。','建议以具体触发条件、行动和观察结果组织。论文支持这种计划形式，未验证本页针对各偏好编写的具体策略。']
+];
+const refsHTML=()=>`<p class="leadSmall">下列资料按用途排列。前三篇论文直接涉及 MBTI，其余研究用于问卷设计与反馈方法。点文献标题可查原文或出版信息。</p><div class="studies">${studies.map(([tag,by,title,journal,doi,found,use],i)=>`<article id="ref${i+1}"><div class="litTop"><b>[${i+1}]　${tag}</b><span>${by}</span></div><a href="${doi.startsWith('https')?doi:'https://doi.org/'+doi}" target="_blank" rel="noreferrer">${title}</a><div class="tiny">${journal}${i?'　·　DOI '+doi:''}</div><p>${found}</p><p><strong>本页应用　</strong>${use}</p></article>`).join('')}</div>`;
+const methodHTML=`<h3>作答范围</h3><p>按过去六个月中的通常做法回答。以有一定选择余地时的行为为准，只能按制度、经济条件或职责行事时，可以选择「难以判断」。每道陈述独立作答，你可能同时认同同一维度两侧的做法。</p>
+<h3>题目和计分</h3><p>四个维度各含 5 个观察面。每个观察面有 6 题，两侧各 3 题，均匀分布在个人生活、学习与工作、人际协作三个场景。共 120 题。学习与工作按与你相关的经历作答。</p>
+<p>从「很不符合」到「很符合」记为 1 至 5。中间程度记 3 分，难以判断不计入均值。先分别求每个观察面两侧的均值。观察面得分 = 25 ×（左侧均值 − 右侧均值）。每个方向至少有 2 题可用才计算。维度得分为可用观察面的等权平均，须有至少 4 个可用观察面，且其中合计至少 24 题有效。按未舍入分数判读。</p>
+<p>例如「精力恢复」的互动侧平均 2 分，独处侧平均 4 分，得分为 −50，显示为 I 50。四轴从左到右为 E/I、S/N、T/F、J/P，左端 +100，右端 −100。刻度是这份问卷里的相对位置，无人群百分位、能力排名或概率含义。</p>
+<h3>中间区间与敏感性</h3><p>绝对值小于 12.5 分时记 X，即两侧平均相差不到半个回答等级。资料不足记 ?。X 和 ? 仅表示暂不作出方向归类。维度内两侧分数很接近，可能因为两种做法都常用、都少用，或各个观察面方向不同。</p>
+<p>对可判读的维度，依次去掉一个已计入的观察面，再对其余观察面取均值，检查是否跨过判读边界。此步骤只做敏感性分析，不重新限制题量。每个情境只取两侧同时有回答的题对，至少 4 对才计算，取各对差值乘 25 后的平均。</p>
+<h3>如何理解证据</h3><p>题量、分界和缺失处理是本项目预先设定的展示规则。所有有效题都选择同一档时，暂停方向解释。其余模式只提示检查。单次自评无法估计个人结果的重测信度。本问卷尚未完成独立样本的因素结构、信度、效度或跨群体等值性检验。</p>
+<p>本页是依据 MBTI 四组偏好编写的独立中文自评，未采用官方题本或常模。适合个人反思和沟通，不能用于临床诊断、招聘筛选或决定专业与职业去留。</p>`;
+const nd=['想一想最近一次讨论，别人最早在什么时候知道了你的意见？','翻开一次学习记录，你先留下的是例子、规则，还是两者的联系？','回看一项两难决定，你最终用哪条理由放弃了另一个方案？','最近一次安排变动后，哪些事情你当场确定了，哪些仍然留着？'];
+const ask=['上次我们讨论事情时，你记得我是边谈边形成意见，还是过后才给出完整回应？','上一次我给你介绍一个陌生问题，先讲的是具体事例，还是整体思路？','上一次我们意见不一致，我最先追问的是判断依据，还是你在意的结果？','最近我们共同安排一件事，哪些节点我很早就敲定了，哪些是临时商量的？'];
+const focusTitles=['讨论与表达','学习与分析','决策与沟通','任务与协作'];
+const num=n=>String(n).padStart(2,'0');
+const pos=x=>50-x/2;
+const table=(heads,body,cls='')=>`<div class="tabwrap ${cls}"><table><thead><tr>${heads.map(t=>`<th scope="col">${t}</th>`).join('')}</tr></thead><tbody>${body.map(r=>`<tr>${r.map((t,i)=>i?`<td>${t}</td>`:`<th scope="row">${t}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const line=(d,x)=>`<div class="line" aria-label="${axes[d][1]} ${side(d,x)}"><span>${axes[d][0][0]} ${axes[d][2]}</span><div class="track"><i></i>${x===null?'':`<em style="left:${Math.min(pos(x),50)}%;width:${Math.abs(x)/2}%"></em><b style="left:${pos(x)}%"></b>`}</div><span>${axes[d][0][1]} ${axes[d][3]}</span><strong>${side(d,x)}</strong></div>`;
+const cite=(...ids)=>ids.map(id=>`<a class="citation" href="#ref${id}" aria-label="查看文献 ${id}">[${id}]</a>`).join(' ');
+function pattern(t){
+ const {d,arr,c,x,used,near,support,exception,sorted}=t;
+ if(x===null)return `本维度有 ${used.length} 个观察面可计分，实际纳入 ${t.contributing} 题，未达到完整解释的条件。${nd[d]}`;
+ if(!valid(c)){
+ const a=mean(used.map(f=>f.a)),b=mean(used.map(f=>f.b)),two=near.some(f=>f.x>0)&&near.some(f=>f.x<0);
+ return (two?`「${rows[near.find(f=>f.x>0).f][0]}」偏 ${arr[0][0]}，「${rows[near.find(f=>f.x<0).f][0]}」偏 ${arr[0][1]}，不同观察面在总分中彼此抵消。`:Math.min(a,b)>=3.5?'两侧陈述的平均符合度都较高。两种做法可能都很常见，得分接近中点不能直接解释为缺少偏好。':Math.max(a,b)<=2.5?'你对两侧陈述的平均认同都较低。题目所写的行为可能并不常见，建议回到自己熟悉的情境判断。':'两侧的平均差距较小。保留具体做法比确定单一字母更有价值。')+nd[d];
+ }
+ const best=support[0],ex=exception[0];
+ return `在可用的 ${used.length} 个观察面中，有 ${support.length} 个偏向 ${c}，${exception.length} 个偏向 ${arr[0][x>0?1:0]}，${used.length-near.length} 个接近中点。`+
+ (best?`其中「${rows[best.f][0]}」最能体现${rows[best.f][best.x>0?1:2]}的偏好。`:'')+
+ (ex?`同时，「${rows[ex.f][0]}」更接近${rows[ex.f][ex.x>0?1:2]}。总分会掩盖这部分差别。`:`总体来看，你较常以${arr[x>0?4:5]}的方式处理这一类事情。`)
+}
+function context(t){
+ const {sort,gap,d}=t;
+ if(gap===null)return '可对照的情境不到两种，暂时无法比较。';
+ const a=sort[0],b=sort.at(-1);
+ if(gap<.001)return '可用情境的平均位置相同。具体题目的选择仍可能不同。';
+ return `在${a.name}中为 ${side(d,a.x)}，在${b.name}中为 ${side(d,b.x)}，相距 ${fmt(gap)} 分。`+(a.x>=12.5&&b.x<=-12.5?['可回想两次交流中，你对在场者有多熟悉，以及你当时是否承担了主持职责。','可检查当时是第一次接触问题，还是在熟悉材料上推演。信息的熟悉程度可能影响你从哪里开始。','可区分有正式评价标准的事务与需要维持关系的事务，核实当时是否由你承担决定的后果。','可比较是否有他人依赖你的进度，或是否存在不能移动的截止时间。'][d]:'可核对具体题目，看差别来自哪一种做法。');
+}
+function showFacet(f){
+ const [name,l,r]=rows[f.f];
+ let h='两侧各需至少两题可用，本项暂不解释。';
+ if(f.x!==null)h=Math.abs(f.x)<12.5-1e-8?(Math.min(f.a,f.b)>=3.5?`两侧都较符合。建议回忆你先做哪一步，哪一步是为了补充前一步。`:Math.max(f.a,f.b)<=2.5?'两侧的认同程度都偏低。考虑是否还有未列入的其他做法。':`本次两侧接近。可结合下方六道题，区分哪些情况更常出现哪一种做法。`):notes[f.f][f.x>0?0:1];
+ const detail=items.filter(q=>q.f===f.f).sort((a,b)=>a.s-b.s||a.k-b.k).map(q=>`<div class="qproof"><span>${num(q.id+1)}　${scenes[q.s]} · ${axes[q.d][0][q.k]}</span><div>${q.t}</div><b>${levels[active.ans[q.id]-1]||'难以判断'}</b></div>`).join('');
+ return `<details class="frow"><summary><span>${name}<small>${l} / ${r}</small></span><b>${side(f.d,f.x)}</b></summary><div class="explain"><p>${h}</p><p class="caption">平均符合度（满分 5）　${l} ${fmt(f.a)}　·　${r} ${fmt(f.b)}　·　${f.n}/6 题</p><div class="proof">${detail}</div></div></details>`
+}
+function sensitivity(t){
+ if(t.x===null)return '未达到计算条件。';
+ return t.changed.length?`逐一移除观察面时，有 ${t.changed.length} 次会改变判读。例如移除「${t.changed[0].name}」后为 ${side(t.d,t.changed[0].score)}（${scale(t.d,t.changed[0].score)}）。阅读时可优先保留具体行为描述。`:'逐一移除任何一个可用观察面，本次判读仍在同一区间。此结果仅反映本次计分对题目构成的敏感性。'
+}
+function comments(t){
+ if(t.x===null)return '';
+ let points=[t.support[0]||t.near[0],t.exception[0]||t.near.find(z=>z.x*t.near[0].x<0)].filter(Boolean);
+ return points.map(h=>`<p><strong>${rows[h.f][0]}　</strong>${notes[h.f][h.x>0?0:1]}</p>`).join('')
+}
+const perAxis=t=>`<article class="dimension"><div class="dhead"><h3>${t.arr[1]} <i>${t.arr[0].split('').join(' / ')}</i></h3><b>${scale(t.d,t.x)}</b></div><p class="caption">${t.arr[6]}</p>${line(t.d,t.x)}<p>${pattern(t)}</p>${comments(t)}<div class="subnote"><b>判读敏感性</b>　${sensitivity(t)}</div>
+<div class="facets">${t.fs.map(showFacet).join('')}</div></article>`;
+function interactions(r){
+ let code=r.type;
+ let pairs=[[0,1,'接触一个新任务时',synth],[2,3,'从讨论进入决策时',synth],[0,3,'交接与协作时',joiner]];
+ return pairs.map(([i,j,title,list])=>{const key=code[i]+code[j],unstable=r.ds[i].changed.length||r.ds[j].changed.length;return `<article class="reading"><h3>${title}</h3><p>${list[key]?(unstable?'以下组合中有一项接近判读边界，建议先用具体经历核对。':'')+list[key]:`相关维度还无法合并解释。可以从两个问题着手。${nd[i]}${nd[j]}`}</p></article>`}).join('')
+}
+function advice(t){
+ const {d,arr,c,changed}=t;
+ const alt=c==='X'||changed.length>0;
+ const [risk,plan,example,metric]=recommendations[alt?arr[0]:c];
+ const src=t.support[0]||t.near[0];
+ return `<article class="advice"><h3>${focusTitles[d]}</h3><p class="caption">${alt?'因方向接近边界或随观察面改变，采用不预设偏好的建议。':`参考${arr[1]}（${side(d,t.x)}）${src?'及「'+rows[src.f][0]+'」的回答':''}。`}</p>
+ <div class="adline"><b>适用情形</b><p>${risk}。</p></div><div class="adline"><b>行动计划</b><p>${plan}</p></div><div class="adline"><b>表达示例</b><p>${example}</p></div><div class="adline"><b>效果核对</b><p>${metric}</p></div>
+ <details><summary>请熟悉你的人帮助核对</summary><p>${ask[d]}</p></details></article>`
+}
+const heading=(s,t)=>`<div class="sectionhead"><span>${s}</span><h2>${t}</h2></div>`;
+function summaryText(r){
+ if(r.noinfo)return r.n?'所有有效回答都选了同一档，无法区分具体偏好。请检查是否按每句话的含义分别回答。':'缺少可用于计分的回答。可返回问卷补充有依据的判断。';
+ const good=r.ds.filter(t=>t.x!==null),top=good.filter(t=>valid(t.c)).sort((a,b)=>Math.abs(b.x)-Math.abs(a.x))[0],widest=good.filter(t=>t.gap!==null).sort((a,b)=>b.gap-a.gap)[0];
+ return (top?`可判读的维度中，「${top.arr[1]}」的两侧均值差距${good.filter(t=>Math.abs(Math.abs(t.x)-Math.abs(top.x))<.001).length>1?'并列':''}最大。你在这一维度偏向${top.arr[top.x>0?4:5]}。`:'本次尚未得到足以概括的明确方向。')+(widest&&widest.gap>=25?`「${widest.arr[1]}」在不同情境的最大差距为 ${fmt(widest.gap)} 分，建议结合场合阅读。`:'')+(good.filter(t=>t.changed.length>0).length?'部分判读受个别观察面影响，详见各维度下的敏感性说明。':'')
+}
+function reportHTML(r,sample){
+ const {noinfo,ds,type}=r,usable=ds.filter(t=>t.x!==null);
+ const show=!noinfo&&usable.length>0;
+ const sound=show&&ds.every(t=>valid(t.c));
+ const quality=`<div class="quality"><div><b>${r.n}/120</b>有效回答</div><div><b>${r.coverage}/20</b>可计分观察面</div><div><b>${r.mid}</b>中间选择</div><div><b>${r.missing}</b>难以判断</div></div>`;
+ const navigation=[['summary','结果概览'],['context','情境比较'],['readout','维度分析'],['use','综合解读'],['advice','个人建议'],['methods','计分方法'],['references','研究文献']].filter(([id])=>show||['summary','methods','references'].includes(id));
+ return `<section class="reports shell"><div class="tools">${sample?'<span class="badge">示例报告　·　模拟作答</span>':'<span>个人报告　·　'+esc(state.date)+'</span>'}${button('print',icon('print')+'打印 / 保存 PDF','plain')}</div>
+ <div class="reportGrid"><aside>${navigation.map(([id,n])=>`<a href="#${id}">${n}</a>`).join('')}</aside><div class="paper"><section id="summary"><div class="pre">PERSONALITY PREFERENCES</div><h1>人格偏好评估报告</h1>${sample?'<p class="caption">以下数据用于展示报告的结构与解读方式，不会写入你的个人记录。</p>':''}
+ <div class="sumline"><div><span class="code">${show?type:'待补充'}</span><span class="codedesc">${sound?ds.map(t=>t.arr[t.x>0?2:3]).join('　/　'):show?'X 表示接近中点，? 表示资料不足。':'暂缓方向解释'}</span></div></div>
+ <p class="summary">${summaryText(r)}</p>${show?`<div class="bars">${ds.map(t=>line(t.d,t.x)).join('')}</div><p class="caption">每条轴从中点向两侧各延伸 100 分，字母标示方向。数值描述两侧回答的平均差距，不能换算成百分位或准确率。${cite(2,3)}</p>`:''}${quality}
+ ${!noinfo&&r.longest>=12?`<p class="notice">有连续 ${r.longest} 道题选择了同一档。可以检查自己的阅读节奏和各题措辞，这一提示不改变分数。</p>`:''}
+ <p class="caption">本报告只依据过去六个月的自评。中文问卷未经常模标定或独立信效度验证，不用于诊断或选拔。${cite(2,4)}</p>
+ ${!sample?button('review','查看或修订作答','textbutton'):''}</section>
+ ${show?`<section id="context">${heading('CONTEXT','不同情境下的偏好')}<p>分别看三类场合，同一维度也可能有不同的表现。每格使用该场合内成对回答的题目，至少需要 4 对。${cite(6)}</p>
+ ${table(['维度',...scenes],ds.map(t=>[t.arr[1],...t.contexts.map(s=>`${side(t.d,s.x)}<small>${s.n} / 5 对</small>`)]),'contextTable')}
+ ${usable.map(t=>`<p><b>${t.arr[1]}　</b>${context(t)}</p>`).join('')}<p class="caption">不同场合采用不同的陈述。题干、记忆和角色要求均可能影响结果。此处没有作显著性检验。</p></section>
+ <section id="readout">${heading('DIMENSIONS','四维偏好与二十个观察面')}<p>展开任一观察面，可以查看两侧均值、六道原题及对应回答。${cite(1,3,5)}</p>${ds.map(perAxis).join('')}</section>
+ <section id="use">${heading('INTERPRETATION','结合多个维度理解工作方式')}<p class="caption">以下内容是基于维度组合的应用推断，需与你的具体经历核对。</p>${interactions(r)}</section>
+ <section id="advice">${heading('APPLICATION','个人发展建议')}<p>先选择近期真正遇到的一种情况，再决定是否采用相应做法。建议中的条件与行动参考了实施意图研究。也可以请一位熟悉你的人回忆具体事件，核对自己的判断。${cite(7,8)}</p>${usable.map(advice).join('')}
+ <h3>个人记录</h3><p class="caption">写下一次你准备尝试的做法，以及什么结果会让你愿意继续采用。${sample?'示例内不保存输入。':storage?'记录与作答一起保存在这台设备的浏览器中。':'当前无法保存到本机，请及时打印。'}</p>
+ <textarea rows="4" maxlength="1200" id="note" aria-label="个人记录" placeholder="当……发生时，我会……。我将通过……判断是否有帮助。">${sample?'':esc(state.note)}</textarea><p class="onlyprint" id="printnote">${sample?'':esc(state.note)}</p></section>`:''}
+ <section id="methods">${heading('METHOD','计分方法与限制')}${methodHTML}</section><section id="references">${heading('REFERENCES','参考文献与具体应用')}${refsHTML()}</section>
+ <div class="actions">${sample?button('start',state.complete?'查看我的报告':hasAny()?'继续评估':'开始评估','primary'):button('review','查看或修订作答','secondary')}${button('print','打印 / 保存 PDF','secondary')}${button('home','返回首页','textbutton')}</div></div></div></section>`
+}
+const $=s=>document.getElementById(s),modal=$('modal'),view=$('view');
+const esc=s=>String(s??'').replace(/[<>"'&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
+const drawings={clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',book:'M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15',sheet:'M5 3h14v18H5zM8 8h8M8 12h8M8 16h5',lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3',print:'M6 8V2h12v6M6 17H2V8h20v9h-4M6 14h12v8H6zM17 11h2',x:'M5 5l14 14M19 5L5 19',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'};
+const icon=id=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${drawings[id]}"/></svg>`;
+const button=(action,inner,cls='',atts='')=>`<button type="button" data-act="${action}" class="${cls}" ${atts}>${inner}</button>`;
+const key='pll.pref.v2.120';
+const empty=()=>({a:Array(120).fill(null),page:0,note:'',date:'',complete:false});
+let storage=true,state=empty(),active=null,mode='',mock=false,pageBefore=null;
+try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&Array.isArray(saved.a)&&saved.a.length===120&&saved.a.every(v=>v===null||v===0||ok(v))&&Number.isInteger(saved.page)&&saved.page>=0&&saved.page<=11)state=saved;localStorage.setItem(key,JSON.stringify(state))}catch{storage=false}
+function persist(){if(storage)try{localStorage.setItem(key,JSON.stringify(state))}catch{storage=false;if($('status'))$('status').textContent='存储不可用，本次关闭后无法续答。'}}
+const done=()=>state.a.filter(v=>v!==null).length,hasAny=()=>done()>0;
+const openBox=(title,s)=>{if(modal.open)modal.close();modal.innerHTML=`<div class="dialogTitle"><h2 id="topic">${title}</h2>${button('close',icon('x'),'plain','aria-label="关闭"')}</div><div class="dialogText">${s}</div>`;modal.showModal();modal.scrollTop=0};
+const nav=(links)=>{$('links').innerHTML=links};
+const jump=()=>{view.focus({preventScroll:true});window.scrollTo(0,0)};
+const pathTo=(hash='')=>{try{history.replaceState(null,'',location.pathname+location.search+hash)}catch{}};
+function drawForms(){
+ const cv=$('formArt');if(!cv||!cv.getContext)return;
+ const ctx=cv.getContext('2d');if(!ctx)return;
+ const {sin,cos,PI}=Math;const tau=2*PI;
+ ctx.setTransform(2.5,0,0,2.5,696,711);
+ const curves=[];
+ for(let i=0;i<198;i++){
+  const t=i*tau/198;
+  const ring=[],z=sin(t+.65)*.7+cos(2*t-.9)*.57;
+  for(let j=0;j<=148;j++){
+   const u=j*tau/148,tw=t*1.5+.45;
+   let radial=(80*cos(u)*cos(tw)-33*sin(u)*sin(tw)),vertical=80*cos(u)*sin(tw)+33*sin(u)*cos(tw);
+   const r=157+radial+18*sin(3*t-.19);
+   const x=r*cos(t)*1.09,y=r*sin(t)*.72+60*sin(2*t+.28)+vertical*.86;
+   ring.push([x*.942+y*.335,y*.942-x*.335]);
+  }
+  curves.push({z,ring,t});
+ }
+ const g=ctx.createLinearGradient(-180,-180,140,180);
+ g.addColorStop(0,'#84acfb');g.addColorStop(.43,'#1b55c6');g.addColorStop(.72,'#143daa');g.addColorStop(1,'#6687dd');
+ for(const {ring,z,t} of curves.sort((a,b)=>a.z-b.z)){
+  ctx.beginPath();for(let j=0;j<ring.length;j++)j?ctx.lineTo(...ring[j]):ctx.moveTo(...ring[j]);ctx.closePath();
+  ctx.fillStyle='rgba(223,234,255,0.035)';ctx.fill();ctx.lineWidth=.85+.32*(cos(t*2)+1)/2;ctx.strokeStyle=g;ctx.globalAlpha=.72+.14*z;ctx.stroke();ctx.globalAlpha=1;
+ }
+}
+const navBasic=()=>button('method','评估方法','plain')+button('refs','研究文献','plain')+button('privacy',icon('lock')+'隐私','plain privacy');
+function home(){
+ pathTo();mode='home';mock=false;active=null;nav(navBasic());
+ view.innerHTML=`<div class="shell hero"><div class="intro"><div class="pre">PERSONALITY ASSESSMENT</div>
+ <h1><span>MBTI</span> 测谎版</h1><h2>四维人格偏好评估</h2>
+ <p>从日常生活、学习工作与人际协作中，了解你如何获得精力、理解信息、作出判断和安排生活。</p>
+ <div class="meta"><span>${icon('sheet')}120 道题</span><span>${icon('clock')}约 18–25 分钟</span><span>${icon('lock')}本地计分</span></div>
+ <div class="actions">${button('start',state.complete?'查看我的报告':hasAny()?`继续评估 · ${done()}/120`:'开始评估','primary')}<a href="#sample" class="secondary" data-act="sample">${icon('book')}查看示例报告</a>${hasAny()?button('reset','重新开始','textbutton'):''}</div>
+ ${!storage?'<p class="notice">当前浏览器没有开放存储，关闭后进度会丢失。</p>':''}</div>
+ <div class="art"><canvas width="1500" height="1170" aria-hidden="true" id="formArt"></canvas></div></div>
+ <section class="overview"><div class="shell"><div class="legendbar"><h2>评估维度</h2><span>4 个维度　/　20 个观察面</span></div>
+ <div class="columns">${axes.map(([code,title,l,r,lt,rt],i)=>`<div><span>${code[0]} <i></i> ${code[1]}</span><h3>${title}</h3><p>${lt}与${rt}</p></div>`).join('')}</div></div></section>
+ <section class="shell previewinfo"><div>${heading('ABOUT','怎样阅读这份报告')}<p>报告会列出四组偏好的连续位置，解释同一维度中不同做法何时并存。你可以回看每项解读对应的原始回答，再从学习、协作和决策建议中选择合适的做法。</p></div>
+ <div><h3>研究依据与使用范围</h3><p>参考 MBTI® 偏好框架及人格测量研究独立编写。题目与计分规则未经独立信效度验证，不属于官方量表，适合个人自我了解。</p>${button('refs','查看 7 篇论文与框架资料','textbutton')}</div></section>`;
+ drawForms();jump();
+}
+function showReport(sample){
+ mock=sample;active=calculate(mock?demoAnswers:state.a);mode='report';
+ pathTo(mock?'#sample':'#report');
+ nav(button('home','首页','plain')+button('refs','研究文献','plain')+button(mock?'start':'review',mock?(state.complete?'我的报告':hasAny()?'继续评估':'开始评估'):'查看作答','secondary small'));
+ view.innerHTML=reportHTML(active,mock);jump();
+}
+function instructions(){
+ openBox('作答说明',`<h3>以过去六个月为范围</h3><p>请想一两次具体经历，按你通常的做法判断。学习和工作可以选你熟悉的那一种。若最近经历了搬家、转岗或考试周，尽量兼顾一般时期。</p>
+ <h3>逐条独立判断</h3><p>从 1「很不符合」到 5「很符合」。3 代表有经验但符合程度居中。没有相关经验、记不清，或主要被规则限制时，选「难以判断」，该题不计分。</p>
+ <h3>优先按实际做法选择</h3><p>题目没有标准答案，也无需在相近陈述中刻意保持一致。每组 10 题，共 12 组。${storage?'进度自动保存在本浏览器，可中途退出。':'存储不可用，关闭当前网页后进度会丢失。'}</p><div class="actions">${button('begin','进入问卷','primary')}${button('close','稍后再做','secondary')}</div>`)
+}
+function privacy(){openBox('隐私与记录',`<p>本页面在浏览器内完成计分，不向服务器发送答案或个人记录，不使用分析追踪脚本。站点由 GitHub Pages 托管，访问网页本身会产生正常网络请求。</p><p>${storage?'当前浏览器支持本地存储。刷新或再次访问可继续使用。清除站点数据、换浏览器或换设备后无法恢复。':'当前浏览器不支持保存，关闭页面后无法恢复。'}打印报告会包含个人记录和逐题回答，使用共用设备时请妥善保管。</p>${hasAny()?button('reset','清除本问卷的记录','secondary'):''}`)}
+function updateCount(){
+ const n=done(),cur=items.filter(q=>group(q)===state.page&&state.a[q.id]!==null).length;
+ $('total').textContent=`已处理 ${n} / 120`;$('progress').style.width=n/1.2+'%';$('count').textContent=`本组 ${cur} / 10`;if($('err'))$('err').textContent='';
+}
+function question(q){
+ const v=state.a[q.id];
+ return `<fieldset id="item${q.id}" class="item" tabindex="-1"><legend><i>${num(q.id+1)}</i><span>${q.t}</span></legend>
+ <div class="choices">${[1,2,3,4,5,0].map(m=>`<label><input type="radio" name="item${q.id}" data-q="${q.id}" value="${m}" ${v===m?'checked':''}><span>${m?'<b>'+m+'</b>':''}${levels[m-1]||'难以判断'}</span></label>`).join('')}</div></fieldset>`
+}
+function page(p,focusId){
+ mode='survey';mock=false;pathTo('#questions');state.page=p;persist();nav(button('card',icon('grid')+'答题卡','plain')+button('home',storage?'保存退出':'返回首页','secondary small'));
+ view.innerHTML=`<section class="survey"><div class="formhead"><div class="spread"><span>第 ${p+1} 组 / 共 12 组</span><span id="total"></span></div><div class="progress"><div id="progress"></div></div><p>按过去六个月的通常表现作答。没有相关经历请选择「难以判断」。</p></div>
+ <div class="qs">${items.filter(q=>group(q)===p).map(question).join('')}</div>
+ <div id="err" role="alert"></div><div class="spread qctrl">${button('prev','上一组','secondary',p===0?'disabled':'')}<span id="count"></span>${button('next',done()===120||p===11?'核对作答':'下一组','primary')}</div>
+ <p class="caption" id="status">${storage?'本浏览器自动保存进度。':'关闭页面后无法恢复。'} 可从答题卡返回任一题。</p></section>`;
+ updateCount();jump();if(focusId!==undefined)focusItem(focusId)
+}
+function focusItem(id){const t=$('item'+id);t.focus({preventScroll:true});t.scrollIntoView({block:'center'})}
+function next(){
+ const missing=items.find(q=>group(q)===state.page&&state.a[q.id]===null);
+ if(missing){$('err').textContent=`请完成第 ${missing.id+1} 题，或选择「难以判断」。`;focusItem(missing.id);return}
+ if(done()===120||state.page===11)return review();
+ page(state.page+1)
+}
+function card(){
+ openBox('答题卡',`<p class="caption">已选 ${state.a.filter(ok).length} 题，难以判断 ${state.a.filter(x=>x===0).length} 题，未选 ${120-done()} 题。点题号定位，虚线标识难以判断。</p><div class="matrix">${state.a.map((v,i)=>button('jump'+i,i+1,v===null?'':v===0?'unsure':'filled',`aria-label="第${i+1}题，${v===null?'未答':levels[v-1]||'难以判断'}"`)).join('')}</div><div class="actions">${button('review','检查作答情况','primary')}</div>`)
+}
+function review(){
+ const r=calculate(state.a),missing=state.a.indexOf(null),first=state.a.indexOf(0);
+ openBox('作答核对',`<p>有效回答 ${r.n} 题，难以判断 ${state.a.filter(v=>v===0).length} 题，尚未回答 ${120-done()} 题。</p>${table(['维度','有效题数','可用观察面'],r.ds.map(t=>[t.arr[1],t.n+' / 30',t.used.length+' / 5']))}
+ <p>${missing!==-1?'请先处理未完成的题目。':r.noinfo?'回答缺少区分信息，报告将暂缓方向解释。':r.ds.some(t=>t.x===null)?'部分维度资料不足。可以补充能回忆的经历，或保留现有选择。':'可以生成报告。请按实际情况决定是否需要修订。'}</p>
+ <div class="actions">${missing===-1?button('finish',state.complete?'返回报告':'生成报告','primary'):button('jump'+missing,'继续未答题','primary')}${first>=0?button('jump'+first,'查看难以判断的题目','secondary'):''}${button('card','答题卡','textbutton')}</div>`)
+}
+function printReport(){
+ const closed=[...document.querySelectorAll('.paper details:not([open])')];closed.forEach(t=>t.open=true);
+ window.addEventListener('afterprint',()=>closed.forEach(t=>t.open=false),{once:true});window.print()
+}
+const actions={
+ home,method:()=>openBox('评估方法与计分',methodHTML),refs:()=>openBox('研究文献与应用',refsHTML()),privacy,close:()=>{},sample:()=>showReport(true),
+ start:()=>state.complete?showReport(false):hasAny()?page(state.page):instructions(),begin:()=>page(0),
+ prev:()=>page(Math.max(state.page-1,0)),next,card,review,print:printReport,
+ finish:()=>{if(done()!==120)return review();if(!state.complete)state.date=new Date().toLocaleDateString('zh-CN');state.complete=true;persist();showReport(false)},
+ reset:()=>openBox('清除这份评估的本地记录？','<p>当前浏览器保存的这份作答、报告及个人记录将被清除。此操作无法撤销。</p><div class="actions">'+button('close','保留记录','secondary')+button('erase','确认清除','primary')+'</div>'),
+ erase:()=>{state=empty();persist();home()}
+};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;e.preventDefault();if(modal.open)modal.close();
+ const k=b.dataset.act;if(k.startsWith('jump')){const id=+k.slice(4);page(Math.floor(id/10),id);return}
+ if(actions[k])actions[k]()
+});
+document.addEventListener('change',e=>{
+ const i=e.target.dataset.q;if(i===undefined)return;
+ const v=+e.target.value;if(state.a[i]!==v){state.a[i]=v;state.complete=false;persist();updateCount()}
+});
+document.addEventListener('input',e=>{if(e.target.id==='note'){$('printnote').textContent=e.target.value;if(!mock){state.note=e.target.value;persist()}}});
+function boot(){if(location.hash==='#sample')showReport(true);else if(location.hash==='#report'&&state.complete)showReport(false);else if(location.hash==='#questions'&&hasAny())page(state.page);else home()}
+window.addEventListener('hashchange',()=>{if(['#sample','#report','#questions',''].includes(location.hash))boot()});
+boot();
+})();
+</script>
+</body></html>
